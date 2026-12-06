@@ -1,0 +1,15 @@
+/* Display conditions picker (editor Settings tab and Theme Builder screen). */
+.wee-pro-cond__row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 8px; }
+.wee-pro-cond__row select, .wee-pro-pick__input { max-width: 100%; min-width: 0; }
+.wee-pro-cond__remove { cursor: pointer; border: 0; background: transparent; font-size: 18px; line-height: 1; padding: 2px 6px; color: inherit; opacity: .6; }
+.wee-pro-cond__remove:hover, .wee-pro-cond__remove:focus-visible { opacity: 1; }
+.wee-pro-cond__empty { margin: 0 0 8px; opacity: .7; font-size: 12px; }
+.wee-pro-cond__add { cursor: pointer; }
+.wee-pro-pick__search { position: relative; flex: 1 1 140px; min-width: 120px; }
+.wee-pro-pick__input { width: 100%; box-sizing: border-box; }
+.wee-pro-pick__results { position: absolute; z-index: 20; left: 0; right: 0; top: 100%; margin: 2px 0 0; padding: 4px 0; max-height: 220px; overflow: auto; list-style: none; background: #fff; color: #1d2327; border: 1px solid #c3c4c7; border-radius: 4px; box-shadow: 0 4px 12px rgba(0, 0, 0, .15); }
+.wee-pro-pick__results[hidden] { display: none; }
+.wee-pro-pick__option { display: flex; justify-content: space-between; gap: 8px; width: 100%; text-align: left; border: 0; background: transparent; padding: 6px 10px; cursor: pointer; color: inherit; font: inherit; }
+.wee-pro-pick__option:hover, .wee-pro-pick__option:focus-visible { background: #f0f0f1; }
+.wee-pro-pick__hint { opacity: .6; font-size: 11px; white-space: nowrap; }
+.wee-pro-pick__none { padding: 6px 10px; opacity: .6; }

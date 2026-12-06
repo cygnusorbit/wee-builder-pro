@@ -1,0 +1,74 @@
+<?php
+/**
+ * Pro bootstrap: switches on the Pro tier in Core and starts the theme builder.
+ *
+ * @package WeeBuilderPro
+ */
+
+namespace WeeBuilderPro;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Plugin {
+
+	private static bool $booted = false;
+
+	/**
+	 * Idempotent boot (runs after Core's `wee_builder_loaded`).
+	 */
+	public static function boot(): void {
+		if ( self::$booted ) {
+			return;
+		}
+		self::$booted = true;
+
+		// Pro tier. Licensing arrives in S8; for now an active Pro plugin is Pro.
+		add_filter( 'wee_builder_tier', array( self::class, 'tier' ) );
+
+		Templates\PostType::hooks();
+		Templates\Resolver::hooks();
+		Frontend\ThemeParts::hooks();
+		Frontend\PageTemplates::hooks();
+		Frontend\ClassicParts::hooks();
+		Admin\ThemeBuilderPage::hooks();
+		Dynamic\Binder::hooks();
+		Rest\Lookup::hooks();
+		Admin\EditorSettings::hooks();
+
+		add_action( 'wee_builder_register_elements', array( self::class, 'register_elements' ), 20 );
+	}
+
+	/**
+	 * `wee_builder_register_elements`: the theme-builder elements.
+	 *
+	 * @param mixed $registry Core registry.
+	 */
+	public static function register_elements( mixed $registry ): void {
+		if ( ! $registry instanceof \WeeBuilder\Elements\Registry ) {
+			return;
+		}
+
+		foreach ( array(
+			new Elements\PostTitle(),
+			new Elements\PostContent(),
+			new Elements\FeaturedImage(),
+			new Elements\PostMeta(),
+			new Elements\ArchiveTitle(),
+			new Elements\Breadcrumbs(),
+			new Elements\LoopGrid(),
+		) as $element ) {
+			$registry->register( $element );
+		}
+	}
+
+	/**
+	 * `wee_builder_tier` filter.
+	 *
+	 * @param mixed $tier Tier so far.
+	 */
+	public static function tier( mixed $tier ): string {
+		unset( $tier );
+
+		return 'pro';
+	}
+}
