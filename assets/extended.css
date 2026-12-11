@@ -1,0 +1,62 @@
+/* Wee Builder Pro — extended elements. Loaded only on pages that use them. */
+
+/* Form */
+.wee-form{display:grid;gap:1rem;max-width:40rem}
+.wee-form__field{margin:0;display:grid;gap:.35rem}
+.wee-form__field label{font-weight:600}
+.wee-form input,.wee-form textarea,.wee-form select{width:100%;box-sizing:border-box;padding:.65rem .8rem;border:1px solid currentColor;border-radius:4px;font:inherit;background:transparent;color:inherit}
+.wee-form input:focus-visible,.wee-form textarea:focus-visible,.wee-form select:focus-visible,.wee-form__submit:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.wee-form__hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.wee-form__submit{padding:.7rem 1.4rem;border:0;border-radius:4px;font:inherit;font-weight:600;cursor:pointer;background:#111;color:#fff}
+.wee-form__submit[disabled]{opacity:.6;cursor:wait}
+.wee-form__status:empty{display:none}
+.wee-form__status{padding:.6rem .8rem;border-left:4px solid currentColor}
+.wee-form .is-invalid{border-color:#b32d2e}
+
+/* Popup */
+.wee-popup[hidden]{display:none}
+.wee-popup{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:1rem}
+.wee-popup__overlay{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.wee-popup__dialog{position:relative;max-width:36rem;width:100%;max-height:90vh;overflow:auto;padding:2rem;border-radius:8px;background:#fff;color:#111;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.wee-popup__title{margin:0 2rem 1rem 0}
+.wee-popup__close,.wee-offcanvas__close{position:absolute;top:.5rem;right:.75rem;border:0;background:none;font-size:1.8rem;line-height:1;cursor:pointer;color:inherit;min-width:44px;min-height:44px}
+.wee-popup-preview{padding:1rem;border:1px dashed currentColor}
+
+/* Slider */
+.wee-slider{position:relative}
+.wee-slider__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.wee-slider__track::-webkit-scrollbar{display:none}
+.wee-slider__track:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.wee-slider__slide{flex:0 0 100%;scroll-snap-align:start;position:relative}
+.wee-slider__slide img{display:block;width:100%;height:auto}
+.wee-slider__caption{padding:1rem}
+.wee-slider__arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:1.6rem;cursor:pointer}
+.wee-slider__arrow--prev{left:.5rem}
+.wee-slider__arrow--next{right:.5rem}
+.wee-slider__dots{display:flex;gap:.5rem;justify-content:center;padding:.6rem 0}
+.wee-slider__dot{width:12px;height:12px;padding:0;border:0;border-radius:50%;background:currentColor;opacity:.3;cursor:pointer}
+.wee-slider__dot[aria-current="true"]{opacity:1}
+@media (prefers-reduced-motion:reduce){.wee-slider__track{scroll-behavior:auto}}
+
+/* Off-canvas */
+.wee-offcanvas__toggle{padding:.6rem 1.1rem;border:1px solid currentColor;border-radius:4px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.wee-offcanvas__overlay{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .25s}
+.wee-offcanvas__panel{position:fixed;top:0;bottom:0;z-index:99999;width:min(22rem,90vw);overflow:auto;padding:3rem 1.5rem 1.5rem;background:#fff;color:#111;transition:transform .3s,visibility .3s;visibility:hidden}
+.wee-offcanvas--right .wee-offcanvas__panel{right:0;transform:translateX(100%)}
+.wee-offcanvas--left .wee-offcanvas__panel{left:0;transform:translateX(-100%)}
+.wee-offcanvas.is-open .wee-offcanvas__overlay{opacity:1;visibility:visible}
+.wee-offcanvas.is-open .wee-offcanvas__panel{transform:none;visibility:visible}
+.wee-offcanvas__nav ul{list-style:none;margin:0;padding:0}
+.wee-offcanvas__nav a{display:block;padding:.6rem 0}
+.wee-offcanvas__nav ul ul{padding-left:1rem}
+@media (prefers-reduced-motion:reduce){.wee-offcanvas__panel,.wee-offcanvas__overlay{transition:none}}
+
+/* Motion effects: add the class in Advanced → CSS classes. Visible without JS. */
+.js-wee-fx .wee-fx-fade-in,.js-wee-fx .wee-fx-fade-up,.js-wee-fx .wee-fx-fade-down,.js-wee-fx .wee-fx-slide-left,.js-wee-fx .wee-fx-slide-right,.js-wee-fx .wee-fx-zoom-in{opacity:0;transition:opacity .7s ease,transform .7s ease}
+.js-wee-fx .wee-fx-fade-up{transform:translateY(24px)}
+.js-wee-fx .wee-fx-fade-down{transform:translateY(-24px)}
+.js-wee-fx .wee-fx-slide-left{transform:translateX(-40px)}
+.js-wee-fx .wee-fx-slide-right{transform:translateX(40px)}
+.js-wee-fx .wee-fx-zoom-in{transform:scale(.92)}
+.js-wee-fx [class*="wee-fx-"].is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js-wee-fx [class*="wee-fx-"]{opacity:1;transform:none;transition:none}}

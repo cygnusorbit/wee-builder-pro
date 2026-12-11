@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Wee-Builder Pro
  * Description:       Pro add-on for Wee-Builder: theme builder (header and footer templates with display conditions) and more.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 7.0
  * Requires PHP:      8.1
  * Author:            WeellooW
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WEE_BUILDER_PRO_VERSION', '1.0.0' );
+define( 'WEE_BUILDER_PRO_VERSION', '1.0.1' );
 define( 'WEE_BUILDER_PRO_FILE', __FILE__ );
 define( 'WEE_BUILDER_PRO_PATH', plugin_dir_path( __FILE__ ) );
 
@@ -32,6 +32,21 @@ spl_autoload_register(
 		$file     = WEE_BUILDER_PRO_PATH . 'src/' . str_replace( '\\', '/', $relative ) . '.php';
 		if ( is_readable( $file ) ) {
 			require $file;
+		}
+	}
+);
+
+/**
+ * WooCommerce: declare compatibility with High-Performance Order Storage and
+ * the Cart and Checkout blocks. It has to happen before WooCommerce
+ * initialises, so it is hooked here and not on `wee_builder_loaded`.
+ */
+add_action(
+	'before_woocommerce_init',
+	function () {
+		if ( class_exists( '\\Automattic\\WooCommerce\\Utilities\\FeaturesUtil' ) ) {
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', WEE_BUILDER_PRO_FILE, true );
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', WEE_BUILDER_PRO_FILE, true );
 		}
 	}
 );

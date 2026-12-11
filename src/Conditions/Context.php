@@ -31,7 +31,7 @@ final class Context {
 			'terms'      => array(),
 			'roles'      => array(),
 			'logged_in'  => false,
-		);
+		) + self::shop_flags( false );
 	}
 
 	/**
@@ -88,6 +88,53 @@ final class Context {
 			}
 		}
 
-		return $ctx;
+		if ( \WeeBuilderPro\Woo\Module::active() ) {
+			$ctx = array_merge( $ctx, self::shop_flags( true ) );
+		}
+
+		/**
+		 * Filters the request context: modules add bool flags for their rule types.
+		 *
+		 * @param array<string,mixed> $ctx Context.
+		 */
+		$filtered = apply_filters( 'wee_builder_pro_condition_context', $ctx );
+
+		return is_array( $filtered ) ? $filtered : $ctx;
+	}
+
+	/**
+	 * The WooCommerce facts (all false when not asked for or not active).
+	 *
+	 * @param bool $live Read them from the request.
+	 * @return array<string,bool>
+	 */
+	private static function shop_flags( bool $live ): array {
+		$flags = array(
+			'woo_archive'  => false,
+			'woo_product'  => false,
+			'woo_shop'     => false,
+			'woo_cart'     => false,
+			'woo_checkout' => false,
+			'woo_account'  => false,
+			'woo_on_sale'  => false,
+		);
+
+		if ( ! $live ) {
+			return $flags;
+		}
+
+		$flags['woo_shop']     = function_exists( 'is_shop' ) && is_shop();
+		$flags['woo_archive']  = $flags['woo_shop'] || ( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() ) || is_post_type_archive( 'product' );
+		$flags['woo_product']  = function_exists( 'is_product' ) && is_product();
+		$flags['woo_cart']     = function_exists( 'is_cart' ) && is_cart();
+		$flags['woo_checkout'] = function_exists( 'is_checkout' ) && is_checkout();
+		$flags['woo_account']  = function_exists( 'is_account_page' ) && is_account_page();
+
+		if ( $flags['woo_product'] ) {
+			$product              = wc_get_product( (int) get_queried_object_id() );
+			$flags['woo_on_sale'] = $product instanceof \WC_Product && $product->is_on_sale();
+		}
+
+		return $flags;
 	}
 }

@@ -93,8 +93,11 @@ class ClassicPartsTest extends WP_UnitTestCase {
 	}
 
 	public function test_header_prints_document_start_and_the_design(): void {
-		// The test site runs a block theme: it has no header.php, so WordPress falls back to its compat file.
-		$this->setExpectedDeprecated( 'Theme without header.php' );
+		// A block theme has no header.php, so WordPress falls back to its compat file (and says so).
+		if ( '' === locate_template( 'header.php' ) ) {
+			$this->setExpectedDeprecated( 'Theme without header.php' );
+		}
+
 		$this->built( 'header', 'Classic header' );
 		$this->go_to( home_url( '/' ) );
 
@@ -109,7 +112,11 @@ class ClassicPartsTest extends WP_UnitTestCase {
 	}
 
 	public function test_footer_prints_the_design_and_closes_the_document(): void {
-		$this->setExpectedDeprecated( 'Theme without footer.php' );
+		if ( '' === locate_template( 'footer.php' ) ) {
+			$this->setExpectedDeprecated( 'Theme without footer.php' );
+		}
+
+		// Fires with any theme: the footer prints the block skip link.
 		$this->setExpectedDeprecated( 'the_block_template_skip_link' );
 		$this->built( 'footer', 'Classic footer' );
 		$this->go_to( home_url( '/' ) );

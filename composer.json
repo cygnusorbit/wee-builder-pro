@@ -19,6 +19,9 @@
 		"test": "WEE_BUILDER_CORE_FILE=../wee-builder/wee-builder.php vendor/bin/phpunit"
 	},
 	"config": {
-		"sort-packages": true
+		"sort-packages": true,
+		"platform": {
+			"php": "8.1.0"
+		}
 	}
 }

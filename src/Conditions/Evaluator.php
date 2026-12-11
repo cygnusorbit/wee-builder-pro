@@ -52,9 +52,21 @@ final class Evaluator {
 				return in_array( $value, (array) ( $ctx['terms'] ?? array() ), true );
 			case 'post':
 				return true === ( $ctx['singular'] ?? false ) && (int) $value === (int) ( $ctx['post_id'] ?? 0 );
+			case 'woo_archive':
+			case 'woo_product':
+			case 'woo_shop':
+			case 'woo_cart':
+			case 'woo_checkout':
+			case 'woo_account':
+			case 'woo_on_sale':
+				return true === ( $ctx[ $rule['type'] ] ?? false );
 		}
 
-		return false;
+		// Types added by modules: a "none" rule matches when its context flag is true.
+		$type  = (string) ( $rule['type'] ?? '' );
+		$types = Rules::types();
+
+		return isset( $types[ $type ] ) && 'none' === $types[ $type ]['value'] && true === ( $ctx[ $type ] ?? false );
 	}
 
 	/**

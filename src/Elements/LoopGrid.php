@@ -15,14 +15,14 @@ use WP_Query;
 
 defined( 'ABSPATH' ) || exit;
 
-final class LoopGrid extends ThemeElement {
+class LoopGrid extends ThemeElement {
 
 	public const MAX_POSTS = 24;
 
 	/**
 	 * A loop inside a loop item would never end.
 	 */
-	private static int $depth = 0;
+	protected static int $depth = 0;
 
 	public function type(): string {
 		return 'loop-grid';
@@ -245,7 +245,7 @@ final class LoopGrid extends ThemeElement {
 			foreach ( $found['posts'] as $post ) {
 				$inner = Scope::in_loop(
 					$post,
-					static fn(): string => $template > 0 ? Frontend::embed( $template, true ) : self::default_card( $post )
+					fn(): string => $template > 0 ? Frontend::embed( $template, true ) : $this->card( $post )
 				);
 
 				$cards .= '<article class="wee-loop-item">' . $inner . '</article>';
@@ -278,7 +278,7 @@ final class LoopGrid extends ThemeElement {
 	 *
 	 * @param \WP_Post $post Post.
 	 */
-	private static function default_card( \WP_Post $post ): string {
+	protected function card( \WP_Post $post ): string {
 		$thumb = has_post_thumbnail( $post ) ? get_the_post_thumbnail( $post, 'medium_large' ) : '';
 
 		return '<a class="wee-loop-card" href="' . esc_url( (string) get_permalink( $post ) ) . '">'

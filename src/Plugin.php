@@ -22,7 +22,7 @@ final class Plugin {
 		}
 		self::$booted = true;
 
-		// Pro tier. Licensing arrives in S8; for now an active Pro plugin is Pro.
+		// Pro tier: on while licensing is off (development, self-hosting) or the licence is active.
 		add_filter( 'wee_builder_tier', array( self::class, 'tier' ) );
 
 		Templates\PostType::hooks();
@@ -34,6 +34,14 @@ final class Plugin {
 		Dynamic\Binder::hooks();
 		Rest\Lookup::hooks();
 		Admin\EditorSettings::hooks();
+		Woo\Module::hooks();
+		Bp\Module::hooks();
+		Edd\Module::hooks();
+		Mycred\Module::hooks();
+		Extended\Module::hooks();
+		Demos\Module::hooks();
+		Licensing\Updates::hooks();
+		Licensing\Page::hooks();
 
 		add_action( 'wee_builder_register_elements', array( self::class, 'register_elements' ), 20 );
 	}
@@ -69,6 +77,6 @@ final class Plugin {
 	public static function tier( mixed $tier ): string {
 		unset( $tier );
 
-		return 'pro';
+		return Licensing\License::allows_pro() ? 'pro' : 'free';
 	}
 }

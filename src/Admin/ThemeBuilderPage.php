@@ -31,6 +31,7 @@ final class ThemeBuilderPage {
 	public static function hooks(): void {
 		if ( false === has_action( 'admin_menu', array( self::class, 'menu' ) ) ) {
 			add_action( 'admin_menu', array( self::class, 'menu' ) );
+			add_filter( 'wee_builder_admin_pages', array( self::class, 'shell_pages' ) );
 			add_action( 'admin_post_wee_tb_create', array( self::class, 'handle_create' ) );
 			add_action( 'admin_post_wee_tb_save', array( self::class, 'handle_save' ) );
 			add_action( 'admin_post_wee_tb_trash', array( self::class, 'handle_trash' ) );
@@ -42,6 +43,11 @@ final class ThemeBuilderPage {
 	 * Add the menu item.
 	 */
 	public static function menu(): void {
+		// The WeellooW menu owns this screen when it is available.
+		if ( apply_filters( 'wee_builder_admin_shell_active', false ) ) {
+			return;
+		}
+
 		add_theme_page(
 			__( 'Theme Builder', 'wee-builder-pro' ),
 			__( 'Theme Builder', 'wee-builder-pro' ),
@@ -52,10 +58,34 @@ final class ThemeBuilderPage {
 	}
 
 	/**
+	 * Register the screen with the WeellooW menu (secondary tab).
+	 *
+	 * @param mixed $pages Registered screens.
+	 * @return mixed
+	 */
+	public static function shell_pages( $pages ) {
+		if ( ! is_array( $pages ) ) {
+			return $pages;
+		}
+
+		$pages[ self::PAGE ] = array(
+			'title'         => __( 'Theme Builder', 'wee-builder-pro' ),
+			'capability'    => 'edit_theme_options',
+			'callback'      => array( self::class, 'render' ),
+			'group'         => 'secondary',
+			'order'         => 30,
+			'icon'          => 'dashicons-layout',
+			'legacy_parent' => 'themes.php',
+		);
+
+		return $pages;
+	}
+
+	/**
 	 * Address of the screen.
 	 */
 	public static function url(): string {
-		return admin_url( 'themes.php?page=' . self::PAGE );
+		return (string) apply_filters( 'wee_builder_admin_page_url', admin_url( 'themes.php?page=' . self::PAGE ), self::PAGE );
 	}
 
 	/**
@@ -64,7 +94,7 @@ final class ThemeBuilderPage {
 	 * @param mixed $hook Hook suffix.
 	 */
 	public static function assets( mixed $hook ): void {
-		if ( 'appearance_page_' . self::PAGE !== $hook ) {
+		if ( ! is_string( $hook ) || ! str_ends_with( $hook, '_page_' . self::PAGE ) ) {
 			return;
 		}
 

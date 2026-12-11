@@ -1,0 +1,5096 @@
+{
+  "slug": "bloom",
+  "title": "Bloom",
+  "category": "Builder addons · Pastel",
+  "description": "Soft pastel gradient blobs, pill buttons, rounded cards and a friendly gradient call to action for a widget or addon marketing site.",
+  "tokens": {
+    "colors": [
+      {
+        "slug": "bg",
+        "name": "Background",
+        "value": "#ffffff",
+        "dark": "#14111f"
+      },
+      {
+        "slug": "surface",
+        "name": "Surface",
+        "value": "#fff7fb",
+        "dark": "#1d1830"
+      },
+      {
+        "slug": "text",
+        "name": "Ink",
+        "value": "#1f1b2e",
+        "dark": "#f3effa"
+      },
+      {
+        "slug": "muted",
+        "name": "Muted",
+        "value": "#6b647d",
+        "dark": "#a8a0c0"
+      },
+      {
+        "slug": "line",
+        "name": "Line",
+        "value": "#eadff0",
+        "dark": "#2f2848"
+      },
+      {
+        "slug": "primary",
+        "name": "Pink",
+        "value": "#ec4899",
+        "dark": "#f472b6"
+      },
+      {
+        "slug": "secondary",
+        "name": "Violet",
+        "value": "#8b5cf6",
+        "dark": "#a78bfa"
+      },
+      {
+        "slug": "accent",
+        "name": "Mint",
+        "value": "#34d399",
+        "dark": "#34d399"
+      },
+      {
+        "slug": "light",
+        "name": "Light",
+        "value": "#fff7fb",
+        "dark": "#1d1830"
+      }
+    ],
+    "fonts": [
+      {
+        "slug": "heading",
+        "name": "Heading",
+        "stack": "'Nunito', 'Inter', system-ui, sans-serif"
+      },
+      {
+        "slug": "body",
+        "name": "Body",
+        "stack": "'Inter', system-ui, sans-serif"
+      },
+      {
+        "slug": "mono",
+        "name": "Mono",
+        "stack": "ui-monospace, monospace"
+      },
+      {
+        "slug": "accent",
+        "name": "Accent",
+        "stack": "'Nunito', system-ui, sans-serif"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "front": true,
+      "tree": {
+        "version": 1,
+        "root": [
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "110px",
+                  "right": "24px",
+                  "bottom": "90px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-surface)",
+                "overflow": "hidden"
+              },
+              "mobile": {
+                "padding": {
+                  "top": "60px",
+                  "right": "20px",
+                  "bottom": "60px",
+                  "left": "20px"
+                }
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_1",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start"
+                },
+                "style": {
+                  "desktop": {
+                    "position": "relative",
+                    "textAlign": "center"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": ""
+                    },
+                    "style": {
+                      "desktop": {
+                        "position": "absolute",
+                        "top": "-80px",
+                        "left": "-60px",
+                        "width": "360px",
+                        "height": "360px",
+                        "borderRadius": "50%",
+                        "backgroundColor": "#fbcfe8",
+                        "filter": "blur(60px)",
+                        "opacity": ".6",
+                        "pointerEvents": "none"
+                      }
+                    },
+                    "id": "n_c8628820"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": ""
+                    },
+                    "style": {
+                      "desktop": {
+                        "position": "absolute",
+                        "top": "40px",
+                        "left": "60%",
+                        "width": "420px",
+                        "height": "420px",
+                        "borderRadius": "50%",
+                        "backgroundColor": "#c7d2fe",
+                        "filter": "blur(60px)",
+                        "opacity": ".6",
+                        "pointerEvents": "none"
+                      }
+                    },
+                    "id": "n_a5c9270a"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": ""
+                    },
+                    "style": {
+                      "desktop": {
+                        "position": "absolute",
+                        "top": "240px",
+                        "left": "30%",
+                        "width": "300px",
+                        "height": "300px",
+                        "borderRadius": "50%",
+                        "backgroundColor": "#bbf7d0",
+                        "filter": "blur(60px)",
+                        "opacity": ".6",
+                        "pointerEvents": "none"
+                      }
+                    },
+                    "id": "n_409c19d0"
+                  },
+                  {
+                    "type": "badge",
+                    "content": {
+                      "text": "Addons for page builders",
+                      "variant": "soft",
+                      "icon": "",
+                      "pill": true
+                    },
+                    "style": {
+                      "desktop": {
+                        "backgroundColor": "#fff",
+                        "color": "#be185d",
+                        "fontWeight": "700",
+                        "display": "inline-flex",
+                        "width": "fit-content",
+                        "maxWidth": "100%",
+                        "margin": {
+                          "top": "0px",
+                          "right": "auto",
+                          "bottom": "0px",
+                          "left": "auto"
+                        }
+                      }
+                    },
+                    "id": "n_b750a49f"
+                  },
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Beautiful widgets, effortlessly.",
+                      "level": "1"
+                    },
+                    "style": {
+                      "desktop": {
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800",
+                        "fontSize": "72px",
+                        "lineHeight": "1.05",
+                        "textAlign": "center",
+                        "margin": {
+                          "top": "18px",
+                          "right": "0px",
+                          "bottom": "14px",
+                          "left": "0px"
+                        },
+                        "position": "relative"
+                      },
+                      "tablet": {
+                        "fontSize": "54px"
+                      },
+                      "mobile": {
+                        "fontSize": "38px"
+                      }
+                    },
+                    "advanced": {
+                      "fx": {
+                        "animIn": "fade-up"
+                      }
+                    },
+                    "id": "n_ff9112d5"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "Over 100 colourful widgets and ready-made sections that make your pages shine."
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "var(--wee-color-muted)",
+                        "textAlign": "center",
+                        "fontSize": "20px",
+                        "maxWidth": "620px",
+                        "margin": {
+                          "top": "0px",
+                          "right": "auto",
+                          "bottom": "0px",
+                          "left": "auto"
+                        },
+                        "position": "relative"
+                      }
+                    },
+                    "advanced": {
+                      "fx": {
+                        "animIn": "fade-up",
+                        "animDelay": 200
+                      }
+                    },
+                    "id": "n_3ffc9d75"
+                  },
+                  {
+                    "type": "container",
+                    "content": {
+                      "tag": "div",
+                      "contentWidth": "full"
+                    },
+                    "style": {
+                      "desktop": {
+                        "display": "flex",
+                        "justifyContent": "center",
+                        "gap": "14px",
+                        "padding": {
+                          "top": "28px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        },
+                        "position": "relative"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "column",
+                        "content": {
+                          "width": "1_1",
+                          "widthMobile": "1_1",
+                          "verticalAlign": "start"
+                        },
+                        "children": [
+                          {
+                            "type": "button",
+                            "content": {
+                              "text": "Get started free",
+                              "url": "#"
+                            },
+                            "style": {
+                              "desktop": {
+                                "backgroundColor": "#db2777",
+                                "color": "#fff",
+                                "padding": {
+                                  "top": "14px",
+                                  "right": "30px",
+                                  "bottom": "14px",
+                                  "left": "30px"
+                                },
+                                "borderRadius": "999px",
+                                "fontWeight": "700"
+                              },
+                              "hover": {
+                                "transform": "translate(0, -2px)",
+                                "boxShadow": "0 10px 24px rgba(236,72,153,.35)"
+                              }
+                            },
+                            "id": "n_f1b614c4"
+                          },
+                          {
+                            "type": "button",
+                            "content": {
+                              "text": "Watch demo",
+                              "url": "#"
+                            },
+                            "style": {
+                              "desktop": {
+                                "backgroundColor": "#6366f1",
+                                "color": "#fff",
+                                "padding": {
+                                  "top": "14px",
+                                  "right": "30px",
+                                  "bottom": "14px",
+                                  "left": "30px"
+                                },
+                                "borderRadius": "999px",
+                                "fontWeight": "700",
+                                "margin": {
+                                  "top": "0px",
+                                  "right": "0px",
+                                  "bottom": "0px",
+                                  "left": "12px"
+                                }
+                              },
+                              "hover": {
+                                "transform": "translate(0, -2px)",
+                                "boxShadow": "0 10px 24px rgba(236,72,153,.35)"
+                              }
+                            },
+                            "id": "n_982ba7f5"
+                          }
+                        ],
+                        "id": "n_28946f70",
+                        "style": {
+                          "desktop": {
+                            "display": "flex",
+                            "flexDirection": "row",
+                            "flexWrap": "wrap",
+                            "alignItems": "center",
+                            "gap": "12px",
+                            "justifyContent": "center"
+                          }
+                        }
+                      }
+                    ],
+                    "id": "n_097ce452"
+                  }
+                ],
+                "id": "n_fff02def"
+              }
+            ],
+            "id": "n_0441c5b4"
+          },
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "80px",
+                  "right": "24px",
+                  "bottom": "36px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-bg)"
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_1",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start"
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "A widget for everything",
+                      "level": "2"
+                    },
+                    "style": {
+                      "desktop": {
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800",
+                        "fontSize": "44px",
+                        "textAlign": "center"
+                      }
+                    },
+                    "id": "n_873dcef3"
+                  }
+                ],
+                "id": "n_f0e5815e"
+              }
+            ],
+            "id": "n_46dfce21"
+          },
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "0px",
+                  "right": "24px",
+                  "bottom": "88px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-bg)"
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_2"
+                },
+                "style": {
+                  "desktop": {
+                    "backgroundColor": "#fde2e4",
+                    "color": "#1f1b2e",
+                    "borderRadius": "24px",
+                    "padding": {
+                      "top": "30px",
+                      "right": "30px",
+                      "bottom": "30px",
+                      "left": "30px"
+                    }
+                  },
+                  "hover": {
+                    "transform": "translate(0, -6px)"
+                  }
+                },
+                "advanced": {
+                  "fx": {
+                    "animIn": "fade-up",
+                    "animDelay": 0
+                  }
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Slider",
+                      "level": "3"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#1f1b2e",
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800"
+                      }
+                    },
+                    "id": "n_4d101a49"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "A polished, customisable widget that looks great out of the box."
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#5b5470"
+                      }
+                    },
+                    "id": "n_e5822074"
+                  },
+                  {
+                    "type": "button",
+                    "content": {
+                      "text": "Explore →",
+                      "url": "#"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#be185d",
+                        "fontWeight": "700",
+                        "padding": {
+                          "top": "10px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_fbbcea3d"
+                  }
+                ],
+                "id": "n_f3acd519"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_2"
+                },
+                "style": {
+                  "desktop": {
+                    "backgroundColor": "#e0e7ff",
+                    "color": "#1f1b2e",
+                    "borderRadius": "24px",
+                    "padding": {
+                      "top": "30px",
+                      "right": "30px",
+                      "bottom": "30px",
+                      "left": "30px"
+                    }
+                  },
+                  "hover": {
+                    "transform": "translate(0, -6px)"
+                  }
+                },
+                "advanced": {
+                  "fx": {
+                    "animIn": "fade-up",
+                    "animDelay": 60
+                  }
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Pricing table",
+                      "level": "3"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#1f1b2e",
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800"
+                      }
+                    },
+                    "id": "n_65060283"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "A polished, customisable widget that looks great out of the box."
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#5b5470"
+                      }
+                    },
+                    "id": "n_55815b27"
+                  },
+                  {
+                    "type": "button",
+                    "content": {
+                      "text": "Explore →",
+                      "url": "#"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#be185d",
+                        "fontWeight": "700",
+                        "padding": {
+                          "top": "10px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_6cc328ad"
+                  }
+                ],
+                "id": "n_c30194c2"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_2"
+                },
+                "style": {
+                  "desktop": {
+                    "backgroundColor": "#dcfce7",
+                    "color": "#1f1b2e",
+                    "borderRadius": "24px",
+                    "padding": {
+                      "top": "30px",
+                      "right": "30px",
+                      "bottom": "30px",
+                      "left": "30px"
+                    }
+                  },
+                  "hover": {
+                    "transform": "translate(0, -6px)"
+                  }
+                },
+                "advanced": {
+                  "fx": {
+                    "animIn": "fade-up",
+                    "animDelay": 120
+                  }
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Team",
+                      "level": "3"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#1f1b2e",
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800"
+                      }
+                    },
+                    "id": "n_ea2feb90"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "A polished, customisable widget that looks great out of the box."
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#5b5470"
+                      }
+                    },
+                    "id": "n_a4a7c65a"
+                  },
+                  {
+                    "type": "button",
+                    "content": {
+                      "text": "Explore →",
+                      "url": "#"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#be185d",
+                        "fontWeight": "700",
+                        "padding": {
+                          "top": "10px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_918eea3b"
+                  }
+                ],
+                "id": "n_3c542ccd"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_2"
+                },
+                "style": {
+                  "desktop": {
+                    "backgroundColor": "#fef3c7",
+                    "color": "#1f1b2e",
+                    "borderRadius": "24px",
+                    "padding": {
+                      "top": "30px",
+                      "right": "30px",
+                      "bottom": "30px",
+                      "left": "30px"
+                    }
+                  },
+                  "hover": {
+                    "transform": "translate(0, -6px)"
+                  }
+                },
+                "advanced": {
+                  "fx": {
+                    "animIn": "fade-up",
+                    "animDelay": 180
+                  }
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Gallery",
+                      "level": "3"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#1f1b2e",
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800"
+                      }
+                    },
+                    "id": "n_c6beb037"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "A polished, customisable widget that looks great out of the box."
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#5b5470"
+                      }
+                    },
+                    "id": "n_73067406"
+                  },
+                  {
+                    "type": "button",
+                    "content": {
+                      "text": "Explore →",
+                      "url": "#"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#be185d",
+                        "fontWeight": "700",
+                        "padding": {
+                          "top": "10px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_d78db483"
+                  }
+                ],
+                "id": "n_6a8df949"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_2"
+                },
+                "style": {
+                  "desktop": {
+                    "backgroundColor": "#cffafe",
+                    "color": "#1f1b2e",
+                    "borderRadius": "24px",
+                    "padding": {
+                      "top": "30px",
+                      "right": "30px",
+                      "bottom": "30px",
+                      "left": "30px"
+                    }
+                  },
+                  "hover": {
+                    "transform": "translate(0, -6px)"
+                  }
+                },
+                "advanced": {
+                  "fx": {
+                    "animIn": "fade-up",
+                    "animDelay": 240
+                  }
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Counter",
+                      "level": "3"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#1f1b2e",
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800"
+                      }
+                    },
+                    "id": "n_1630aeb9"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "A polished, customisable widget that looks great out of the box."
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#5b5470"
+                      }
+                    },
+                    "id": "n_990e369a"
+                  },
+                  {
+                    "type": "button",
+                    "content": {
+                      "text": "Explore →",
+                      "url": "#"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#be185d",
+                        "fontWeight": "700",
+                        "padding": {
+                          "top": "10px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_82fe665d"
+                  }
+                ],
+                "id": "n_ca4f1c16"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_2"
+                },
+                "style": {
+                  "desktop": {
+                    "backgroundColor": "#fae8ff",
+                    "color": "#1f1b2e",
+                    "borderRadius": "24px",
+                    "padding": {
+                      "top": "30px",
+                      "right": "30px",
+                      "bottom": "30px",
+                      "left": "30px"
+                    }
+                  },
+                  "hover": {
+                    "transform": "translate(0, -6px)"
+                  }
+                },
+                "advanced": {
+                  "fx": {
+                    "animIn": "fade-up",
+                    "animDelay": 300
+                  }
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Timeline",
+                      "level": "3"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#1f1b2e",
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800"
+                      }
+                    },
+                    "id": "n_0668e2e9"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "A polished, customisable widget that looks great out of the box."
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#5b5470"
+                      }
+                    },
+                    "id": "n_943524ac"
+                  },
+                  {
+                    "type": "button",
+                    "content": {
+                      "text": "Explore →",
+                      "url": "#"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#be185d",
+                        "fontWeight": "700",
+                        "padding": {
+                          "top": "10px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_bc2c7954"
+                  }
+                ],
+                "id": "n_9b371015"
+              }
+            ],
+            "id": "n_18736f64"
+          },
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "72px",
+                  "right": "24px",
+                  "bottom": "72px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-light)"
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_2",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_1"
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Designed to be loved",
+                      "level": "2"
+                    },
+                    "style": {
+                      "desktop": {
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800",
+                        "fontSize": "42px"
+                      }
+                    },
+                    "id": "n_d641ba64"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "Every widget is responsive, accessible and styled with a gentle touch."
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "var(--wee-color-muted)",
+                        "fontSize": "18px"
+                      }
+                    },
+                    "id": "n_99908230"
+                  },
+                  {
+                    "type": "icon-list",
+                    "content": {
+                      "items": [
+                        {
+                          "icon": "check",
+                          "text": "Fully responsive",
+                          "link": {
+                            "url": "",
+                            "target": "",
+                            "rel": ""
+                          }
+                        },
+                        {
+                          "icon": "check",
+                          "text": "Accessible by default",
+                          "link": {
+                            "url": "",
+                            "target": "",
+                            "rel": ""
+                          }
+                        },
+                        {
+                          "icon": "check",
+                          "text": "Dark mode ready",
+                          "link": {
+                            "url": "",
+                            "target": "",
+                            "rel": ""
+                          }
+                        },
+                        {
+                          "icon": "check",
+                          "text": "Fast and lightweight",
+                          "link": {
+                            "url": "",
+                            "target": "",
+                            "rel": ""
+                          }
+                        }
+                      ],
+                      "layout": "stack"
+                    },
+                    "style": {
+                      "desktop": {
+                        "margin": {
+                          "top": "16px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        },
+                        "color": "var(--wee-color-text)"
+                      }
+                    },
+                    "id": "n_4497c86c"
+                  }
+                ],
+                "id": "n_67c4ab48"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_2",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "center",
+                  "widthTablet": "1_1"
+                },
+                "children": [
+                  {
+                    "type": "browser-frame",
+                    "content": {
+                      "address": "yourpage.com",
+                      "theme": "light"
+                    },
+                    "style": {
+                      "desktop": {
+                        "borderRadius": "20px"
+                      }
+                    },
+                    "id": "n_47fdc6dd"
+                  }
+                ],
+                "id": "n_700474f1"
+              }
+            ],
+            "id": "n_f3fc5548"
+          },
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "64px",
+                  "right": "24px",
+                  "bottom": "24px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-bg)"
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_1",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start"
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Kind words",
+                      "level": "2"
+                    },
+                    "style": {
+                      "desktop": {
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800",
+                        "fontSize": "40px",
+                        "textAlign": "center"
+                      }
+                    },
+                    "id": "n_c67b472f"
+                  }
+                ],
+                "id": "n_c8179575"
+              }
+            ],
+            "id": "n_db194797"
+          },
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "0px",
+                  "right": "24px",
+                  "bottom": "80px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-bg)"
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_1"
+                },
+                "children": [
+                  {
+                    "type": "testimonial",
+                    "content": {
+                      "quote": "The widgets saved me days of work and look stunning.",
+                      "name": "Ava Brooks",
+                      "role": "Designer",
+                      "rating": 5
+                    },
+                    "style": {
+                      "desktop": {
+                        "backgroundColor": "#fff",
+                        "color": "#1f1b2e",
+                        "borderRadius": "24px",
+                        "padding": {
+                          "top": "30px",
+                          "right": "30px",
+                          "bottom": "30px",
+                          "left": "30px"
+                        },
+                        "boxShadow": "0 12px 30px rgba(99,102,241,.12)"
+                      }
+                    },
+                    "id": "n_77bbc488"
+                  }
+                ],
+                "id": "n_c51f92a0"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_1"
+                },
+                "children": [
+                  {
+                    "type": "testimonial",
+                    "content": {
+                      "quote": "My clients keep asking which tool I used for the layout.",
+                      "name": "Leo Park",
+                      "role": "Agency lead",
+                      "rating": 5
+                    },
+                    "style": {
+                      "desktop": {
+                        "backgroundColor": "#fff",
+                        "color": "#1f1b2e",
+                        "borderRadius": "24px",
+                        "padding": {
+                          "top": "30px",
+                          "right": "30px",
+                          "bottom": "30px",
+                          "left": "30px"
+                        },
+                        "boxShadow": "0 12px 30px rgba(99,102,241,.12)"
+                      }
+                    },
+                    "id": "n_74a6f677"
+                  }
+                ],
+                "id": "n_bb713b74"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_1"
+                },
+                "children": [
+                  {
+                    "type": "testimonial",
+                    "content": {
+                      "quote": "So many options and still easy to use.",
+                      "name": "Nina Cole",
+                      "role": "Developer",
+                      "rating": 5
+                    },
+                    "style": {
+                      "desktop": {
+                        "backgroundColor": "#fff",
+                        "color": "#1f1b2e",
+                        "borderRadius": "24px",
+                        "padding": {
+                          "top": "30px",
+                          "right": "30px",
+                          "bottom": "30px",
+                          "left": "30px"
+                        },
+                        "boxShadow": "0 12px 30px rgba(99,102,241,.12)"
+                      }
+                    },
+                    "id": "n_80d61a27"
+                  }
+                ],
+                "id": "n_92705ffd"
+              }
+            ],
+            "id": "n_9645370b"
+          },
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "72px",
+                  "right": "24px",
+                  "bottom": "28px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-bg)"
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_1",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start"
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Pick your plan",
+                      "level": "2"
+                    },
+                    "style": {
+                      "desktop": {
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800",
+                        "fontSize": "44px",
+                        "textAlign": "center"
+                      }
+                    },
+                    "id": "n_6e5301f7"
+                  }
+                ],
+                "id": "n_39f13dc9"
+              }
+            ],
+            "id": "n_ebbe2754"
+          },
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "0px",
+                  "right": "24px",
+                  "bottom": "88px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-bg)"
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_1"
+                },
+                "style": {
+                  "desktop": {
+                    "borderRadius": "24px",
+                    "overflow": "hidden"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "pricing-plan",
+                    "content": {
+                      "name": "Personal",
+                      "currency": "$",
+                      "monthly": "39",
+                      "yearly": "39",
+                      "badge": "",
+                      "featured": false,
+                      "features": [
+                        {
+                          "text": "1 site"
+                        },
+                        {
+                          "text": "All widgets"
+                        },
+                        {
+                          "text": "Email support"
+                        }
+                      ],
+                      "buttonText": "Get started",
+                      "buttonLink": {
+                        "url": "#",
+                        "target": "",
+                        "rel": ""
+                      }
+                    },
+                    "id": "n_87e61a2a"
+                  }
+                ],
+                "id": "n_091c44c4"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_1"
+                },
+                "style": {
+                  "desktop": {
+                    "borderRadius": "24px",
+                    "overflow": "hidden"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "pricing-plan",
+                    "content": {
+                      "name": "Plus",
+                      "currency": "$",
+                      "monthly": "79",
+                      "yearly": "79",
+                      "badge": "Favourite",
+                      "featured": true,
+                      "features": [
+                        {
+                          "text": "5 sites"
+                        },
+                        {
+                          "text": "All widgets"
+                        },
+                        {
+                          "text": "Pro sections"
+                        },
+                        {
+                          "text": "Priority support"
+                        }
+                      ],
+                      "buttonText": "Get started",
+                      "buttonLink": {
+                        "url": "#",
+                        "target": "",
+                        "rel": ""
+                      }
+                    },
+                    "id": "n_41467c29"
+                  }
+                ],
+                "id": "n_7f76c458"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_1"
+                },
+                "style": {
+                  "desktop": {
+                    "borderRadius": "24px",
+                    "overflow": "hidden"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "pricing-plan",
+                    "content": {
+                      "name": "Studio",
+                      "currency": "$",
+                      "monthly": "149",
+                      "yearly": "149",
+                      "badge": "",
+                      "featured": false,
+                      "features": [
+                        {
+                          "text": "Unlimited sites"
+                        },
+                        {
+                          "text": "Everything in Plus"
+                        },
+                        {
+                          "text": "White label"
+                        }
+                      ],
+                      "buttonText": "Get started",
+                      "buttonLink": {
+                        "url": "#",
+                        "target": "",
+                        "rel": ""
+                      }
+                    },
+                    "id": "n_3cf8951b"
+                  }
+                ],
+                "id": "n_91ccbd77"
+              }
+            ],
+            "id": "n_7a40729d"
+          },
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "64px",
+                  "right": "24px",
+                  "bottom": "88px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-bg)"
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start"
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Questions",
+                      "level": "2"
+                    },
+                    "style": {
+                      "desktop": {
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800",
+                        "fontSize": "38px"
+                      }
+                    },
+                    "id": "n_00ce8788"
+                  }
+                ],
+                "id": "n_62b7f531"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "2_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start"
+                },
+                "children": [
+                  {
+                    "type": "accordion",
+                    "content": {
+                      "items": [
+                        {
+                          "title": "Does it work with any theme?",
+                          "content": "<p>Yes, widgets inherit your theme styles.</p>"
+                        },
+                        {
+                          "title": "Is there a free version?",
+                          "content": "<p>Yes, with plenty of widgets included.</p>"
+                        },
+                        {
+                          "title": "Do I get updates?",
+                          "content": "<p>All plans include a year of updates.</p>"
+                        }
+                      ],
+                      "singleOpen": true,
+                      "firstOpen": true,
+                      "icon": "plus"
+                    },
+                    "id": "n_97376018"
+                  }
+                ],
+                "id": "n_76806330"
+              }
+            ],
+            "id": "n_14e5c92a"
+          },
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "90px",
+                  "right": "24px",
+                  "bottom": "90px",
+                  "left": "24px"
+                },
+                "backgroundImage": "linear-gradient(135deg,#ec4899,#8b5cf6)",
+                "borderRadius": "32px",
+                "margin": {
+                  "top": "0px",
+                  "right": "auto",
+                  "bottom": "60px",
+                  "left": "auto"
+                }
+              },
+              "mobile": {
+                "padding": {
+                  "top": "56px",
+                  "right": "20px",
+                  "bottom": "56px",
+                  "left": "20px"
+                },
+                "margin": {
+                  "top": "0px",
+                  "right": "0px",
+                  "bottom": "40px",
+                  "left": "0px"
+                }
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_1",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start"
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Make your pages bloom.",
+                      "level": "2"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#fff",
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800",
+                        "fontSize": "50px",
+                        "textAlign": "center"
+                      },
+                      "mobile": {
+                        "fontSize": "32px"
+                      }
+                    },
+                    "id": "n_1500b86b"
+                  },
+                  {
+                    "type": "container",
+                    "content": {
+                      "tag": "div",
+                      "contentWidth": "full"
+                    },
+                    "style": {
+                      "desktop": {
+                        "display": "flex",
+                        "justifyContent": "center",
+                        "padding": {
+                          "top": "18px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "column",
+                        "content": {
+                          "width": "1_1",
+                          "widthMobile": "1_1",
+                          "verticalAlign": "start"
+                        },
+                        "children": [
+                          {
+                            "type": "button",
+                            "content": {
+                              "text": "Start free",
+                              "url": "#"
+                            },
+                            "style": {
+                              "desktop": {
+                                "backgroundColor": "#fff",
+                                "color": "var(--wee-color-primary)",
+                                "padding": {
+                                  "top": "14px",
+                                  "right": "30px",
+                                  "bottom": "14px",
+                                  "left": "30px"
+                                },
+                                "borderRadius": "999px",
+                                "fontWeight": "700",
+                                "alignSelf": "center"
+                              },
+                              "hover": {
+                                "transform": "translate(0, -2px)",
+                                "boxShadow": "0 10px 24px rgba(236,72,153,.35)"
+                              }
+                            },
+                            "id": "n_c8127d31"
+                          }
+                        ],
+                        "id": "n_afa3743d"
+                      }
+                    ],
+                    "id": "n_a38459ab"
+                  }
+                ],
+                "id": "n_609ebc1d"
+              }
+            ],
+            "id": "n_9452a0a0"
+          }
+        ]
+      }
+    },
+    {
+      "key": "pricing",
+      "title": "Pricing",
+      "front": false,
+      "tree": {
+        "version": 1,
+        "root": [
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "72px",
+                  "right": "24px",
+                  "bottom": "28px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-bg)"
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_1",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start"
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Pick your plan",
+                      "level": "2"
+                    },
+                    "style": {
+                      "desktop": {
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800",
+                        "fontSize": "44px",
+                        "textAlign": "center"
+                      }
+                    },
+                    "id": "n_e1402fac"
+                  }
+                ],
+                "id": "n_f12bcde9"
+              }
+            ],
+            "id": "n_dfe60dc2"
+          },
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "0px",
+                  "right": "24px",
+                  "bottom": "88px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-bg)"
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_1"
+                },
+                "style": {
+                  "desktop": {
+                    "borderRadius": "24px",
+                    "overflow": "hidden"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "pricing-plan",
+                    "content": {
+                      "name": "Personal",
+                      "currency": "$",
+                      "monthly": "39",
+                      "yearly": "39",
+                      "badge": "",
+                      "featured": false,
+                      "features": [
+                        {
+                          "text": "1 site"
+                        },
+                        {
+                          "text": "All widgets"
+                        },
+                        {
+                          "text": "Email support"
+                        }
+                      ],
+                      "buttonText": "Get started",
+                      "buttonLink": {
+                        "url": "#",
+                        "target": "",
+                        "rel": ""
+                      }
+                    },
+                    "id": "n_e3c8053c"
+                  }
+                ],
+                "id": "n_0fa55421"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_1"
+                },
+                "style": {
+                  "desktop": {
+                    "borderRadius": "24px",
+                    "overflow": "hidden"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "pricing-plan",
+                    "content": {
+                      "name": "Plus",
+                      "currency": "$",
+                      "monthly": "79",
+                      "yearly": "79",
+                      "badge": "Favourite",
+                      "featured": true,
+                      "features": [
+                        {
+                          "text": "5 sites"
+                        },
+                        {
+                          "text": "All widgets"
+                        },
+                        {
+                          "text": "Pro sections"
+                        },
+                        {
+                          "text": "Priority support"
+                        }
+                      ],
+                      "buttonText": "Get started",
+                      "buttonLink": {
+                        "url": "#",
+                        "target": "",
+                        "rel": ""
+                      }
+                    },
+                    "id": "n_304da025"
+                  }
+                ],
+                "id": "n_fabc7a4f"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_1"
+                },
+                "style": {
+                  "desktop": {
+                    "borderRadius": "24px",
+                    "overflow": "hidden"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "pricing-plan",
+                    "content": {
+                      "name": "Studio",
+                      "currency": "$",
+                      "monthly": "149",
+                      "yearly": "149",
+                      "badge": "",
+                      "featured": false,
+                      "features": [
+                        {
+                          "text": "Unlimited sites"
+                        },
+                        {
+                          "text": "Everything in Plus"
+                        },
+                        {
+                          "text": "White label"
+                        }
+                      ],
+                      "buttonText": "Get started",
+                      "buttonLink": {
+                        "url": "#",
+                        "target": "",
+                        "rel": ""
+                      }
+                    },
+                    "id": "n_6dad24aa"
+                  }
+                ],
+                "id": "n_bc0f7af4"
+              }
+            ],
+            "id": "n_e9d737a9"
+          },
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "64px",
+                  "right": "24px",
+                  "bottom": "88px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-bg)"
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start"
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Questions",
+                      "level": "2"
+                    },
+                    "style": {
+                      "desktop": {
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800",
+                        "fontSize": "38px"
+                      }
+                    },
+                    "id": "n_40007def"
+                  }
+                ],
+                "id": "n_722e61bb"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "2_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start"
+                },
+                "children": [
+                  {
+                    "type": "accordion",
+                    "content": {
+                      "items": [
+                        {
+                          "title": "Does it work with any theme?",
+                          "content": "<p>Yes, widgets inherit your theme styles.</p>"
+                        },
+                        {
+                          "title": "Is there a free version?",
+                          "content": "<p>Yes, with plenty of widgets included.</p>"
+                        },
+                        {
+                          "title": "Do I get updates?",
+                          "content": "<p>All plans include a year of updates.</p>"
+                        }
+                      ],
+                      "singleOpen": true,
+                      "firstOpen": true,
+                      "icon": "plus"
+                    },
+                    "id": "n_5dc4761f"
+                  }
+                ],
+                "id": "n_bac97601"
+              }
+            ],
+            "id": "n_f0be2b44"
+          },
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "90px",
+                  "right": "24px",
+                  "bottom": "90px",
+                  "left": "24px"
+                },
+                "backgroundImage": "linear-gradient(135deg,#ec4899,#8b5cf6)",
+                "borderRadius": "32px",
+                "margin": {
+                  "top": "0px",
+                  "right": "auto",
+                  "bottom": "60px",
+                  "left": "auto"
+                }
+              },
+              "mobile": {
+                "padding": {
+                  "top": "56px",
+                  "right": "20px",
+                  "bottom": "56px",
+                  "left": "20px"
+                },
+                "margin": {
+                  "top": "0px",
+                  "right": "0px",
+                  "bottom": "40px",
+                  "left": "0px"
+                }
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_1",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start"
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Make your pages bloom.",
+                      "level": "2"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#fff",
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800",
+                        "fontSize": "50px",
+                        "textAlign": "center"
+                      },
+                      "mobile": {
+                        "fontSize": "32px"
+                      }
+                    },
+                    "id": "n_00dfe76f"
+                  },
+                  {
+                    "type": "container",
+                    "content": {
+                      "tag": "div",
+                      "contentWidth": "full"
+                    },
+                    "style": {
+                      "desktop": {
+                        "display": "flex",
+                        "justifyContent": "center",
+                        "padding": {
+                          "top": "18px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "column",
+                        "content": {
+                          "width": "1_1",
+                          "widthMobile": "1_1",
+                          "verticalAlign": "start"
+                        },
+                        "children": [
+                          {
+                            "type": "button",
+                            "content": {
+                              "text": "Start free",
+                              "url": "#"
+                            },
+                            "style": {
+                              "desktop": {
+                                "backgroundColor": "#fff",
+                                "color": "var(--wee-color-primary)",
+                                "padding": {
+                                  "top": "14px",
+                                  "right": "30px",
+                                  "bottom": "14px",
+                                  "left": "30px"
+                                },
+                                "borderRadius": "999px",
+                                "fontWeight": "700",
+                                "alignSelf": "center"
+                              },
+                              "hover": {
+                                "transform": "translate(0, -2px)",
+                                "boxShadow": "0 10px 24px rgba(236,72,153,.35)"
+                              }
+                            },
+                            "id": "n_e4fcc6da"
+                          }
+                        ],
+                        "id": "n_8b21780a"
+                      }
+                    ],
+                    "id": "n_23b9cdde"
+                  }
+                ],
+                "id": "n_fc135955"
+              }
+            ],
+            "id": "n_44572278"
+          }
+        ]
+      }
+    },
+    {
+      "key": "widgets",
+      "title": "Widgets",
+      "front": false,
+      "tree": {
+        "version": 1,
+        "root": [
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "80px",
+                  "right": "24px",
+                  "bottom": "36px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-bg)"
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_1",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start"
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "A widget for everything",
+                      "level": "2"
+                    },
+                    "style": {
+                      "desktop": {
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800",
+                        "fontSize": "44px",
+                        "textAlign": "center"
+                      }
+                    },
+                    "id": "n_2bb09c46"
+                  }
+                ],
+                "id": "n_028fbdf0"
+              }
+            ],
+            "id": "n_2d8401cc"
+          },
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "0px",
+                  "right": "24px",
+                  "bottom": "88px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-bg)"
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_2"
+                },
+                "style": {
+                  "desktop": {
+                    "backgroundColor": "#fde2e4",
+                    "color": "#1f1b2e",
+                    "borderRadius": "24px",
+                    "padding": {
+                      "top": "30px",
+                      "right": "30px",
+                      "bottom": "30px",
+                      "left": "30px"
+                    }
+                  },
+                  "hover": {
+                    "transform": "translate(0, -6px)"
+                  }
+                },
+                "advanced": {
+                  "fx": {
+                    "animIn": "fade-up",
+                    "animDelay": 0
+                  }
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Slider",
+                      "level": "3"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#1f1b2e",
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800"
+                      }
+                    },
+                    "id": "n_b2d55bb3"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "A polished, customisable widget that looks great out of the box."
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#5b5470"
+                      }
+                    },
+                    "id": "n_29bb88b3"
+                  },
+                  {
+                    "type": "button",
+                    "content": {
+                      "text": "Explore →",
+                      "url": "#"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#be185d",
+                        "fontWeight": "700",
+                        "padding": {
+                          "top": "10px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_cd414980"
+                  }
+                ],
+                "id": "n_9d63a307"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_2"
+                },
+                "style": {
+                  "desktop": {
+                    "backgroundColor": "#e0e7ff",
+                    "color": "#1f1b2e",
+                    "borderRadius": "24px",
+                    "padding": {
+                      "top": "30px",
+                      "right": "30px",
+                      "bottom": "30px",
+                      "left": "30px"
+                    }
+                  },
+                  "hover": {
+                    "transform": "translate(0, -6px)"
+                  }
+                },
+                "advanced": {
+                  "fx": {
+                    "animIn": "fade-up",
+                    "animDelay": 60
+                  }
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Pricing table",
+                      "level": "3"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#1f1b2e",
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800"
+                      }
+                    },
+                    "id": "n_63a59389"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "A polished, customisable widget that looks great out of the box."
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#5b5470"
+                      }
+                    },
+                    "id": "n_db41253c"
+                  },
+                  {
+                    "type": "button",
+                    "content": {
+                      "text": "Explore →",
+                      "url": "#"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#be185d",
+                        "fontWeight": "700",
+                        "padding": {
+                          "top": "10px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_0d7bbc4b"
+                  }
+                ],
+                "id": "n_196da113"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_2"
+                },
+                "style": {
+                  "desktop": {
+                    "backgroundColor": "#dcfce7",
+                    "color": "#1f1b2e",
+                    "borderRadius": "24px",
+                    "padding": {
+                      "top": "30px",
+                      "right": "30px",
+                      "bottom": "30px",
+                      "left": "30px"
+                    }
+                  },
+                  "hover": {
+                    "transform": "translate(0, -6px)"
+                  }
+                },
+                "advanced": {
+                  "fx": {
+                    "animIn": "fade-up",
+                    "animDelay": 120
+                  }
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Team",
+                      "level": "3"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#1f1b2e",
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800"
+                      }
+                    },
+                    "id": "n_4008559a"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "A polished, customisable widget that looks great out of the box."
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#5b5470"
+                      }
+                    },
+                    "id": "n_4066d6d2"
+                  },
+                  {
+                    "type": "button",
+                    "content": {
+                      "text": "Explore →",
+                      "url": "#"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#be185d",
+                        "fontWeight": "700",
+                        "padding": {
+                          "top": "10px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_b78f239f"
+                  }
+                ],
+                "id": "n_e5848baa"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_2"
+                },
+                "style": {
+                  "desktop": {
+                    "backgroundColor": "#fef3c7",
+                    "color": "#1f1b2e",
+                    "borderRadius": "24px",
+                    "padding": {
+                      "top": "30px",
+                      "right": "30px",
+                      "bottom": "30px",
+                      "left": "30px"
+                    }
+                  },
+                  "hover": {
+                    "transform": "translate(0, -6px)"
+                  }
+                },
+                "advanced": {
+                  "fx": {
+                    "animIn": "fade-up",
+                    "animDelay": 180
+                  }
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Gallery",
+                      "level": "3"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#1f1b2e",
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800"
+                      }
+                    },
+                    "id": "n_8b22780e"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "A polished, customisable widget that looks great out of the box."
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#5b5470"
+                      }
+                    },
+                    "id": "n_ab34f8eb"
+                  },
+                  {
+                    "type": "button",
+                    "content": {
+                      "text": "Explore →",
+                      "url": "#"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#be185d",
+                        "fontWeight": "700",
+                        "padding": {
+                          "top": "10px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_f62ddfaf"
+                  }
+                ],
+                "id": "n_2e6caf57"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_2"
+                },
+                "style": {
+                  "desktop": {
+                    "backgroundColor": "#cffafe",
+                    "color": "#1f1b2e",
+                    "borderRadius": "24px",
+                    "padding": {
+                      "top": "30px",
+                      "right": "30px",
+                      "bottom": "30px",
+                      "left": "30px"
+                    }
+                  },
+                  "hover": {
+                    "transform": "translate(0, -6px)"
+                  }
+                },
+                "advanced": {
+                  "fx": {
+                    "animIn": "fade-up",
+                    "animDelay": 240
+                  }
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Counter",
+                      "level": "3"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#1f1b2e",
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800"
+                      }
+                    },
+                    "id": "n_fcebb590"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "A polished, customisable widget that looks great out of the box."
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#5b5470"
+                      }
+                    },
+                    "id": "n_a26755c0"
+                  },
+                  {
+                    "type": "button",
+                    "content": {
+                      "text": "Explore →",
+                      "url": "#"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#be185d",
+                        "fontWeight": "700",
+                        "padding": {
+                          "top": "10px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_f686cf4f"
+                  }
+                ],
+                "id": "n_9892da9b"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_2"
+                },
+                "style": {
+                  "desktop": {
+                    "backgroundColor": "#fae8ff",
+                    "color": "#1f1b2e",
+                    "borderRadius": "24px",
+                    "padding": {
+                      "top": "30px",
+                      "right": "30px",
+                      "bottom": "30px",
+                      "left": "30px"
+                    }
+                  },
+                  "hover": {
+                    "transform": "translate(0, -6px)"
+                  }
+                },
+                "advanced": {
+                  "fx": {
+                    "animIn": "fade-up",
+                    "animDelay": 300
+                  }
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Timeline",
+                      "level": "3"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#1f1b2e",
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800"
+                      }
+                    },
+                    "id": "n_5b47019c"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "A polished, customisable widget that looks great out of the box."
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#5b5470"
+                      }
+                    },
+                    "id": "n_18e01e56"
+                  },
+                  {
+                    "type": "button",
+                    "content": {
+                      "text": "Explore →",
+                      "url": "#"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#be185d",
+                        "fontWeight": "700",
+                        "padding": {
+                          "top": "10px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_b2a6357c"
+                  }
+                ],
+                "id": "n_c88ddc94"
+              }
+            ],
+            "id": "n_9ab7ce3d"
+          },
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "72px",
+                  "right": "24px",
+                  "bottom": "72px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-light)"
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_2",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_1"
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Designed to be loved",
+                      "level": "2"
+                    },
+                    "style": {
+                      "desktop": {
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800",
+                        "fontSize": "42px"
+                      }
+                    },
+                    "id": "n_45d5e9b2"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "Every widget is responsive, accessible and styled with a gentle touch."
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "var(--wee-color-muted)",
+                        "fontSize": "18px"
+                      }
+                    },
+                    "id": "n_cf41f7f7"
+                  },
+                  {
+                    "type": "icon-list",
+                    "content": {
+                      "items": [
+                        {
+                          "icon": "check",
+                          "text": "Fully responsive",
+                          "link": {
+                            "url": "",
+                            "target": "",
+                            "rel": ""
+                          }
+                        },
+                        {
+                          "icon": "check",
+                          "text": "Accessible by default",
+                          "link": {
+                            "url": "",
+                            "target": "",
+                            "rel": ""
+                          }
+                        },
+                        {
+                          "icon": "check",
+                          "text": "Dark mode ready",
+                          "link": {
+                            "url": "",
+                            "target": "",
+                            "rel": ""
+                          }
+                        },
+                        {
+                          "icon": "check",
+                          "text": "Fast and lightweight",
+                          "link": {
+                            "url": "",
+                            "target": "",
+                            "rel": ""
+                          }
+                        }
+                      ],
+                      "layout": "stack"
+                    },
+                    "style": {
+                      "desktop": {
+                        "margin": {
+                          "top": "16px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        },
+                        "color": "var(--wee-color-text)"
+                      }
+                    },
+                    "id": "n_e1202cdf"
+                  }
+                ],
+                "id": "n_6eae3b75"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_2",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "center",
+                  "widthTablet": "1_1"
+                },
+                "children": [
+                  {
+                    "type": "browser-frame",
+                    "content": {
+                      "address": "yourpage.com",
+                      "theme": "light"
+                    },
+                    "style": {
+                      "desktop": {
+                        "borderRadius": "20px"
+                      }
+                    },
+                    "id": "n_bf82edeb"
+                  }
+                ],
+                "id": "n_87196bf9"
+              }
+            ],
+            "id": "n_4b4d72f1"
+          },
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "90px",
+                  "right": "24px",
+                  "bottom": "90px",
+                  "left": "24px"
+                },
+                "backgroundImage": "linear-gradient(135deg,#ec4899,#8b5cf6)",
+                "borderRadius": "32px",
+                "margin": {
+                  "top": "0px",
+                  "right": "auto",
+                  "bottom": "60px",
+                  "left": "auto"
+                }
+              },
+              "mobile": {
+                "padding": {
+                  "top": "56px",
+                  "right": "20px",
+                  "bottom": "56px",
+                  "left": "20px"
+                },
+                "margin": {
+                  "top": "0px",
+                  "right": "0px",
+                  "bottom": "40px",
+                  "left": "0px"
+                }
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_1",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start"
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Make your pages bloom.",
+                      "level": "2"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#fff",
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800",
+                        "fontSize": "50px",
+                        "textAlign": "center"
+                      },
+                      "mobile": {
+                        "fontSize": "32px"
+                      }
+                    },
+                    "id": "n_41e0210e"
+                  },
+                  {
+                    "type": "container",
+                    "content": {
+                      "tag": "div",
+                      "contentWidth": "full"
+                    },
+                    "style": {
+                      "desktop": {
+                        "display": "flex",
+                        "justifyContent": "center",
+                        "padding": {
+                          "top": "18px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "column",
+                        "content": {
+                          "width": "1_1",
+                          "widthMobile": "1_1",
+                          "verticalAlign": "start"
+                        },
+                        "children": [
+                          {
+                            "type": "button",
+                            "content": {
+                              "text": "Start free",
+                              "url": "#"
+                            },
+                            "style": {
+                              "desktop": {
+                                "backgroundColor": "#fff",
+                                "color": "var(--wee-color-primary)",
+                                "padding": {
+                                  "top": "14px",
+                                  "right": "30px",
+                                  "bottom": "14px",
+                                  "left": "30px"
+                                },
+                                "borderRadius": "999px",
+                                "fontWeight": "700",
+                                "alignSelf": "center"
+                              },
+                              "hover": {
+                                "transform": "translate(0, -2px)",
+                                "boxShadow": "0 10px 24px rgba(236,72,153,.35)"
+                              }
+                            },
+                            "id": "n_0bdcfe76"
+                          }
+                        ],
+                        "id": "n_07216bdc"
+                      }
+                    ],
+                    "id": "n_dc56c759"
+                  }
+                ],
+                "id": "n_39f17311"
+              }
+            ],
+            "id": "n_70c908a3"
+          }
+        ]
+      }
+    }
+  ],
+  "templates": [
+    {
+      "title": "Bloom header",
+      "type": "header",
+      "tree": {
+        "version": 1,
+        "root": [
+          {
+            "type": "container",
+            "content": {
+              "tag": "header",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "14px",
+                  "right": "24px",
+                  "bottom": "14px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-bg)",
+                "backdropFilter": "blur(12px)",
+                "position": "sticky",
+                "top": "0",
+                "zIndex": 50
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_4",
+                  "widthMobile": "1_2",
+                  "verticalAlign": "center"
+                },
+                "children": [
+                  {
+                    "type": "site-logo",
+                    "content": {
+                      "linkHome": true,
+                      "maxWidth": 140
+                    },
+                    "id": "n_b98678e7"
+                  }
+                ],
+                "id": "n_0f739f07"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_2",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "center"
+                },
+                "children": [
+                  {
+                    "type": "nav-menu",
+                    "content": {},
+                    "id": "n_389cbb46"
+                  }
+                ],
+                "id": "n_f292d9b7"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_4",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "center"
+                },
+                "style": {
+                  "desktop": {
+                    "textAlign": "right"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "button",
+                    "content": {
+                      "text": "Get started",
+                      "url": "#"
+                    },
+                    "style": {
+                      "desktop": {
+                        "backgroundColor": "#db2777",
+                        "color": "#fff",
+                        "padding": {
+                          "top": "10px",
+                          "right": "22px",
+                          "bottom": "10px",
+                          "left": "22px"
+                        },
+                        "borderRadius": "999px",
+                        "fontWeight": "700"
+                      },
+                      "hover": {
+                        "transform": "translate(0, -2px)",
+                        "boxShadow": "0 10px 24px rgba(236,72,153,.35)"
+                      }
+                    },
+                    "id": "n_464840b6"
+                  }
+                ],
+                "id": "n_569a3e36"
+              }
+            ],
+            "id": "n_86079345"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Bloom footer",
+      "type": "footer",
+      "tree": {
+        "version": 1,
+        "root": [
+          {
+            "type": "container",
+            "content": {
+              "tag": "footer",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "64px",
+                  "right": "24px",
+                  "bottom": "40px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-surface)"
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "2_5",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_1"
+                },
+                "children": [
+                  {
+                    "type": "site-logo",
+                    "content": {
+                      "linkHome": true,
+                      "maxWidth": 120
+                    },
+                    "id": "n_7df564bd"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "Beautiful widgets, effortlessly."
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "var(--wee-color-muted)",
+                        "margin": {
+                          "top": "10px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_d9692945"
+                  }
+                ],
+                "id": "n_0bdf24a9"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_5",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_2"
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Product",
+                      "level": "4"
+                    },
+                    "style": {
+                      "desktop": {
+                        "fontFamily": "var(--wee-font-heading)",
+                        "margin": {
+                          "top": "0px",
+                          "right": "0px",
+                          "bottom": "10px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_cd10f4d4"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "<a href=\"#\">Widgets</a>"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "var(--wee-color-muted)",
+                        "margin": {
+                          "top": "0px",
+                          "right": "0px",
+                          "bottom": "6px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_7b14c4d3"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "<a href=\"#\">Pricing</a>"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "var(--wee-color-muted)",
+                        "margin": {
+                          "top": "0px",
+                          "right": "0px",
+                          "bottom": "6px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_bd0ee9c9"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "<a href=\"#\">Changelog</a>"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "var(--wee-color-muted)",
+                        "margin": {
+                          "top": "0px",
+                          "right": "0px",
+                          "bottom": "6px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_4b047e21"
+                  }
+                ],
+                "id": "n_e89d17ca"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_5",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_2"
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Help",
+                      "level": "4"
+                    },
+                    "style": {
+                      "desktop": {
+                        "fontFamily": "var(--wee-font-heading)",
+                        "margin": {
+                          "top": "0px",
+                          "right": "0px",
+                          "bottom": "10px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_9bfb2f0f"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "<a href=\"#\">Docs</a>"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "var(--wee-color-muted)",
+                        "margin": {
+                          "top": "0px",
+                          "right": "0px",
+                          "bottom": "6px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_1c2c3e75"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "<a href=\"#\">Support</a>"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "var(--wee-color-muted)",
+                        "margin": {
+                          "top": "0px",
+                          "right": "0px",
+                          "bottom": "6px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_95f1e5e8"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "<a href=\"#\">Community</a>"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "var(--wee-color-muted)",
+                        "margin": {
+                          "top": "0px",
+                          "right": "0px",
+                          "bottom": "6px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_691064b1"
+                  }
+                ],
+                "id": "n_7be359bc"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_5",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_2"
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Company",
+                      "level": "4"
+                    },
+                    "style": {
+                      "desktop": {
+                        "fontFamily": "var(--wee-font-heading)",
+                        "margin": {
+                          "top": "0px",
+                          "right": "0px",
+                          "bottom": "10px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_a3049878"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "<a href=\"#\">About</a>"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "var(--wee-color-muted)",
+                        "margin": {
+                          "top": "0px",
+                          "right": "0px",
+                          "bottom": "6px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_49d0c64a"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "<a href=\"#\">Blog</a>"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "var(--wee-color-muted)",
+                        "margin": {
+                          "top": "0px",
+                          "right": "0px",
+                          "bottom": "6px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_9523fffd"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "<a href=\"#\">Contact</a>"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "var(--wee-color-muted)",
+                        "margin": {
+                          "top": "0px",
+                          "right": "0px",
+                          "bottom": "6px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_48455bdb"
+                  }
+                ],
+                "id": "n_6a084020"
+              }
+            ],
+            "id": "n_150ebaa0"
+          },
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "16px",
+                  "right": "24px",
+                  "bottom": "16px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-surface)"
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_1",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "© Your company"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "var(--wee-color-muted)"
+                      }
+                    },
+                    "id": "n_d0cf84fc"
+                  }
+                ],
+                "id": "n_c78839b3"
+              }
+            ],
+            "id": "n_666355ca"
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "hero",
+      "title": "Hero with blobs",
+      "tree": {
+        "version": 1,
+        "root": [
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "110px",
+                  "right": "24px",
+                  "bottom": "90px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-surface)",
+                "overflow": "hidden"
+              },
+              "mobile": {
+                "padding": {
+                  "top": "60px",
+                  "right": "20px",
+                  "bottom": "60px",
+                  "left": "20px"
+                }
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_1",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start"
+                },
+                "style": {
+                  "desktop": {
+                    "position": "relative",
+                    "textAlign": "center"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": ""
+                    },
+                    "style": {
+                      "desktop": {
+                        "position": "absolute",
+                        "top": "-80px",
+                        "left": "-60px",
+                        "width": "360px",
+                        "height": "360px",
+                        "borderRadius": "50%",
+                        "backgroundColor": "#fbcfe8",
+                        "filter": "blur(60px)",
+                        "opacity": ".6",
+                        "pointerEvents": "none"
+                      }
+                    },
+                    "id": "n_e2abdaa6"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": ""
+                    },
+                    "style": {
+                      "desktop": {
+                        "position": "absolute",
+                        "top": "40px",
+                        "left": "60%",
+                        "width": "420px",
+                        "height": "420px",
+                        "borderRadius": "50%",
+                        "backgroundColor": "#c7d2fe",
+                        "filter": "blur(60px)",
+                        "opacity": ".6",
+                        "pointerEvents": "none"
+                      }
+                    },
+                    "id": "n_aadab186"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": ""
+                    },
+                    "style": {
+                      "desktop": {
+                        "position": "absolute",
+                        "top": "240px",
+                        "left": "30%",
+                        "width": "300px",
+                        "height": "300px",
+                        "borderRadius": "50%",
+                        "backgroundColor": "#bbf7d0",
+                        "filter": "blur(60px)",
+                        "opacity": ".6",
+                        "pointerEvents": "none"
+                      }
+                    },
+                    "id": "n_6244c92b"
+                  },
+                  {
+                    "type": "badge",
+                    "content": {
+                      "text": "Addons for page builders",
+                      "variant": "soft",
+                      "icon": "",
+                      "pill": true
+                    },
+                    "style": {
+                      "desktop": {
+                        "backgroundColor": "#fff",
+                        "color": "#be185d",
+                        "fontWeight": "700",
+                        "display": "inline-flex",
+                        "width": "fit-content",
+                        "maxWidth": "100%",
+                        "margin": {
+                          "top": "0px",
+                          "right": "auto",
+                          "bottom": "0px",
+                          "left": "auto"
+                        }
+                      }
+                    },
+                    "id": "n_480af390"
+                  },
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Beautiful widgets, effortlessly.",
+                      "level": "1"
+                    },
+                    "style": {
+                      "desktop": {
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800",
+                        "fontSize": "72px",
+                        "lineHeight": "1.05",
+                        "textAlign": "center",
+                        "margin": {
+                          "top": "18px",
+                          "right": "0px",
+                          "bottom": "14px",
+                          "left": "0px"
+                        },
+                        "position": "relative"
+                      },
+                      "tablet": {
+                        "fontSize": "54px"
+                      },
+                      "mobile": {
+                        "fontSize": "38px"
+                      }
+                    },
+                    "advanced": {
+                      "fx": {
+                        "animIn": "fade-up"
+                      }
+                    },
+                    "id": "n_1e3b0f40"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "Over 100 colourful widgets and ready-made sections that make your pages shine."
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "var(--wee-color-muted)",
+                        "textAlign": "center",
+                        "fontSize": "20px",
+                        "maxWidth": "620px",
+                        "margin": {
+                          "top": "0px",
+                          "right": "auto",
+                          "bottom": "0px",
+                          "left": "auto"
+                        },
+                        "position": "relative"
+                      }
+                    },
+                    "advanced": {
+                      "fx": {
+                        "animIn": "fade-up",
+                        "animDelay": 200
+                      }
+                    },
+                    "id": "n_1fb3fa71"
+                  },
+                  {
+                    "type": "container",
+                    "content": {
+                      "tag": "div",
+                      "contentWidth": "full"
+                    },
+                    "style": {
+                      "desktop": {
+                        "display": "flex",
+                        "justifyContent": "center",
+                        "gap": "14px",
+                        "padding": {
+                          "top": "28px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        },
+                        "position": "relative"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "column",
+                        "content": {
+                          "width": "1_1",
+                          "widthMobile": "1_1",
+                          "verticalAlign": "start"
+                        },
+                        "children": [
+                          {
+                            "type": "button",
+                            "content": {
+                              "text": "Get started free",
+                              "url": "#"
+                            },
+                            "style": {
+                              "desktop": {
+                                "backgroundColor": "#db2777",
+                                "color": "#fff",
+                                "padding": {
+                                  "top": "14px",
+                                  "right": "30px",
+                                  "bottom": "14px",
+                                  "left": "30px"
+                                },
+                                "borderRadius": "999px",
+                                "fontWeight": "700"
+                              },
+                              "hover": {
+                                "transform": "translate(0, -2px)",
+                                "boxShadow": "0 10px 24px rgba(236,72,153,.35)"
+                              }
+                            },
+                            "id": "n_534fc4fc"
+                          },
+                          {
+                            "type": "button",
+                            "content": {
+                              "text": "Watch demo",
+                              "url": "#"
+                            },
+                            "style": {
+                              "desktop": {
+                                "backgroundColor": "#6366f1",
+                                "color": "#fff",
+                                "padding": {
+                                  "top": "14px",
+                                  "right": "30px",
+                                  "bottom": "14px",
+                                  "left": "30px"
+                                },
+                                "borderRadius": "999px",
+                                "fontWeight": "700",
+                                "margin": {
+                                  "top": "0px",
+                                  "right": "0px",
+                                  "bottom": "0px",
+                                  "left": "12px"
+                                }
+                              },
+                              "hover": {
+                                "transform": "translate(0, -2px)",
+                                "boxShadow": "0 10px 24px rgba(236,72,153,.35)"
+                              }
+                            },
+                            "id": "n_02115d8a"
+                          }
+                        ],
+                        "id": "n_116e269b",
+                        "style": {
+                          "desktop": {
+                            "display": "flex",
+                            "flexDirection": "row",
+                            "flexWrap": "wrap",
+                            "alignItems": "center",
+                            "gap": "12px",
+                            "justifyContent": "center"
+                          }
+                        }
+                      }
+                    ],
+                    "id": "n_ece6739b"
+                  }
+                ],
+                "id": "n_0113e89c"
+              }
+            ],
+            "id": "n_3ab694b8"
+          }
+        ]
+      }
+    },
+    {
+      "key": "widgets",
+      "title": "Widget cards",
+      "tree": {
+        "version": 1,
+        "root": [
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "80px",
+                  "right": "24px",
+                  "bottom": "36px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-bg)"
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_1",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start"
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "A widget for everything",
+                      "level": "2"
+                    },
+                    "style": {
+                      "desktop": {
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800",
+                        "fontSize": "44px",
+                        "textAlign": "center"
+                      }
+                    },
+                    "id": "n_ac286aca"
+                  }
+                ],
+                "id": "n_423cb142"
+              }
+            ],
+            "id": "n_892fc387"
+          },
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "0px",
+                  "right": "24px",
+                  "bottom": "88px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-bg)"
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_2"
+                },
+                "style": {
+                  "desktop": {
+                    "backgroundColor": "#fde2e4",
+                    "color": "#1f1b2e",
+                    "borderRadius": "24px",
+                    "padding": {
+                      "top": "30px",
+                      "right": "30px",
+                      "bottom": "30px",
+                      "left": "30px"
+                    }
+                  },
+                  "hover": {
+                    "transform": "translate(0, -6px)"
+                  }
+                },
+                "advanced": {
+                  "fx": {
+                    "animIn": "fade-up",
+                    "animDelay": 0
+                  }
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Slider",
+                      "level": "3"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#1f1b2e",
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800"
+                      }
+                    },
+                    "id": "n_d1cdd6bd"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "A polished, customisable widget that looks great out of the box."
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#5b5470"
+                      }
+                    },
+                    "id": "n_f20a7a85"
+                  },
+                  {
+                    "type": "button",
+                    "content": {
+                      "text": "Explore →",
+                      "url": "#"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#be185d",
+                        "fontWeight": "700",
+                        "padding": {
+                          "top": "10px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_887516f7"
+                  }
+                ],
+                "id": "n_5bebea6f"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_2"
+                },
+                "style": {
+                  "desktop": {
+                    "backgroundColor": "#e0e7ff",
+                    "color": "#1f1b2e",
+                    "borderRadius": "24px",
+                    "padding": {
+                      "top": "30px",
+                      "right": "30px",
+                      "bottom": "30px",
+                      "left": "30px"
+                    }
+                  },
+                  "hover": {
+                    "transform": "translate(0, -6px)"
+                  }
+                },
+                "advanced": {
+                  "fx": {
+                    "animIn": "fade-up",
+                    "animDelay": 60
+                  }
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Pricing table",
+                      "level": "3"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#1f1b2e",
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800"
+                      }
+                    },
+                    "id": "n_213c15f5"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "A polished, customisable widget that looks great out of the box."
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#5b5470"
+                      }
+                    },
+                    "id": "n_f5d0d4e5"
+                  },
+                  {
+                    "type": "button",
+                    "content": {
+                      "text": "Explore →",
+                      "url": "#"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#be185d",
+                        "fontWeight": "700",
+                        "padding": {
+                          "top": "10px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_1302b6f5"
+                  }
+                ],
+                "id": "n_7009adec"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_2"
+                },
+                "style": {
+                  "desktop": {
+                    "backgroundColor": "#dcfce7",
+                    "color": "#1f1b2e",
+                    "borderRadius": "24px",
+                    "padding": {
+                      "top": "30px",
+                      "right": "30px",
+                      "bottom": "30px",
+                      "left": "30px"
+                    }
+                  },
+                  "hover": {
+                    "transform": "translate(0, -6px)"
+                  }
+                },
+                "advanced": {
+                  "fx": {
+                    "animIn": "fade-up",
+                    "animDelay": 120
+                  }
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Team",
+                      "level": "3"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#1f1b2e",
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800"
+                      }
+                    },
+                    "id": "n_e5aaeb92"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "A polished, customisable widget that looks great out of the box."
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#5b5470"
+                      }
+                    },
+                    "id": "n_726d3160"
+                  },
+                  {
+                    "type": "button",
+                    "content": {
+                      "text": "Explore →",
+                      "url": "#"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#be185d",
+                        "fontWeight": "700",
+                        "padding": {
+                          "top": "10px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_64eacfdc"
+                  }
+                ],
+                "id": "n_ffea64c0"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_2"
+                },
+                "style": {
+                  "desktop": {
+                    "backgroundColor": "#fef3c7",
+                    "color": "#1f1b2e",
+                    "borderRadius": "24px",
+                    "padding": {
+                      "top": "30px",
+                      "right": "30px",
+                      "bottom": "30px",
+                      "left": "30px"
+                    }
+                  },
+                  "hover": {
+                    "transform": "translate(0, -6px)"
+                  }
+                },
+                "advanced": {
+                  "fx": {
+                    "animIn": "fade-up",
+                    "animDelay": 180
+                  }
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Gallery",
+                      "level": "3"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#1f1b2e",
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800"
+                      }
+                    },
+                    "id": "n_0448317a"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "A polished, customisable widget that looks great out of the box."
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#5b5470"
+                      }
+                    },
+                    "id": "n_b22ae60c"
+                  },
+                  {
+                    "type": "button",
+                    "content": {
+                      "text": "Explore →",
+                      "url": "#"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#be185d",
+                        "fontWeight": "700",
+                        "padding": {
+                          "top": "10px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_58d35de5"
+                  }
+                ],
+                "id": "n_7bd30e83"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_2"
+                },
+                "style": {
+                  "desktop": {
+                    "backgroundColor": "#cffafe",
+                    "color": "#1f1b2e",
+                    "borderRadius": "24px",
+                    "padding": {
+                      "top": "30px",
+                      "right": "30px",
+                      "bottom": "30px",
+                      "left": "30px"
+                    }
+                  },
+                  "hover": {
+                    "transform": "translate(0, -6px)"
+                  }
+                },
+                "advanced": {
+                  "fx": {
+                    "animIn": "fade-up",
+                    "animDelay": 240
+                  }
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Counter",
+                      "level": "3"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#1f1b2e",
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800"
+                      }
+                    },
+                    "id": "n_5f802364"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "A polished, customisable widget that looks great out of the box."
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#5b5470"
+                      }
+                    },
+                    "id": "n_b1c5f783"
+                  },
+                  {
+                    "type": "button",
+                    "content": {
+                      "text": "Explore →",
+                      "url": "#"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#be185d",
+                        "fontWeight": "700",
+                        "padding": {
+                          "top": "10px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_b0b9c7df"
+                  }
+                ],
+                "id": "n_fbc60c97"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_2"
+                },
+                "style": {
+                  "desktop": {
+                    "backgroundColor": "#fae8ff",
+                    "color": "#1f1b2e",
+                    "borderRadius": "24px",
+                    "padding": {
+                      "top": "30px",
+                      "right": "30px",
+                      "bottom": "30px",
+                      "left": "30px"
+                    }
+                  },
+                  "hover": {
+                    "transform": "translate(0, -6px)"
+                  }
+                },
+                "advanced": {
+                  "fx": {
+                    "animIn": "fade-up",
+                    "animDelay": 300
+                  }
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Timeline",
+                      "level": "3"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#1f1b2e",
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800"
+                      }
+                    },
+                    "id": "n_1410ac86"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "A polished, customisable widget that looks great out of the box."
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#5b5470"
+                      }
+                    },
+                    "id": "n_e64e61b9"
+                  },
+                  {
+                    "type": "button",
+                    "content": {
+                      "text": "Explore →",
+                      "url": "#"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#be185d",
+                        "fontWeight": "700",
+                        "padding": {
+                          "top": "10px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "id": "n_c6038070"
+                  }
+                ],
+                "id": "n_4c9aa87d"
+              }
+            ],
+            "id": "n_1c58e9dd"
+          }
+        ]
+      }
+    },
+    {
+      "key": "showcase",
+      "title": "Showcase",
+      "tree": {
+        "version": 1,
+        "root": [
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "72px",
+                  "right": "24px",
+                  "bottom": "72px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-light)"
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_2",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_1"
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Designed to be loved",
+                      "level": "2"
+                    },
+                    "style": {
+                      "desktop": {
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800",
+                        "fontSize": "42px"
+                      }
+                    },
+                    "id": "n_a7fea512"
+                  },
+                  {
+                    "type": "text",
+                    "content": {
+                      "html": "Every widget is responsive, accessible and styled with a gentle touch."
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "var(--wee-color-muted)",
+                        "fontSize": "18px"
+                      }
+                    },
+                    "id": "n_4b7ee0e4"
+                  },
+                  {
+                    "type": "icon-list",
+                    "content": {
+                      "items": [
+                        {
+                          "icon": "check",
+                          "text": "Fully responsive",
+                          "link": {
+                            "url": "",
+                            "target": "",
+                            "rel": ""
+                          }
+                        },
+                        {
+                          "icon": "check",
+                          "text": "Accessible by default",
+                          "link": {
+                            "url": "",
+                            "target": "",
+                            "rel": ""
+                          }
+                        },
+                        {
+                          "icon": "check",
+                          "text": "Dark mode ready",
+                          "link": {
+                            "url": "",
+                            "target": "",
+                            "rel": ""
+                          }
+                        },
+                        {
+                          "icon": "check",
+                          "text": "Fast and lightweight",
+                          "link": {
+                            "url": "",
+                            "target": "",
+                            "rel": ""
+                          }
+                        }
+                      ],
+                      "layout": "stack"
+                    },
+                    "style": {
+                      "desktop": {
+                        "margin": {
+                          "top": "16px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        },
+                        "color": "var(--wee-color-text)"
+                      }
+                    },
+                    "id": "n_68dd642f"
+                  }
+                ],
+                "id": "n_19d51413"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_2",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "center",
+                  "widthTablet": "1_1"
+                },
+                "children": [
+                  {
+                    "type": "browser-frame",
+                    "content": {
+                      "address": "yourpage.com",
+                      "theme": "light"
+                    },
+                    "style": {
+                      "desktop": {
+                        "borderRadius": "20px"
+                      }
+                    },
+                    "id": "n_fbb0ed66"
+                  }
+                ],
+                "id": "n_af76ff8b"
+              }
+            ],
+            "id": "n_f0ab8935"
+          }
+        ]
+      }
+    },
+    {
+      "key": "testimonials",
+      "title": "Testimonials",
+      "tree": {
+        "version": 1,
+        "root": [
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "64px",
+                  "right": "24px",
+                  "bottom": "24px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-bg)"
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_1",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start"
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Kind words",
+                      "level": "2"
+                    },
+                    "style": {
+                      "desktop": {
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800",
+                        "fontSize": "40px",
+                        "textAlign": "center"
+                      }
+                    },
+                    "id": "n_5e53694e"
+                  }
+                ],
+                "id": "n_63c8a3e6"
+              }
+            ],
+            "id": "n_a4935791"
+          },
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "0px",
+                  "right": "24px",
+                  "bottom": "80px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-bg)"
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_1"
+                },
+                "children": [
+                  {
+                    "type": "testimonial",
+                    "content": {
+                      "quote": "The widgets saved me days of work and look stunning.",
+                      "name": "Ava Brooks",
+                      "role": "Designer",
+                      "rating": 5
+                    },
+                    "style": {
+                      "desktop": {
+                        "backgroundColor": "#fff",
+                        "color": "#1f1b2e",
+                        "borderRadius": "24px",
+                        "padding": {
+                          "top": "30px",
+                          "right": "30px",
+                          "bottom": "30px",
+                          "left": "30px"
+                        },
+                        "boxShadow": "0 12px 30px rgba(99,102,241,.12)"
+                      }
+                    },
+                    "id": "n_493b307c"
+                  }
+                ],
+                "id": "n_8f17e479"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_1"
+                },
+                "children": [
+                  {
+                    "type": "testimonial",
+                    "content": {
+                      "quote": "My clients keep asking which tool I used for the layout.",
+                      "name": "Leo Park",
+                      "role": "Agency lead",
+                      "rating": 5
+                    },
+                    "style": {
+                      "desktop": {
+                        "backgroundColor": "#fff",
+                        "color": "#1f1b2e",
+                        "borderRadius": "24px",
+                        "padding": {
+                          "top": "30px",
+                          "right": "30px",
+                          "bottom": "30px",
+                          "left": "30px"
+                        },
+                        "boxShadow": "0 12px 30px rgba(99,102,241,.12)"
+                      }
+                    },
+                    "id": "n_be72c932"
+                  }
+                ],
+                "id": "n_9c714457"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_1"
+                },
+                "children": [
+                  {
+                    "type": "testimonial",
+                    "content": {
+                      "quote": "So many options and still easy to use.",
+                      "name": "Nina Cole",
+                      "role": "Developer",
+                      "rating": 5
+                    },
+                    "style": {
+                      "desktop": {
+                        "backgroundColor": "#fff",
+                        "color": "#1f1b2e",
+                        "borderRadius": "24px",
+                        "padding": {
+                          "top": "30px",
+                          "right": "30px",
+                          "bottom": "30px",
+                          "left": "30px"
+                        },
+                        "boxShadow": "0 12px 30px rgba(99,102,241,.12)"
+                      }
+                    },
+                    "id": "n_e4b1db39"
+                  }
+                ],
+                "id": "n_2351be78"
+              }
+            ],
+            "id": "n_0e23bbb0"
+          }
+        ]
+      }
+    },
+    {
+      "key": "pricing",
+      "title": "Pricing",
+      "tree": {
+        "version": 1,
+        "root": [
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "72px",
+                  "right": "24px",
+                  "bottom": "28px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-bg)"
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_1",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start"
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Pick your plan",
+                      "level": "2"
+                    },
+                    "style": {
+                      "desktop": {
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800",
+                        "fontSize": "44px",
+                        "textAlign": "center"
+                      }
+                    },
+                    "id": "n_d0352088"
+                  }
+                ],
+                "id": "n_4a5e8afa"
+              }
+            ],
+            "id": "n_b5094bed"
+          },
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "0px",
+                  "right": "24px",
+                  "bottom": "88px",
+                  "left": "24px"
+                },
+                "backgroundColor": "var(--wee-color-bg)"
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_1"
+                },
+                "style": {
+                  "desktop": {
+                    "borderRadius": "24px",
+                    "overflow": "hidden"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "pricing-plan",
+                    "content": {
+                      "name": "Personal",
+                      "currency": "$",
+                      "monthly": "39",
+                      "yearly": "39",
+                      "badge": "",
+                      "featured": false,
+                      "features": [
+                        {
+                          "text": "1 site"
+                        },
+                        {
+                          "text": "All widgets"
+                        },
+                        {
+                          "text": "Email support"
+                        }
+                      ],
+                      "buttonText": "Get started",
+                      "buttonLink": {
+                        "url": "#",
+                        "target": "",
+                        "rel": ""
+                      }
+                    },
+                    "id": "n_eb3ca440"
+                  }
+                ],
+                "id": "n_3a36aeba"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_1"
+                },
+                "style": {
+                  "desktop": {
+                    "borderRadius": "24px",
+                    "overflow": "hidden"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "pricing-plan",
+                    "content": {
+                      "name": "Plus",
+                      "currency": "$",
+                      "monthly": "79",
+                      "yearly": "79",
+                      "badge": "Favourite",
+                      "featured": true,
+                      "features": [
+                        {
+                          "text": "5 sites"
+                        },
+                        {
+                          "text": "All widgets"
+                        },
+                        {
+                          "text": "Pro sections"
+                        },
+                        {
+                          "text": "Priority support"
+                        }
+                      ],
+                      "buttonText": "Get started",
+                      "buttonLink": {
+                        "url": "#",
+                        "target": "",
+                        "rel": ""
+                      }
+                    },
+                    "id": "n_603e7839"
+                  }
+                ],
+                "id": "n_dc6a6c40"
+              },
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_3",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start",
+                  "widthTablet": "1_1"
+                },
+                "style": {
+                  "desktop": {
+                    "borderRadius": "24px",
+                    "overflow": "hidden"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "pricing-plan",
+                    "content": {
+                      "name": "Studio",
+                      "currency": "$",
+                      "monthly": "149",
+                      "yearly": "149",
+                      "badge": "",
+                      "featured": false,
+                      "features": [
+                        {
+                          "text": "Unlimited sites"
+                        },
+                        {
+                          "text": "Everything in Plus"
+                        },
+                        {
+                          "text": "White label"
+                        }
+                      ],
+                      "buttonText": "Get started",
+                      "buttonLink": {
+                        "url": "#",
+                        "target": "",
+                        "rel": ""
+                      }
+                    },
+                    "id": "n_4bbf47a4"
+                  }
+                ],
+                "id": "n_e7158155"
+              }
+            ],
+            "id": "n_77ec9d3f"
+          }
+        ]
+      }
+    },
+    {
+      "key": "cta",
+      "title": "Gradient call to action",
+      "tree": {
+        "version": 1,
+        "root": [
+          {
+            "type": "container",
+            "content": {
+              "tag": "section",
+              "contentWidth": "boxed",
+              "columnGap": 24,
+              "rowGap": 24
+            },
+            "style": {
+              "desktop": {
+                "padding": {
+                  "top": "90px",
+                  "right": "24px",
+                  "bottom": "90px",
+                  "left": "24px"
+                },
+                "backgroundImage": "linear-gradient(135deg,#ec4899,#8b5cf6)",
+                "borderRadius": "32px",
+                "margin": {
+                  "top": "0px",
+                  "right": "auto",
+                  "bottom": "60px",
+                  "left": "auto"
+                }
+              },
+              "mobile": {
+                "padding": {
+                  "top": "56px",
+                  "right": "20px",
+                  "bottom": "56px",
+                  "left": "20px"
+                },
+                "margin": {
+                  "top": "0px",
+                  "right": "0px",
+                  "bottom": "40px",
+                  "left": "0px"
+                }
+              }
+            },
+            "children": [
+              {
+                "type": "column",
+                "content": {
+                  "width": "1_1",
+                  "widthMobile": "1_1",
+                  "verticalAlign": "start"
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "content": {
+                      "text": "Make your pages bloom.",
+                      "level": "2"
+                    },
+                    "style": {
+                      "desktop": {
+                        "color": "#fff",
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "800",
+                        "fontSize": "50px",
+                        "textAlign": "center"
+                      },
+                      "mobile": {
+                        "fontSize": "32px"
+                      }
+                    },
+                    "id": "n_699bdbc1"
+                  },
+                  {
+                    "type": "container",
+                    "content": {
+                      "tag": "div",
+                      "contentWidth": "full"
+                    },
+                    "style": {
+                      "desktop": {
+                        "display": "flex",
+                        "justifyContent": "center",
+                        "padding": {
+                          "top": "18px",
+                          "right": "0px",
+                          "bottom": "0px",
+                          "left": "0px"
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "column",
+                        "content": {
+                          "width": "1_1",
+                          "widthMobile": "1_1",
+                          "verticalAlign": "start"
+                        },
+                        "children": [
+                          {
+                            "type": "button",
+                            "content": {
+                              "text": "Start free",
+                              "url": "#"
+                            },
+                            "style": {
+                              "desktop": {
+                                "backgroundColor": "#fff",
+                                "color": "var(--wee-color-primary)",
+                                "padding": {
+                                  "top": "14px",
+                                  "right": "30px",
+                                  "bottom": "14px",
+                                  "left": "30px"
+                                },
+                                "borderRadius": "999px",
+                                "fontWeight": "700",
+                                "alignSelf": "center"
+                              },
+                              "hover": {
+                                "transform": "translate(0, -2px)",
+                                "boxShadow": "0 10px 24px rgba(236,72,153,.35)"
+                              }
+                            },
+                            "id": "n_543048a3"
+                          }
+                        ],
+                        "id": "n_04f6a2ac"
+                      }
+                    ],
+                    "id": "n_25878b30"
+                  }
+                ],
+                "id": "n_903414f4"
+              }
+            ],
+            "id": "n_3b7e1ea4"
+          }
+        ]
+      }
+    }
+  ]
+}

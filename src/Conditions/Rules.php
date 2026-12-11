@@ -23,7 +23,7 @@ final class Rules {
 	 * @return array<string,array{label:string,value:string,weight:int}>
 	 */
 	public static function types(): array {
-		return array(
+		$types = array(
 			'all'        => array( 'label' => __( 'Entire site', 'wee-builder-pro' ), 'value' => 'none', 'weight' => 1 ),
 			'logged_in'  => array( 'label' => __( 'Logged in users', 'wee-builder-pro' ), 'value' => 'none', 'weight' => 2 ),
 			'logged_out' => array( 'label' => __( 'Logged out visitors', 'wee-builder-pro' ), 'value' => 'none', 'weight' => 2 ),
@@ -38,6 +38,40 @@ final class Rules {
 			'author_id'  => array( 'label' => __( 'Specific author', 'wee-builder-pro' ), 'value' => 'user', 'weight' => 8 ),
 			'term'       => array( 'label' => __( 'Taxonomy term (taxonomy:id)', 'wee-builder-pro' ), 'value' => 'term', 'weight' => 8 ),
 			'post'       => array( 'label' => __( 'Specific post or page (ID)', 'wee-builder-pro' ), 'value' => 'id', 'weight' => 9 ),
+		);
+
+		$types += self::shop_types();
+
+		/**
+		 * Filters the condition rule types. Modules add `type => [label, value:none, weight]`
+		 * and set the matching flag (same key, bool) in the context through
+		 * `wee_builder_pro_condition_context`.
+		 *
+		 * @param array<string,array{label:string,value:string,weight:int}> $types Types.
+		 */
+		$filtered = apply_filters( 'wee_builder_pro_condition_types', $types );
+
+		return is_array( $filtered ) ? $filtered : $types;
+	}
+
+	/**
+	 * Rule types that exist only while WooCommerce is active.
+	 *
+	 * @return array<string,array{label:string,value:string,weight:int}>
+	 */
+	private static function shop_types(): array {
+		if ( ! \WeeBuilderPro\Woo\Module::active() ) {
+			return array();
+		}
+
+		return array(
+			'woo_archive'  => array( 'label' => __( 'Shop: any product archive', 'wee-builder-pro' ), 'value' => 'none', 'weight' => 5 ),
+			'woo_product'  => array( 'label' => __( 'Shop: any product page', 'wee-builder-pro' ), 'value' => 'none', 'weight' => 6 ),
+			'woo_shop'     => array( 'label' => __( 'Shop: the shop page', 'wee-builder-pro' ), 'value' => 'none', 'weight' => 7 ),
+			'woo_cart'     => array( 'label' => __( 'Shop: cart page', 'wee-builder-pro' ), 'value' => 'none', 'weight' => 7 ),
+			'woo_checkout' => array( 'label' => __( 'Shop: checkout page', 'wee-builder-pro' ), 'value' => 'none', 'weight' => 7 ),
+			'woo_account'  => array( 'label' => __( 'Shop: my account pages', 'wee-builder-pro' ), 'value' => 'none', 'weight' => 7 ),
+			'woo_on_sale'  => array( 'label' => __( 'Shop: product on sale', 'wee-builder-pro' ), 'value' => 'none', 'weight' => 8 ),
 		);
 	}
 
