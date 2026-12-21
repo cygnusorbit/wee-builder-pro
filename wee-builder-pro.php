@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Wee-Builder Pro
  * Description:       Pro add-on for Wee-Builder: theme builder (header and footer templates with display conditions) and more.
- * Version:           1.0.4
+ * Version:           1.0.5
  * Requires at least: 7.0
  * Requires PHP:      8.1
  * Author:            WeellooW
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WEE_BUILDER_PRO_VERSION', '1.0.4' );
+define( 'WEE_BUILDER_PRO_VERSION', '1.0.5' );
 define( 'WEE_BUILDER_PRO_FILE', __FILE__ );
 define( 'WEE_BUILDER_PRO_PATH', plugin_dir_path( __FILE__ ) );
 

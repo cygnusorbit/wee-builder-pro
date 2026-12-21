@@ -101,7 +101,9 @@ class WpElementsTest extends WP_UnitTestCase {
 		$this->assertSame( '', $this->render( 'wp-widget', array( 'config' => '' ) ) );
 		$this->assertSame( '', $this->render( 'wp-widget', array( 'config' => '{"class":"Not_A_Widget","instance":{}}' ) ) );
 
+		add_theme_support( 'html5', array( 'search-form' ) ); // the test site has no theme; WordPress then prints the legacy #searchform markup
 		$html = $this->render( 'wp-widget', array( 'config' => '{"class":"WP_Widget_Search","instance":{"title":"Find <b>it</b>"}}' ) );
+		remove_theme_support( 'html5' );
 		$this->assertStringContainsString( 'wee-wp--widget', $html );
 		$this->assertStringContainsString( 'search-form', $html );
 		$this->assertStringNotContainsString( '<script', $html );
