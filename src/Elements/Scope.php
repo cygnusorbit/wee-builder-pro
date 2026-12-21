@@ -26,6 +26,11 @@ final class Scope {
 	private static ?WP_Post $loop_post = null;
 
 	/**
+	 * 1-based position of the running loop item (0 outside a loop).
+	 */
+	private static int $loop_index = 0;
+
+	/**
 	 * Whether this render is for the editor canvas (or another admin/REST view).
 	 */
 	public static function is_preview(): bool {
@@ -38,9 +43,11 @@ final class Scope {
 	 * @param WP_Post  $post     Post.
 	 * @param callable $callback Callback, returns a string.
 	 */
-	public static function in_loop( WP_Post $post, callable $callback ): string {
+	public static function in_loop( WP_Post $post, callable $callback, int $index = 0 ): string {
 		$previous        = self::$loop_post;
+		$previous_index  = self::$loop_index;
 		self::$loop_post = $post;
+		self::$loop_index = max( 0, $index );
 
 		// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 		$GLOBALS['post'] = $post;
@@ -49,7 +56,8 @@ final class Scope {
 		try {
 			return (string) $callback();
 		} finally {
-			self::$loop_post = $previous;
+			self::$loop_post  = $previous;
+			self::$loop_index = $previous_index;
 
 			if ( null === $previous ) {
 				wp_reset_postdata();
@@ -59,6 +67,13 @@ final class Scope {
 				setup_postdata( $previous );
 			}
 		}
+	}
+
+	/**
+	 * Position of the running loop item, 1-based; 0 outside a loop.
+	 */
+	public static function index(): int {
+		return self::$loop_index;
 	}
 
 	/**

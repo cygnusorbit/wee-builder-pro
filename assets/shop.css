@@ -28,7 +28,7 @@
 .wee-result-count{margin:0}
 .wee-catalog-ordering{display:flex;align-items:center;gap:8px;margin:0}
 .wee-catalog-ordering select{max-width:100%}
-.wee-mini-cart{position:relative;display:inline-block}
+:where(.wee-mini-cart){position:relative;display:inline-block}
 .wee-mini-cart__toggle{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none}
 .wee-mini-cart__badge{display:inline-flex;align-items:center;gap:6px}
 .wee-mini-cart__count{display:inline-block;min-width:1.6em;padding:0 .4em;border-radius:999px;background:currentColor;text-align:center;line-height:1.6}
@@ -57,7 +57,62 @@
 	.wee-mini-cart__dropdown{right:auto;left:0}
 }
 @media (max-width:480px){
-	.wee-product-loop .wee-loop-grid{grid-template-columns:minmax(0,1fr)!important}
+	.wee-product-loop .wee-loop-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 	.wee-catalog-ordering{flex-wrap:wrap}
 }
 @media (prefers-reduced-motion:reduce){.wee-mini-cart__dropdown{transition:none}}
+
+/* wee-patch-678: form skin follows the site colours */
+body .wee-shop-cart.wee-shop-cart,body .wee-shop-checkout.wee-shop-checkout,body .wee-shop-my-account.wee-shop-my-account{color:var(--wee-color-text,inherit)}
+body .wee-shop-cart.wee-shop-cart input.input-text,body .wee-shop-cart.wee-shop-cart input[type=text],body .wee-shop-cart.wee-shop-cart input[type=email],body .wee-shop-cart.wee-shop-cart input[type=number],body .wee-shop-cart.wee-shop-cart input[type=password],body .wee-shop-cart.wee-shop-cart input[type=tel],body .wee-shop-cart.wee-shop-cart select,body .wee-shop-cart.wee-shop-cart textarea,
+body .wee-shop-checkout.wee-shop-checkout input[type=text],body .wee-shop-checkout.wee-shop-checkout input[type=email],body .wee-shop-checkout.wee-shop-checkout input[type=number],body .wee-shop-checkout.wee-shop-checkout input[type=password],body .wee-shop-checkout.wee-shop-checkout input[type=tel],body .wee-shop-checkout.wee-shop-checkout select,body .wee-shop-checkout.wee-shop-checkout textarea,
+body .wee-shop-my-account.wee-shop-my-account input[type=text],body .wee-shop-my-account.wee-shop-my-account input[type=email],body .wee-shop-my-account.wee-shop-my-account input[type=password],body .wee-shop-my-account.wee-shop-my-account input[type=tel],body .wee-shop-my-account.wee-shop-my-account select,body .wee-shop-my-account.wee-shop-my-account textarea{background:transparent;color:var(--wee-color-text,inherit);border:1px solid color-mix(in srgb,var(--wee-color-text,#888) 38%,transparent);border-radius:0;padding:10px 12px;font:inherit;max-width:100%}
+body .wee-shop-cart.wee-shop-cart input:focus-visible,body .wee-shop-checkout.wee-shop-checkout input:focus-visible,body .wee-shop-my-account.wee-shop-my-account input:focus-visible,body .wee-shop-checkout.wee-shop-checkout select:focus-visible,body .wee-shop-checkout.wee-shop-checkout textarea:focus-visible{outline:2px solid var(--wee-color-primary,#2d81ff);outline-offset:1px}
+body .wee-shop-checkout.wee-shop-checkout label,body .wee-shop-my-account.wee-shop-my-account label{font-family:var(--wee-font-mono,inherit);font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+body .wee-shop-cart.wee-shop-cart table,body .wee-shop-checkout.wee-shop-checkout table,body .wee-shop-my-account.wee-shop-my-account table{border-collapse:collapse;width:100%}
+body .wee-shop-cart.wee-shop-cart th,body .wee-shop-cart.wee-shop-cart td,body .wee-shop-checkout.wee-shop-checkout th,body .wee-shop-checkout.wee-shop-checkout td,body .wee-shop-my-account.wee-shop-my-account th,body .wee-shop-my-account.wee-shop-my-account td{border-bottom:1px solid var(--wee-color-line,rgba(128,128,128,.3));padding:14px 8px;text-align:left}
+body .wee-shop-cart.wee-shop-cart a,body .wee-shop-my-account.wee-shop-my-account a{color:inherit}
+@media (max-width:782px){.wee-shop-cart.wee-shop-cart table.shop_table_responsive td,body .wee-shop-my-account.wee-shop-my-account table td{padding:10px 8px}.wee-shop-checkout.wee-shop-checkout .col2-set .col-1,body .wee-shop-checkout.wee-shop-checkout .col2-set .col-2{float:none;width:100%}}
+body .wee-shop-checkout.wee-shop-checkout .select2-container .select2-selection,body .wee-shop-my-account.wee-shop-my-account .select2-container .select2-selection{background:transparent;border:1px solid color-mix(in srgb,var(--wee-color-text,#888) 38%,transparent);border-radius:0;height:auto;min-height:42px}
+body .wee-shop-checkout.wee-shop-checkout .select2-selection__rendered,body .wee-shop-my-account.wee-shop-my-account .select2-selection__rendered{color:var(--wee-color-text,inherit);line-height:1.6}
+body .wee-shop-checkout.wee-shop-checkout .select2-selection__arrow,body .wee-shop-my-account.wee-shop-my-account .select2-selection__arrow{height:100%;top:0}
+body .wee-shop-checkout.wee-shop-checkout textarea.input-text,body .wee-shop-checkout.wee-shop-checkout #order_comments{background:transparent;color:var(--wee-color-text,inherit)}
+/* wee-patch-681: mini cart icon box */
+:where(.wee-mini-cart--icon){display:block}
+.wee-mini-cart--icon .wee-mini-cart__toggle{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-width:48px;min-height:48px}
+.wee-mini-cart--icon .wee-mini-cart__label,.wee-mini-cart--icon .wee-mini-cart__total{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wee-mini-cart--icon .wee-mini-cart__badge{position:absolute;top:7px;right:7px;pointer-events:none}
+.wee-mini-cart--icon .wee-mini-cart__count{min-width:15px;height:15px;padding:0 4px;border-radius:999px;background:var(--wee-color-accent,#e65054);color:#fff;font:700 9px/15px var(--wee-font-mono,inherit);letter-spacing:0}
+.wee-mini-cart--icon .wee-mini-cart__count[data-count="0"]{display:none}
+.wee-mini-cart--icon .wee-mini-cart__dropdown{background:var(--wee-color-bg,#fff);color:var(--wee-color-text,#111);border:1px solid var(--wee-color-line,rgba(0,0,0,.12));border-radius:0;box-shadow:none;text-align:left;font-size:13px}
+.wee-mini-cart--icon .wee-mini-cart__dropdown a{color:inherit}
+/* wee-patch-683: mini cart hover colour */
+body .wee-mini-cart--icon .wee-mini-cart__toggle.wee-mini-cart__toggle,body .wee-mini-cart--icon .wee-mini-cart__toggle.wee-mini-cart__toggle:hover,body .wee-mini-cart--icon .wee-mini-cart__toggle.wee-mini-cart__toggle:focus-visible{color:inherit}
+/* wee-patch-684: mini cart icon aligned with the other header icons */
+body .wee-mini-cart--icon .wee-mini-cart__toggle.wee-mini-cart__toggle{position:absolute;top:0;right:0;bottom:0;left:0;width:auto;height:auto;min-width:0;min-height:0}
+.wee-mini-cart--icon .wee-mini-cart__icon{display:flex;width:16px;height:16px}
+.wee-mini-cart--icon .wee-mini-cart__icon svg{width:16px;height:16px;display:block}
+body .wee-mini-cart--icon .wee-mini-cart__badge{top:4px;right:4px}
+/* wee-patch-685: order notes box border */
+body .wee-shop-checkout.wee-shop-checkout textarea,body .wee-shop-checkout.wee-shop-checkout textarea.input-text,body .wee-shop-checkout.wee-shop-checkout #order_comments,body .wee-shop-my-account.wee-shop-my-account textarea{border:1px solid color-mix(in srgb,var(--wee-color-text,#888) 38%,transparent);border-radius:0;background:transparent;color:var(--wee-color-text,inherit);min-height:120px;padding:10px 12px;width:100%;box-sizing:border-box}
+body .wee-shop-checkout.wee-shop-checkout textarea:focus-visible{outline:2px solid var(--wee-color-primary,#2d81ff);outline-offset:1px;box-shadow:none}
+/* wee-patch-689: quantity field as tall as the button */
+body .wee-add-to-cart form.cart{align-items:stretch}
+body .wee-add-to-cart .quantity{display:flex;align-items:stretch}
+body .wee-add-to-cart .quantity input.qty{box-sizing:border-box;height:auto;min-height:45px;width:5em;padding:0 10px;text-align:center;font:inherit;background:transparent;color:var(--wee-color-text,inherit);border:1px solid color-mix(in srgb,var(--wee-color-text,#888) 38%,transparent);border-radius:0}
+body .wee-add-to-cart .quantity input.qty:focus-visible{outline:2px solid var(--wee-color-primary,#2d81ff);outline-offset:1px}
+body .wee-add-to-cart form.cart .single_add_to_cart_button{min-height:45px}
+/* wee-notice-dark: WooCommerce notices follow the site colours instead of the pale default */
+body .wc-block-components-notice-banner.wc-block-components-notice-banner{background:color-mix(in srgb,var(--wee-color-text,#888) 7%,transparent);color:var(--wee-color-text,inherit);border:1px solid color-mix(in srgb,var(--wee-color-text,#888) 28%,transparent);border-radius:0}
+body .wc-block-components-notice-banner.wc-block-components-notice-banner.is-error{border-color:#e5484d}
+body .wc-block-components-notice-banner.wc-block-components-notice-banner.is-success{border-color:#30a46c}
+body .wc-block-components-notice-banner.wc-block-components-notice-banner .wc-block-components-notice-banner__content,body .wc-block-components-notice-banner.wc-block-components-notice-banner .wc-block-components-notice-banner__content a{color:inherit}
+body .wc-block-components-notice-banner.wc-block-components-notice-banner a{text-decoration:underline;text-underline-offset:3px}
+
+/* wee-order-received: thank-you message and order overview */
+body.woocommerce-order-received.woocommerce-order-received .woocommerce-notice--success{font-size:clamp(24px,4vw,36px);line-height:1.25}
+body.woocommerce-order-received.woocommerce-order-received .woocommerce-order-overview{list-style:none;margin:0 0 32px;padding:0;display:flex;flex-wrap:wrap;gap:0}
+body.woocommerce-order-received.woocommerce-order-received .woocommerce-order-overview li{margin:0;padding:0 24px 0 0;margin-right:24px;border-right:1px solid color-mix(in srgb,var(--wee-color-text,#888) 28%,transparent);font-size:11px;line-height:1.4;letter-spacing:.06em;text-transform:uppercase;float:none}
+body.woocommerce-order-received.woocommerce-order-received .woocommerce-order-overview li:last-child{border-right:0;margin-right:0;padding-right:0}
+body.woocommerce-order-received.woocommerce-order-received .woocommerce-order-overview li strong{display:block;margin-top:4px;font-size:15px;letter-spacing:0;text-transform:none}
+@media (max-width:768px){body.woocommerce-order-received.woocommerce-order-received .woocommerce-order-overview{flex-direction:column}body.woocommerce-order-received.woocommerce-order-received .woocommerce-order-overview li{border-right:0;border-bottom:1px solid color-mix(in srgb,var(--wee-color-text,#888) 28%,transparent);margin:0;padding:12px 0}body.woocommerce-order-received.woocommerce-order-received .woocommerce-order-overview li:last-child{border-bottom:0}}

@@ -25,11 +25,12 @@ final class Page {
 		add_filter( 'wee_builder_admin_pages', array( self::class, 'shell_pages' ) );
 		add_action( 'admin_post_wee_demo_import', array( self::class, 'handle_import' ) );
 		add_action( 'admin_post_wee_demo_remove', array( self::class, 'handle_remove' ) );
+		add_action( 'admin_post_wee_demo_live', array( self::class, 'handle_live' ) ); // wee-patch-926
 		add_action( 'admin_post_wee_demo_import_page', array( self::class, 'handle_import_page' ) );
 		add_action( 'admin_post_wee_kit_export', array( self::class, 'handle_kit_export' ) ); // kit-exchange-077
 		add_action( 'admin_post_wee_kit_import', array( self::class, 'handle_kit_import' ) );
 		add_action( 'admin_post_wee_kit_delete', array( self::class, 'handle_kit_delete' ) );
-		add_action( 'admin_head', array( self::class, 'css' ) );
+		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
 	}
 
 	public static function menu(): void {
@@ -37,11 +38,11 @@ final class Page {
 			return;
 		}
 
-		add_theme_page( __( 'Demo Import', 'wee-builder-pro' ), __( 'Demo Import', 'wee-builder-pro' ), 'manage_options', self::SLUG, array( self::class, 'render' ) );
+		add_theme_page( __( 'Templates', 'wee-builder-pro' ), __( 'Templates', 'wee-builder-pro' ), 'manage_options', self::SLUG, array( self::class, 'render' ) );
 	}
 
 	/**
-	 * Register the screen with the WeellooW menu (primary tab "Websites").
+	 * Register the screen with the WeellooW menu (primary tab "Templates").
 	 *
 	 * @param mixed $pages Registered screens.
 	 * @return mixed
@@ -52,8 +53,8 @@ final class Page {
 		}
 
 		$pages[ self::SLUG ] = array(
-			'title'         => __( 'Websites (Demo Import)', 'wee-builder-pro' ),
-			'menu_title'    => __( 'Websites', 'wee-builder-pro' ),
+			'title'         => __( 'Templates', 'wee-builder-pro' ),
+			'menu_title'    => __( 'Templates', 'wee-builder-pro' ),
 			'capability'    => 'manage_options',
 			'callback'      => array( self::class, 'render' ),
 			'group'         => 'primary',
@@ -69,12 +70,16 @@ final class Page {
 		return (string) apply_filters( 'wee_builder_admin_page_url', admin_url( 'themes.php?page=' . self::SLUG ), self::SLUG );
 	}
 
-	public static function css(): void {
+	public static function assets(): void {
 		if ( ! isset( $_GET['page'] ) || self::SLUG !== $_GET['page'] ) { // phpcs:ignore WordPress.Security.NonceVerification
 			return;
 		}
 
-		echo '<style>.wee-demos{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;max-width:900px}.wee-demo{background:#fff;border:1px solid #c3c4c7;border-radius:4px;padding:16px}.wee-demo h2{margin-top:0}.wee-demo .wee-switch-row{display:flex;align-items:center;gap:8px;margin:12px 0}.wee-demo .wee-switch{position:relative;width:40px;height:22px;border:0;border-radius:11px;background:#8c8f94;cursor:pointer;padding:0}.wee-demo .wee-switch[aria-checked=true]{background:#2271b1}.wee-demo .wee-switch__thumb{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}.wee-demo .wee-switch[aria-checked=true] .wee-switch__thumb{transform:translateX(18px)}.wee-demo__sw{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:-4px -4px 12px}.wee-demo__sw i{flex:1}.wee-demo__cat{display:inline-block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#2271b1;background:#f0f6fc;border-radius:999px;padding:2px 10px}.wee-demo__pages{margin:8px 0 12px;padding:0;list-style:none}.wee-demo__pages li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #f0f0f1}.wee-demo__pages form{margin:0}.wee-demos{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));max-width:1100px}</style>';
+		$ver = static fn( string $rel ): string => (string) ( @filemtime( WEE_BUILDER_PRO_PATH . $rel ) ?: WEE_BUILDER_PRO_VERSION ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+
+		wp_enqueue_style( 'dashicons' );
+		wp_enqueue_style( 'wee-demo-templates', plugins_url( 'assets/demo-templates.css', WEE_BUILDER_PRO_FILE ), array( 'dashicons' ), $ver( 'assets/demo-templates.css' ) );
+		wp_enqueue_script( 'wee-demo-templates', plugins_url( 'assets/demo-templates.js', WEE_BUILDER_PRO_FILE ), array(), $ver( 'assets/demo-templates.js' ), true );
 	}
 
 	private static function authorize( string $action ): void {
@@ -99,9 +104,30 @@ final class Page {
 		$slug   = isset( $_POST['pack'] ) ? sanitize_key( wp_unslash( (string) $_POST['pack'] ) ) : '';
 		$front  = isset( $_POST['front'] ) && '1' === $_POST['front'];
 		$tokens = isset( $_POST['tokens'] ) && '1' === $_POST['tokens'];
-		$result = Importer::import( $slug, $front, $tokens );
+		$keep   = isset( $_POST['keep_live'] ) && '1' === $_POST['keep_live']; // wee-patch-926
+		$result = Importer::import( $slug, $front && ! $keep, $tokens );
+
+		if ( ! is_wp_error( $result ) ) {
+			if ( $keep ) {
+				Importer::park( $slug ); // the kit in use stays in use.
+			} else {
+				Importer::switch_to( $slug, false ); // the new kit takes over, the others are parked, not half hidden.
+			}
+		}
 
 		self::back( is_wp_error( $result ) ? 'error' : 'imported' );
+	}
+
+	/**
+	 * admin-post: make an imported kit the live one (wee-patch-926).
+	 */
+	public static function handle_live(): void {
+		self::authorize( 'wee_demo_live' );
+
+		$slug   = isset( $_POST['pack'] ) ? sanitize_key( wp_unslash( (string) $_POST['pack'] ) ) : '';
+		$result = Importer::switch_to( $slug );
+
+		self::back( is_wp_error( $result ) ? 'error' : 'live' );
 	}
 
 	public static function handle_import_page(): void {
@@ -183,16 +209,144 @@ final class Page {
 			. '<div class="wee-switch-row"><button type="button" class="wee-switch" role="switch" aria-checked="' . ( $on ? 'true' : 'false' ) . '" aria-label="' . esc_attr( $label ) . '" onclick="var t=this,i=document.getElementById(\'' . esc_js( $id ) . '\'),o=t.getAttribute(\'aria-checked\')!==\'true\';t.setAttribute(\'aria-checked\',o?\'true\':\'false\');i.value=o?\'1\':\'0\'"><span class="wee-switch__thumb"></span></button> <span>' . esc_html( $label ) . '</span></div>';
 	}
 
+	/**
+	 * The thumbnail image URL: the pack's own 'thumbnail', else screenshot.jpg|png|webp next to the kit.
+	 *
+	 * @param array<string,mixed> $pack Pack.
+	 */
+	private static function thumb_url( string $slug, array $pack ): string {
+		if ( ! empty( $pack['thumbnail'] ) && is_string( $pack['thumbnail'] ) ) {
+			return esc_url_raw( $pack['thumbnail'] );
+		}
+
+		$slug = sanitize_key( $slug );
+
+		foreach ( array( 'webp', 'jpg', 'png' ) as $ext ) {
+			$rel = 'assets/kits/' . $slug . '/screenshot.' . $ext;
+
+			if ( '' !== $slug && is_file( WEE_BUILDER_PRO_PATH . $rel ) ) {
+				return plugins_url( $rel, WEE_BUILDER_PRO_FILE );
+			}
+		}
+
+		return '';
+	}
+
+	/**
+	 * The card thumbnail: the screenshot, or a small page drawn from the kit colours and fonts.
+	 *
+	 * @param array<string,mixed> $pack Pack.
+	 */
+	private static function thumb_html( string $slug, array $pack ): string {
+		$url = self::thumb_url( $slug, $pack );
+
+		if ( '' !== $url ) {
+			return '<div class="wee-tpl-shot"><img src="' . esc_url( $url ) . '" alt="" loading="lazy" decoding="async"></div>';
+		}
+
+		$vars = array( 'bg' => '#ffffff', 'surface' => '#f5f6f8', 'text' => '#1d2327', 'muted' => '#646970', 'line' => '#e2e4e7', 'primary' => '#198fd9', 'secondary' => '#0b5c8e', 'accent' => '#f0b429' );
+
+		foreach ( (array) ( $pack['tokens']['colors'] ?? array() ) as $color ) {
+			if ( is_array( $color ) && isset( $color['slug'], $color['value'] ) && isset( $vars[ $color['slug'] ] ) && is_string( $color['value'] ) && 1 === preg_match( '/\A[#a-zA-Z0-9(),.%\s-]{3,40}\z/', $color['value'] ) ) {
+				$vars[ $color['slug'] ] = $color['value'];
+			}
+		}
+
+		$fonts = array( 'heading' => 'system-ui, sans-serif', 'body' => 'system-ui, sans-serif' );
+
+		foreach ( (array) ( $pack['tokens']['fonts'] ?? array() ) as $font ) {
+			if ( is_array( $font ) && isset( $font['slug'], $font['stack'] ) && isset( $fonts[ $font['slug'] ] ) && is_string( $font['stack'] ) && 1 === preg_match( '/\A[\w\s\'",.-]{1,160}\z/', $font['stack'] ) ) {
+				$fonts[ $font['slug'] ] = $font['stack'];
+			}
+		}
+
+		$style = '';
+
+		foreach ( $vars as $key => $value ) {
+			$style .= '--m-' . $key . ':' . $value . ';';
+		}
+
+		$style .= '--m-heading:' . $fonts['heading'] . ';--m-body:' . $fonts['body'] . ';';
+
+		return '<div class="wee-tpl-shot"><div class="wee-tpl-mock" style="' . esc_attr( $style ) . '" aria-hidden="true">'
+			. '<div class="wee-tpl-mock__nav"><span class="wee-tpl-mock__logo"></span><span class="wee-tpl-mock__links"><i></i><i></i><i></i><i></i></span></div>'
+			. '<div class="wee-tpl-mock__hero"><span class="wee-tpl-mock__blob"></span><p class="wee-tpl-mock__title">' . esc_html( (string) ( $pack['title'] ?? $slug ) ) . '</p>'
+			. '<span class="wee-tpl-mock__line" style="width:58%"></span><span class="wee-tpl-mock__line" style="width:44%"></span>'
+			. '<span class="wee-tpl-mock__btns"><i></i><i></i></span></div>'
+			. '<div class="wee-tpl-mock__cards"><i></i><i></i><i></i></div>'
+			. '</div></div>';
+	}
+
+	/**
+	 * The filter group of a pack: the part of its category before " · ".
+	 *
+	 * @param array<string,mixed> $pack Pack.
+	 * @return array{0:string,1:string} Tag slug and label; empty when the pack has no category.
+	 */
+	private static function group( array $pack ): array {
+		$cat = isset( $pack['category'] ) && is_string( $pack['category'] ) ? trim( $pack['category'] ) : '';
+
+		if ( '' === $cat ) {
+			return array( '', '' );
+		}
+
+		$label = trim( (string) preg_split( '/\s+·\s+/u', $cat )[0] );
+
+		return array( sanitize_title( $label ), $label );
+	}
+
+	/**
+	 * Link to the imported front page (or first page) of a pack, if it was imported.
+	 *
+	 * @param array<string,mixed>|null $rec Import record.
+	 */
+	private static function preview_url( ?array $rec ): string {
+		if ( null === $rec ) {
+			return '';
+		}
+
+		$id = ! empty( $rec['front'] ) ? (int) $rec['front'] : (int) ( $rec['pages'][0] ?? 0 );
+
+		return $id > 0 && get_post( $id ) ? (string) get_permalink( $id ) : '';
+	}
+
 	public static function render(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'Sorry, you are not allowed to access this page.', 'wee-builder-pro' ), '', array( 'response' => 403 ) );
 		}
 
 		$notice = isset( $_GET['wee_notice'] ) ? sanitize_key( wp_unslash( (string) $_GET['wee_notice'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-		$texts  = array( 'imported' => __( 'Demo imported.', 'wee-builder-pro' ), 'removed' => __( 'Demo removed.', 'wee-builder-pro' ), 'page' => __( 'Page imported as a draft. Find it under Pages.', 'wee-builder-pro' ), 'kit_added' => __( 'Kit added. It is listed above.', 'wee-builder-pro' ), 'kit_deleted' => __( 'Kit file deleted.', 'wee-builder-pro' ) );
+		$texts  = array( 'imported' => __( 'Template imported.', 'wee-builder-pro' ), 'removed' => __( 'Template removed.', 'wee-builder-pro' ), 'live' => __( 'Live kit changed. Its header, footer, templates and homepage are in use; the other kits are parked, not deleted.', 'wee-builder-pro' ), 'page' => __( 'Page imported as a draft. Find it under Pages.', 'wee-builder-pro' ), 'kit_added' => __( 'Kit added. It is listed below.', 'wee-builder-pro' ), 'kit_deleted' => __( 'Kit file deleted.', 'wee-builder-pro' ) );
+		$packs  = Importer::packs();
+		$post   = esc_url( admin_url( 'admin-post.php' ) );
+		$groups = array();
+		$done_n = 0;
 
-		echo '<div class="wrap"><h1>' . esc_html__( 'Demo Import', 'wee-builder-pro' ) . '</h1>';
-		echo '<p>' . esc_html__( 'Import a ready-made site built with Wee-Builder. Your own content is never changed; an import can be removed again.', 'wee-builder-pro' ) . '</p>';
+		foreach ( $packs as $slug => $pack ) {
+			list( $tag, $label ) = self::group( (array) $pack );
+
+			if ( '' !== $tag ) {
+				$groups[ $tag ] = array( $label, ( $groups[ $tag ][1] ?? 0 ) + 1 );
+			}
+
+			$done_n += null !== Importer::record( (string) $slug ) ? 1 : 0;
+		}
+
+		uasort( $groups, static fn( $a, $b ) => $b[1] <=> $a[1] ?: strcasecmp( $a[0], $b[0] ) );
+
+		echo '<div class="wrap wee-tpl"><h1 class="screen-reader-text">' . esc_html__( 'Templates', 'wee-builder-pro' ) . '</h1>';
+		echo '<section class="wee-tpl-card wee-tpl-intro"><h2>' . esc_html__( 'Import A Template', 'wee-builder-pro' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Import any of the templates below. Once done, your site will have the same look and feel as the template. Your own content is never changed, and an import can be removed again.', 'wee-builder-pro' ) . '</p>';
+		echo '<div class="wee-tpl-note"><span class="dashicons dashicons-info-outline" aria-hidden="true"></span><p>';
+
+		if ( apply_filters( 'wee_builder_admin_shell_active', false ) ) {
+			/* translators: %s: System Status link. */
+			printf( esc_html__( 'Template imports can vary in time. Please check the %s page to ensure your server meets all requirements for a successful import. Settings that need attention will be listed in red.', 'wee-builder-pro' ), '<a href="' . esc_url( admin_url( 'admin.php?page=weelloow-status' ) ) . '">' . esc_html__( 'System Status', 'wee-builder-pro' ) . '</a>' );
+		} else {
+			esc_html_e( 'Template imports can vary in time. Pages are imported as Wee-Builder pages; header and footer templates are added to the Theme Builder.', 'wee-builder-pro' );
+		}
+
+		echo '</p></div></section>';
 
 		if ( isset( $texts[ $notice ] ) ) {
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $texts[ $notice ] ) . '</p></div>';
@@ -200,32 +354,57 @@ final class Page {
 			echo '<div class="notice notice-error"><p>' . esc_html__( 'That did not work. Please try again.', 'wee-builder-pro' ) . '</p></div>';
 		}
 
-		echo '<div class="wee-demos">';
+		// Filters.
+		echo '<div class="wee-tpl-wrap"><section class="wee-tpl-card wee-tpl-side"><h2>' . esc_html__( 'Filter Templates', 'wee-builder-pro' ) . '</h2>';
+		echo '<input type="search" class="wee-tpl-search" placeholder="' . esc_attr__( 'Search templates', 'wee-builder-pro' ) . '" aria-label="' . esc_attr__( 'Search templates', 'wee-builder-pro' ) . '"><ul>';
+		echo '<li><button type="button" class="wee-tpl-filter is-current" data-tag="all" aria-pressed="true"><span>' . esc_html__( 'All Templates', 'wee-builder-pro' ) . '</span><span class="count">(' . count( $packs ) . ')</span></button></li>';
+		echo '<li><button type="button" class="wee-tpl-filter" data-tag="imported" aria-pressed="false"><span>' . esc_html__( 'Imported', 'wee-builder-pro' ) . '</span><span class="count">(' . (int) $done_n . ')</span></button></li>';
 
-		foreach ( Importer::packs() as $slug => $pack ) {
-			$done = null !== Importer::record( $slug );
-			$cols = '';
+		foreach ( $groups as $tag => $group ) {
+			echo '<li><button type="button" class="wee-tpl-filter" data-tag="' . esc_attr( $tag ) . '" aria-pressed="false"><span>' . esc_html( $group[0] ) . '</span><span class="count">(' . (int) $group[1] . ')</span></button></li>';
+		}
 
-			foreach ( array_slice( (array) ( $pack['tokens']['colors'] ?? array() ), 0, 6 ) as $color ) {
-				if ( is_array( $color ) && isset( $color['value'] ) && is_string( $color['value'] ) && 1 === preg_match( '/\A[#a-zA-Z0-9(),.%\s-]{3,40}\z/', $color['value'] ) ) {
-					$cols .= '<i style="background:' . esc_attr( $color['value'] ) . '"></i>';
-				}
-			}
+		echo '</ul></section><section class="wee-tpl-main"><div class="wee-tpl-grid">';
 
-			echo '<div class="wee-demo">' . ( '' !== $cols ? '<div class="wee-demo__sw" aria-hidden="true">' . $cols . '</div>' : '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
-			echo ( ! empty( $pack['category'] ) ? '<span class="wee-demo__cat">' . esc_html( (string) $pack['category'] ) . '</span>' : '' ) . '<h2>' . esc_html( (string) $pack['title'] ) . '</h2><p>' . esc_html( (string) ( $pack['description'] ?? '' ) ) . '</p>';
+		$modals = '';
+
+		foreach ( $packs as $slug => $pack ) {
+			$slug  = (string) $slug;
+			$pack  = (array) $pack;
+			$rec   = Importer::record( $slug );
+			$done  = null !== $rec;
+			$title = (string) ( $pack['title'] ?? $slug );
+			$modal = 'wee-tpl-modal-' . sanitize_html_class( $slug );
+			$prev  = self::preview_url( $rec );
+			$thumb = self::thumb_html( $slug, $pack );
+
+			list( $tag ) = self::group( $pack );
+
+			echo '<div class="wee-tpl-item" data-tags="' . esc_attr( $tag ) . '" data-title="' . esc_attr( strtolower( $title . ' ' . ( $pack['category'] ?? '' ) ) ) . '" data-imported="' . ( $done ? '1' : '0' ) . '"><div class="wee-tpl-theme"><div class="wee-tpl-box">';
+			echo $thumb; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_* in thumb_html.
+			echo ( $done ? '<span class="wee-tpl-badge">' . ( Importer::live() === $slug ? esc_html__( 'Live', 'wee-builder-pro' ) : esc_html__( 'Imported', 'wee-builder-pro' ) ) . '</span>' : '' ) . '<h3 class="wee-tpl-name">' . esc_html( $title ) . '</h3>';
+			echo '<div class="wee-tpl-actions"><button type="button" class="wee-tpl-btn wee-tpl-btn--primary" data-wee-tpl-open="' . esc_attr( $modal ) . '" aria-haspopup="dialog">' . ( $done ? esc_html__( 'Manage', 'wee-builder-pro' ) : esc_html__( 'Import', 'wee-builder-pro' ) ) . '</button>';
+			echo '' !== $prev ? '<a class="wee-tpl-btn" href="' . esc_url( $prev ) . '" target="_blank" rel="noopener">' . esc_html__( 'Preview', 'wee-builder-pro' ) . '</a>' : '<button type="button" class="wee-tpl-btn" data-wee-tpl-open="' . esc_attr( $modal ) . '" aria-haspopup="dialog">' . esc_html__( 'Details', 'wee-builder-pro' ) . '</button>';
+			echo '</div></div></div></div>';
+
+			// The dialog: details, pages and import / remove.
+			ob_start();
+			echo '<div class="wee-tpl-modal" id="' . esc_attr( $modal ) . '" role="dialog" aria-modal="true" aria-labelledby="' . esc_attr( $modal ) . '-title" hidden><div class="wee-tpl-modal__inner">';
+			echo '<div class="wee-tpl-modal__thumb">' . $thumb . ( '' !== $prev ? '<a class="wee-tpl-btn wee-tpl-btn--primary wee-tpl-modal__live" href="' . esc_url( $prev ) . '" target="_blank" rel="noopener">' . esc_html__( 'Live Preview', 'wee-builder-pro' ) . '</a>' : '' ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_* in thumb_html.
+			echo '<div class="wee-tpl-modal__body"><button type="button" class="wee-tpl-modal__close" aria-label="' . esc_attr__( 'Close', 'wee-builder-pro' ) . '"><span class="dashicons dashicons-no-alt" aria-hidden="true"></span></button>';
+			echo ( ! empty( $pack['category'] ) ? '<span class="wee-tpl-cat">' . esc_html( (string) $pack['category'] ) . '</span>' : '' ) . '<h2 id="' . esc_attr( $modal ) . '-title">' . esc_html( $title ) . '</h2><p>' . esc_html( (string) ( $pack['description'] ?? '' ) ) . '</p>';
 
 			$pages = array_filter( (array) ( $pack['pages'] ?? array() ), 'is_array' );
 
 			if ( array() !== $pages ) {
-				echo '<ul class="wee-demo__pages">';
+				echo '<h3>' . esc_html__( 'Pages', 'wee-builder-pro' ) . '</h3><ul class="wee-tpl-pages">';
 
 				foreach ( $pages as $page ) {
 					if ( empty( $page['key'] ) ) {
 						continue;
 					}
 
-					echo '<li><span>' . esc_html( (string) ( $page['title'] ?? $page['key'] ) ) . '</span><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+					echo '<li><span>' . esc_html( (string) ( $page['title'] ?? $page['key'] ) ) . '</span><form method="post" action="' . $post . '">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 					wp_nonce_field( 'wee_demo_import_page' );
 					echo '<input type="hidden" name="action" value="wee_demo_import_page"><input type="hidden" name="pack" value="' . esc_attr( $slug ) . '"><input type="hidden" name="key" value="' . esc_attr( (string) $page['key'] ) . '"><button class="button button-small">' . esc_html__( 'Import page', 'wee-builder-pro' ) . '</button></form></li>';
 				}
@@ -233,43 +412,59 @@ final class Page {
 				echo '</ul>';
 			}
 
-			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+			echo '<form class="wee-tpl-modal__form" method="post" action="' . $post . '">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 
 			if ( $done ) {
+				$is_live = Importer::live() === $slug;
+				echo '<div class="wee-switch-row"><button type="button" class="wee-switch" role="switch" aria-checked="' . ( $is_live ? 'true' : 'false' ) . '"' . ( $is_live ? ' aria-disabled="true" disabled' : '' ) . ' aria-label="' . esc_attr__( 'Live kit', 'wee-builder-pro' ) . '" data-wee-live-form="live-' . esc_attr( $slug ) . '"><span class="wee-switch__thumb"></span></button> <span>' . ( $is_live ? esc_html__( 'Live kit: its header, footer and templates are in use. Switch another kit on to change.', 'wee-builder-pro' ) : esc_html__( 'Make this the live kit (the live kit is parked, not deleted)', 'wee-builder-pro' ) ) . '</span></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_*.
 				wp_nonce_field( 'wee_demo_remove' );
-				echo '<input type="hidden" name="action" value="wee_demo_remove"><input type="hidden" name="pack" value="' . esc_attr( $slug ) . '"><button class="button">' . esc_html__( 'Remove this demo', 'wee-builder-pro' ) . '</button>';
+				echo '<input type="hidden" name="action" value="wee_demo_remove"><input type="hidden" name="pack" value="' . esc_attr( $slug ) . '"><button class="button">' . esc_html__( 'Remove this template', 'wee-builder-pro' ) . '</button>';
 			} else {
 				wp_nonce_field( 'wee_demo_import' );
 				echo '<input type="hidden" name="action" value="wee_demo_import"><input type="hidden" name="pack" value="' . esc_attr( $slug ) . '">';
 				echo self::switch_html( $slug, 'front', __( 'Use as homepage', 'wee-builder-pro' ), true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_* in switch_html.
 
+				if ( array() !== array_diff( array_keys( (array) get_option( Importer::OPTION, array() ) ), array( $slug ) ) ) { // wee-patch-926: another kit is in use.
+					echo self::switch_html( $slug, 'keep_live', __( 'Keep the current kit live (import this one parked)', 'wee-builder-pro' ), false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_* in switch_html.
+				}
+
 				if ( ! empty( $pack['tokens'] ) ) {
 					echo self::switch_html( $slug, 'tokens', __( 'Apply the kit colours and fonts', 'wee-builder-pro' ), true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_* in switch_html.
 				}
 
-				echo '<button class="button button-primary">' . esc_html__( 'Import this demo', 'wee-builder-pro' ) . '</button>';
+				echo '<button class="button button-primary button-hero">' . esc_html__( 'Import this template', 'wee-builder-pro' ) . '</button>';
 			}
 
 			echo '</form>';
 
+			if ( $done && Importer::live() !== $slug ) {
+				echo '<form id="live-' . esc_attr( $slug ) . '" method="post" action="' . $post . '" hidden>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+				wp_nonce_field( 'wee_demo_live' );
+				echo '<input type="hidden" name="action" value="wee_demo_live"><input type="hidden" name="pack" value="' . esc_attr( $slug ) . '"></form>';
+			}
+
 			if ( ! empty( $pack['custom'] ) && ! $done ) {
-				echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="margin-top:8px">';
+				echo '<form method="post" action="' . $post . '" style="margin-top:12px">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 				wp_nonce_field( 'wee_kit_delete' );
 				echo '<input type="hidden" name="action" value="wee_kit_delete"><input type="hidden" name="pack" value="' . esc_attr( $slug ) . '"><button class="button-link button-link-delete">' . esc_html__( 'Delete this kit file', 'wee-builder-pro' ) . '</button></form>';
 			}
 
-			echo '</div>';
+			echo '</div></div></div>';
+			$modals .= (string) ob_get_clean();
 		}
 
-		echo '</div>';
-		echo '<h2 style="margin-top:32px">' . esc_html__( 'Share a design', 'wee-builder-pro' ) . '</h2><div class="wee-demos">';
-		echo '<div class="wee-demo"><h2>' . esc_html__( 'Export this site as a kit', 'wee-builder-pro' ) . '</h2><p>' . esc_html__( 'Downloads your Wee-Builder pages, header and footer templates and colours and fonts as one JSON file.', 'wee-builder-pro' ) . '</p><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
-		wp_nonce_field( 'wee_kit_export' );
-		echo '<input type="hidden" name="action" value="wee_kit_export"><p><label>' . esc_html__( 'Kit name', 'wee-builder-pro' ) . '<br><input type="text" class="regular-text" name="kit_title" value="' . esc_attr( (string) get_bloginfo( 'name' ) ) . '"></label></p><button class="button button-primary">' . esc_html__( 'Download kit file', 'wee-builder-pro' ) . '</button></form></div>';
-		echo '<div class="wee-demo"><h2>' . esc_html__( 'Import a kit file', 'wee-builder-pro' ) . '</h2><p>' . esc_html__( 'Add a kit exported from another site. It appears above like the built-in kits; nothing is changed until you import it.', 'wee-builder-pro' ) . '</p><form method="post" enctype="multipart/form-data" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
-		wp_nonce_field( 'wee_kit_import' );
-		echo '<input type="hidden" name="action" value="wee_kit_import"><p><input type="file" name="kit" accept=".json,application/json" required></p><button class="button button-primary">' . esc_html__( 'Add kit', 'wee-builder-pro' ) . '</button></form></div></div>';
+		echo '</div><p class="wee-tpl-card wee-tpl-empty" hidden>' . esc_html__( 'No templates match your search.', 'wee-builder-pro' ) . '</p></section></div>';
 
+		// Share a design.
+		echo '<div class="wee-tpl-share"><h2>' . esc_html__( 'Share a design', 'wee-builder-pro' ) . '</h2><div class="wee-tpl-share__grid">';
+		echo '<section class="wee-tpl-card"><h3>' . esc_html__( 'Export this site as a kit', 'wee-builder-pro' ) . '</h3><p>' . esc_html__( 'Downloads your Wee-Builder pages, header and footer templates and colours and fonts as one JSON file.', 'wee-builder-pro' ) . '</p><form method="post" action="' . $post . '">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+		wp_nonce_field( 'wee_kit_export' );
+		echo '<input type="hidden" name="action" value="wee_kit_export"><p><label>' . esc_html__( 'Kit name', 'wee-builder-pro' ) . '<br><input type="text" class="regular-text" name="kit_title" value="' . esc_attr( (string) get_bloginfo( 'name' ) ) . '"></label></p><button class="button button-primary">' . esc_html__( 'Download kit file', 'wee-builder-pro' ) . '</button></form></section>';
+		echo '<section class="wee-tpl-card"><h3>' . esc_html__( 'Import a kit file', 'wee-builder-pro' ) . '</h3><p>' . esc_html__( 'Add a kit exported from another site. It appears above like the built-in templates; nothing is changed until you import it.', 'wee-builder-pro' ) . '</p><form method="post" enctype="multipart/form-data" action="' . $post . '">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+		wp_nonce_field( 'wee_kit_import' );
+		echo '<input type="hidden" name="action" value="wee_kit_import"><p><input type="file" name="kit" accept=".json,application/json" required></p><button class="button button-primary">' . esc_html__( 'Add kit', 'wee-builder-pro' ) . '</button></form></section></div></div>';
+
+		echo $modals; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_* above.
 		echo '</div>';
 	}
 }

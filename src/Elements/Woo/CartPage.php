@@ -25,7 +25,9 @@ final class CartPage extends WooElement {
 	}
 
 	public function schema(): array {
-		return array();
+		return array(
+			array( 'key' => 'useBlocks', 'label' => __( 'Use block version', 'wee-builder-pro' ), 'type' => 'toggle', 'default' => false ),
+		);
 	}
 
 	public function render( array $node, string $children_html ): string {
@@ -35,7 +37,13 @@ final class CartPage extends WooElement {
 
 		self::style();
 
-		return '<div class="wee-shop-cart">' . do_shortcode( '[woocommerce_cart]' ) . '</div>';
+		$html = true === $this->content( $node, 'useBlocks' ) ? WooBlocks::render( 'cart' ) : '';
+
+		if ( '' === $html ) {
+			$html = do_shortcode( '[woocommerce_cart]' );
+		}
+
+		return '<div class="wee-shop-cart">' . $html . '</div>';
 	}
 
 	public function placeholder( array $node ): string {

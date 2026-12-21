@@ -112,6 +112,13 @@ final class Tags {
 			return (string) $args['fallback'];
 		}
 
+		if ( is_string( $value ) && '' !== $value && ( isset( $args['before'] ) || isset( $args['after'] ) ) ) {
+			// Optional plain-text prefix/suffix around a non-empty value (e.g. "Explore " + title).
+			$before = isset( $args['before'] ) ? (string) $args['before'] : '';
+			$after  = isset( $args['after'] ) ? (string) $args['after'] : '';
+			$value  = ! empty( $tags[ $slug ]['markup'] ) ? esc_html( $before ) . $value . esc_html( $after ) : $before . $value . $after;
+		}
+
 		return $value;
 	}
 
@@ -133,6 +140,35 @@ final class Tags {
 				'returns' => 'text',
 				'args'    => array(),
 				'resolve' => static fn( array $a, ?WP_Post $p ): ?string => $p ? get_the_title( $p ) : null,
+			),
+			array(
+				'slug'    => 'post_title_split',
+				'label'   => __( 'Post title (last capitalised part highlighted)', 'wee-builder-pro' ),
+				'group'   => $post_group,
+				'returns' => 'text',
+				'markup'  => true,
+				'args'    => array(),
+				'resolve' => static function ( array $a, ?WP_Post $p ): ?string {
+					if ( ! $p ) {
+						return null;
+					}
+
+					$title = get_the_title( $p );
+
+					if ( 1 === preg_match( '/\A(.+?)([A-Z][a-z0-9]+)\z/u', $title, $m ) ) {
+						return esc_html( $m[1] ) . '<span class="wee-heading__hl">' . esc_html( $m[2] ) . '</span>';
+					}
+
+					return esc_html( $title );
+				},
+			),
+			array(
+				'slug'    => 'title_initial',
+				'label'   => __( 'Post title first letter', 'wee-builder-pro' ),
+				'group'   => $post_group,
+				'returns' => 'text',
+				'args'    => array(),
+				'resolve' => static fn( array $a, ?WP_Post $p ): ?string => $p ? mb_strtoupper( mb_substr( wp_strip_all_tags( get_the_title( $p ) ), 0, 1 ) ) : null,
 			),
 			array(
 				'slug'    => 'post_excerpt',
@@ -185,6 +221,43 @@ final class Tags {
 					$terms = get_the_terms( $p, $tax );
 
 					return is_array( $terms ) ? implode( $a['separator'] ?? ', ', wp_list_pluck( $terms, 'name' ) ) : null;
+				},
+			),
+			array(
+				'slug'    => 'post_terms_chips',
+				'label'   => __( 'Post terms as chips (first taxonomy highlighted)', 'wee-builder-pro' ),
+				'group'   => $post_group,
+				'returns' => 'text',
+				'markup'  => true,
+				'args'    => array(
+					array( 'key' => 'taxonomy', 'label' => __( 'Taxonomies (comma separated)', 'wee-builder-pro' ), 'placeholder' => 'category,post_tag' ),
+				),
+				'resolve' => static function ( array $a, ?WP_Post $p ): ?string {
+					if ( ! $p ) {
+						return null;
+					}
+
+					$out = '';
+
+					foreach ( array_filter( array_map( 'sanitize_key', explode( ',', isset( $a['taxonomy'] ) ? $a['taxonomy'] : 'category' ) ) ) as $i => $tax ) {
+						$terms = is_object_in_taxonomy( $p->post_type, $tax ) ? get_the_terms( $p, $tax ) : false;
+
+						if ( is_array( $terms ) ) {
+							// Keep the order the terms were created in (not alphabetical).
+							usort( $terms, static fn( $x, $y ) => $x->term_id <=> $y->term_id );
+						}
+
+						foreach ( is_array( $terms ) ? $terms : array() as $t ) {
+							$out .= '<span class="wee-chip' . ( 0 === $i ? ' wee-chip--hl' : '' ) . '">' . esc_html( $t->name ) . '</span>';
+						}
+
+						// Each taxonomy starts its own row of chips.
+						if ( is_array( $terms ) && $terms ) {
+							$out .= '<span class="wee-chip-break" aria-hidden="true"></span>';
+						}
+					}
+
+					return '' !== $out ? $out : null;
 				},
 			),
 			array(
@@ -307,6 +380,24 @@ final class Tags {
 				'returns' => 'url',
 				'args'    => array(),
 				'resolve' => static fn(): string => home_url( '/' ),
+			),
+			array(
+				'slug'    => 'loop_number',
+				'label'   => __( 'Loop item number', 'wee-builder-pro' ),
+				'group'   => $post_group,
+				'returns' => 'text',
+				'args'    => array( array( 'key' => 'pad', 'label' => __( 'Digits', 'wee-builder-pro' ), 'placeholder' => '2' ) ),
+				'resolve' => static function ( array $a ): ?string {
+					$n = Scope::index();
+
+					if ( $n < 1 ) {
+						return null;
+					}
+
+					$pad = isset( $a['pad'] ) && is_numeric( $a['pad'] ) ? max( 1, min( 4, (int) $a['pad'] ) ) : 2;
+
+					return str_pad( (string) $n, $pad, '0', STR_PAD_LEFT );
+				},
 			),
 			array(
 				'slug'    => 'current_year',

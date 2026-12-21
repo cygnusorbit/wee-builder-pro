@@ -1,0 +1,4942 @@
+{
+ "slug": "bolt",
+ "title": "Bolt",
+ "category": "Mobility app · Green and black",
+ "description": "A mobility super-app site: pale hero with big headline and pill buttons, service cards, dark scooter and mission bands, partner rows, news and dark footer.",
+ "tokens": {
+  "colors": [
+   {
+    "slug": "bg",
+    "name": "Background",
+    "value": "#ffffff",
+    "dark": "#0b1a3d"
+   },
+   {
+    "slug": "surface",
+    "name": "Surface",
+    "value": "#f7f9f8",
+    "dark": "#10244f"
+   },
+   {
+    "slug": "text",
+    "name": "Text",
+    "value": "#191f1c",
+    "dark": "#e6ecf8"
+   },
+   {
+    "slug": "muted",
+    "name": "Muted",
+    "value": "#5a6660",
+    "dark": "#9fb0d3"
+   },
+   {
+    "slug": "line",
+    "name": "Line",
+    "value": "#e1e6e3",
+    "dark": "#25396b"
+   },
+   {
+    "slug": "primary",
+    "name": "Teal",
+    "value": "#2b8659",
+    "dark": "#2dd4bf"
+   },
+   {
+    "slug": "secondary",
+    "name": "Navy",
+    "value": "#0e1010",
+    "dark": "#0b1a3d"
+   },
+   {
+    "slug": "accent",
+    "name": "Orange",
+    "value": "#ddffe9",
+    "dark": "#fb8a3c"
+   },
+   {
+    "slug": "light",
+    "name": "Light",
+    "value": "#f7f9f8",
+    "dark": "#10244f"
+   }
+  ],
+  "fonts": [
+   {
+    "slug": "heading",
+    "name": "Heading",
+    "stack": "'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif"
+   },
+   {
+    "slug": "body",
+    "name": "Body",
+    "stack": "'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif"
+   },
+   {
+    "slug": "mono",
+    "name": "Mono",
+    "stack": "'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif"
+   },
+   {
+    "slug": "accent",
+    "name": "Accent",
+    "stack": "'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "key": "home",
+   "title": "Home",
+   "front": true,
+   "tree": {
+    "version": 1,
+    "root": [
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "full",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "backgroundColor": "#f7f9f8",
+        "minHeight": "1069px"
+       }
+      },
+      "id": "n_boc20ad4",
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthMobile": "1_1",
+         "widthTablet": "1_1",
+         "verticalAlign": "start"
+        },
+        "style": {
+         "desktop": {
+          "width": "100%"
+         }
+        },
+        "id": "n_bo6512bd",
+        "children": [
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {}
+          },
+          "id": "n_boc9f0f8",
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthMobile": "1_1",
+             "widthTablet": "1_1",
+             "verticalAlign": "start"
+            },
+            "style": {
+             "desktop": {
+              "display": "flex",
+              "flexDirection": "column",
+              "alignItems": "center",
+              "gap": "0px",
+              "width": "100%",
+              "padding": {
+               "top": "160px",
+               "right": "24px",
+               "bottom": "0px",
+               "left": "24px"
+              }
+             }
+            },
+            "id": "n_bo8f14e4",
+            "children": [
+             {
+              "type": "heading",
+              "content": {
+               "text": "Riding is the new driving",
+               "level": "1"
+              },
+              "style": {
+               "desktop": {
+                "fontFamily": "var(--wee-font-heading)",
+                "fontWeight": "750",
+                "fontSize": "72px",
+                "lineHeight": "1.1",
+                "letterSpacing": "-0.03em",
+                "color": "#191f1c",
+                "textAlign": "center",
+                "margin": {
+                 "top": "0px",
+                 "right": "auto",
+                 "bottom": "0px",
+                 "left": "auto"
+                }
+               },
+               "mobile": {
+                "fontSize": "43px"
+               }
+              },
+              "id": "n_boc4ca42"
+             },
+             {
+              "type": "text",
+              "content": {
+               "html": "The freedom to go anywhere without paying for parking, fuel, or maintenance. All you need is an app and a destination."
+              },
+              "style": {
+               "desktop": {
+                "fontSize": "18px",
+                "lineHeight": "1.55",
+                "color": "#5a6660",
+                "textAlign": "center",
+                "maxWidth": "700px",
+                "margin": {
+                 "top": "24px",
+                 "right": "auto",
+                 "bottom": "0px",
+                 "left": "auto"
+                }
+               }
+              },
+              "id": "n_boc81e72"
+             },
+             {
+              "type": "container",
+              "content": {
+               "tag": "div",
+               "contentWidth": "full",
+               "columnGap": 0,
+               "rowGap": 0
+              },
+              "style": {
+               "desktop": {}
+              },
+              "id": "n_bo167909",
+              "children": [
+               {
+                "type": "column",
+                "content": {
+                 "width": "1_1",
+                 "widthMobile": "1_1",
+                 "widthTablet": "1_1",
+                 "verticalAlign": "start"
+                },
+                "style": {
+                 "desktop": {
+                  "display": "flex",
+                  "flexDirection": "row",
+                  "gap": "16px",
+                  "justifyContent": "center",
+                  "flexWrap": "wrap",
+                  "width": "100%",
+                  "margin": {
+                   "top": "24px",
+                   "right": "auto",
+                   "bottom": "0px",
+                   "left": "auto"
+                  }
+                 }
+                },
+                "id": "n_boe4da3b",
+                "children": [
+                 {
+                  "type": "button",
+                  "content": {
+                   "text": "Get Bolt",
+                   "url": "#"
+                  },
+                  "style": {
+                   "desktop": {
+                    "backgroundColor": "#2b8659",
+                    "color": "#ffffff",
+                    "fontWeight": "650",
+                    "fontSize": "18px",
+                    "height": "48px",
+                    "padding": {
+                     "top": "0px",
+                     "right": "0px",
+                     "bottom": "0px",
+                     "left": "0px"
+                    },
+                    "borderRadius": "40px",
+                    "width": "161px"
+                   }
+                  },
+                  "id": "n_boeccbc8"
+                 },
+                 {
+                  "type": "button",
+                  "content": {
+                   "text": "Get Bolt Food",
+                   "url": "#"
+                  },
+                  "style": {
+                   "desktop": {
+                    "backgroundColor": "#eceeed",
+                    "color": "#191f1c",
+                    "fontWeight": "650",
+                    "fontSize": "18px",
+                    "height": "48px",
+                    "padding": {
+                     "top": "0px",
+                     "right": "0px",
+                     "bottom": "0px",
+                     "left": "0px"
+                    },
+                    "borderRadius": "40px",
+                    "width": "161px"
+                   }
+                  },
+                  "id": "n_boa87ff6"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {
+            "width": "100%"
+           }
+          },
+          "id": "n_bod3d944",
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthMobile": "1_1",
+             "widthTablet": "1_1",
+             "verticalAlign": "start"
+            },
+            "style": {
+             "desktop": {
+              "height": "589px",
+              "width": "100%",
+              "backgroundImage": "linear-gradient(180deg,#9ec9ea,#e5f0f7)",
+              "margin": {
+               "top": "60px",
+               "right": "auto",
+               "bottom": "0px",
+               "left": "auto"
+              }
+             }
+            },
+            "id": "n_bo45c48c",
+            "children": []
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "full",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "backgroundColor": "#ffffff",
+        "minHeight": "296px"
+       }
+      },
+      "id": "n_bo6f4922",
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthMobile": "1_1",
+         "widthTablet": "1_1",
+         "verticalAlign": "start"
+        },
+        "style": {
+         "desktop": {
+          "width": "100%",
+          "padding": {
+           "top": "100px",
+           "right": "24px",
+           "bottom": "0px",
+           "left": "24px"
+          }
+         }
+        },
+        "id": "n_bo70efdf",
+        "children": [
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {}
+          },
+          "id": "n_boc74d97",
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthMobile": "1_1",
+             "widthTablet": "1_1",
+             "verticalAlign": "start"
+            },
+            "style": {
+             "desktop": {
+              "maxWidth": "1200px",
+              "width": "100%",
+              "margin": {
+               "top": "0px",
+               "right": "auto",
+               "bottom": "0px",
+               "left": "auto"
+              },
+              "display": "flex",
+              "flexDirection": "column",
+              "alignItems": "center",
+              "justifyContent": "center",
+              "minHeight": "196px"
+             }
+            },
+            "id": "n_bo9bf31c",
+            "children": [
+             {
+              "type": "heading",
+              "content": {
+               "text": "Our services",
+               "level": "2"
+              },
+              "style": {
+               "desktop": {
+                "fontFamily": "var(--wee-font-heading)",
+                "fontWeight": "750",
+                "fontSize": "48px",
+                "lineHeight": "1.1",
+                "letterSpacing": "-0.03em",
+                "color": "#191f1c",
+                "textAlign": "center",
+                "margin": {
+                 "top": "0px",
+                 "right": "auto",
+                 "bottom": "0px",
+                 "left": "auto"
+                }
+               },
+               "mobile": {
+                "fontSize": "28px"
+               }
+              },
+              "id": "n_boc51ce4"
+             },
+             {
+              "type": "text",
+              "content": {
+               "html": "Products and features vary by country. Some features listed may not be available in your area."
+              },
+              "style": {
+               "desktop": {
+                "fontSize": "18px",
+                "lineHeight": "1.55",
+                "color": "#5a6660",
+                "textAlign": "center",
+                "maxWidth": "640px",
+                "margin": {
+                 "top": "16px",
+                 "right": "auto",
+                 "bottom": "0px",
+                 "left": "auto"
+                }
+               }
+              },
+              "id": "n_boaab323"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "full",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "backgroundColor": "#ffffff",
+        "minHeight": "788px"
+       }
+      },
+      "id": "n_bof71771",
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthMobile": "1_1",
+         "widthTablet": "1_1",
+         "verticalAlign": "start"
+        },
+        "style": {
+         "desktop": {
+          "width": "100%",
+          "padding": {
+           "top": "0px",
+           "right": "24px",
+           "bottom": "64px",
+           "left": "24px"
+          }
+         }
+        },
+        "id": "n_bo17e621",
+        "children": [
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {}
+          },
+          "id": "n_boa1d0c6",
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthMobile": "1_1",
+             "widthTablet": "1_1",
+             "verticalAlign": "start"
+            },
+            "style": {
+             "desktop": {
+              "maxWidth": "1200px",
+              "width": "100%",
+              "margin": {
+               "top": "0px",
+               "right": "auto",
+               "bottom": "0px",
+               "left": "auto"
+              },
+              "display": "flex",
+              "flexDirection": "column",
+              "alignItems": "flex-start",
+              "justifyContent": "center",
+              "minHeight": "724px"
+             }
+            },
+            "id": "n_bo3416a7",
+            "children": [
+             {
+              "type": "container",
+              "content": {
+               "tag": "div",
+               "contentWidth": "full",
+               "columnGap": 0,
+               "rowGap": 0
+              },
+              "style": {
+               "desktop": {}
+              },
+              "id": "n_bod64592",
+              "children": [
+               {
+                "type": "column",
+                "content": {
+                 "width": "1_1",
+                 "widthMobile": "1_1",
+                 "widthTablet": "1_1",
+                 "verticalAlign": "start"
+                },
+                "style": {
+                 "desktop": {
+                  "display": "flex",
+                  "flexDirection": "row",
+                  "gap": "16px",
+                  "justifyContent": "flex-start",
+                  "flexWrap": "nowrap",
+                  "width": "1200px",
+                  "overflow": "hidden",
+                  "maxWidth": "none"
+                 }
+                },
+                "id": "n_bod67d8a",
+                "children": [
+                 {
+                  "type": "container",
+                  "content": {
+                   "tag": "div",
+                   "contentWidth": "full",
+                   "columnGap": 0,
+                   "rowGap": 0
+                  },
+                  "style": {
+                   "desktop": {
+                    "width": "389px",
+                    "height": "620px"
+                   }
+                  },
+                  "id": "n_bo37693c",
+                  "children": [
+                   {
+                    "type": "column",
+                    "content": {
+                     "width": "1_1",
+                     "widthMobile": "1_1",
+                     "widthTablet": "1_1",
+                     "verticalAlign": "start"
+                    },
+                    "style": {
+                     "desktop": {
+                      "backgroundColor": "#14301f",
+                      "borderRadius": "40px",
+                      "padding": {
+                       "top": "32px",
+                       "right": "32px",
+                       "bottom": "32px",
+                       "left": "32px"
+                      },
+                      "display": "flex",
+                      "flexDirection": "column",
+                      "alignItems": "flex-start"
+                     }
+                    },
+                    "id": "n_bob6d767",
+                    "children": [
+                     {
+                      "type": "heading",
+                      "content": {
+                       "text": "Rides",
+                       "level": "3"
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontSize": "24px",
+                        "fontWeight": "650",
+                        "color": "#ecedee",
+                        "margin": {
+                         "top": "40px",
+                         "right": "auto",
+                         "bottom": "8px",
+                         "left": "auto"
+                        }
+                       }
+                      },
+                      "id": "n_bo1f0e3d"
+                     },
+                     {
+                      "type": "text",
+                      "content": {
+                       "html": "Request in seconds, ride in minutes."
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontSize": "18px",
+                        "color": "#ecedee",
+                        "opacity": 0.66,
+                        "margin": {
+                         "top": "0px",
+                         "right": "auto",
+                         "bottom": "24px",
+                         "left": "auto"
+                        }
+                       }
+                      },
+                      "id": "n_bo98f137"
+                     },
+                     {
+                      "type": "button",
+                      "content": {
+                       "text": "Get started",
+                       "url": "#"
+                      },
+                      "style": {
+                       "desktop": {
+                        "backgroundColor": "#2b8659",
+                        "color": "#ffffff",
+                        "fontWeight": "650",
+                        "fontSize": "18px",
+                        "height": "48px",
+                        "padding": {
+                         "top": "0px",
+                         "right": "24px",
+                         "bottom": "0px",
+                         "left": "24px"
+                        },
+                        "borderRadius": "40px"
+                       }
+                      },
+                      "id": "n_bo3c59dc"
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "type": "container",
+                  "content": {
+                   "tag": "div",
+                   "contentWidth": "full",
+                   "columnGap": 0,
+                   "rowGap": 0
+                  },
+                  "style": {
+                   "desktop": {
+                    "width": "389px",
+                    "height": "620px"
+                   }
+                  },
+                  "id": "n_bo33e75f",
+                  "children": [
+                   {
+                    "type": "column",
+                    "content": {
+                     "width": "1_1",
+                     "widthMobile": "1_1",
+                     "widthTablet": "1_1",
+                     "verticalAlign": "start"
+                    },
+                    "style": {
+                     "desktop": {
+                      "backgroundColor": "#1f6b46",
+                      "borderRadius": "40px",
+                      "padding": {
+                       "top": "32px",
+                       "right": "32px",
+                       "bottom": "32px",
+                       "left": "32px"
+                      },
+                      "display": "flex",
+                      "flexDirection": "column",
+                      "alignItems": "flex-start"
+                     }
+                    },
+                    "id": "n_bo02e74f",
+                    "children": [
+                     {
+                      "type": "heading",
+                      "content": {
+                       "text": "Delivery",
+                       "level": "3"
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontSize": "24px",
+                        "fontWeight": "650",
+                        "color": "#ecedee",
+                        "margin": {
+                         "top": "40px",
+                         "right": "auto",
+                         "bottom": "8px",
+                         "left": "auto"
+                        }
+                       }
+                      },
+                      "id": "n_bo1ff1de"
+                     },
+                     {
+                      "type": "text",
+                      "content": {
+                       "html": "Your favourite food, delivered fast."
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontSize": "18px",
+                        "color": "#ecedee",
+                        "opacity": 0.66,
+                        "margin": {
+                         "top": "0px",
+                         "right": "auto",
+                         "bottom": "24px",
+                         "left": "auto"
+                        }
+                       }
+                      },
+                      "id": "n_bo8e296a"
+                     },
+                     {
+                      "type": "button",
+                      "content": {
+                       "text": "Go to Bolt Food",
+                       "url": "#"
+                      },
+                      "style": {
+                       "desktop": {
+                        "backgroundColor": "#2b8659",
+                        "color": "#ffffff",
+                        "fontWeight": "650",
+                        "fontSize": "18px",
+                        "height": "48px",
+                        "padding": {
+                         "top": "0px",
+                         "right": "24px",
+                         "bottom": "0px",
+                         "left": "24px"
+                        },
+                        "borderRadius": "40px"
+                       }
+                      },
+                      "id": "n_bo4e732c"
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "type": "container",
+                  "content": {
+                   "tag": "div",
+                   "contentWidth": "full",
+                   "columnGap": 0,
+                   "rowGap": 0
+                  },
+                  "style": {
+                   "desktop": {
+                    "width": "389px",
+                    "height": "620px"
+                   }
+                  },
+                  "id": "n_bo182be0",
+                  "children": [
+                   {
+                    "type": "column",
+                    "content": {
+                     "width": "1_1",
+                     "widthMobile": "1_1",
+                     "widthTablet": "1_1",
+                     "verticalAlign": "start"
+                    },
+                    "style": {
+                     "desktop": {
+                      "backgroundColor": "#0e1010",
+                      "borderRadius": "40px",
+                      "padding": {
+                       "top": "32px",
+                       "right": "32px",
+                       "bottom": "32px",
+                       "left": "32px"
+                      },
+                      "display": "flex",
+                      "flexDirection": "column",
+                      "alignItems": "flex-start"
+                     }
+                    },
+                    "id": "n_bo6364d3",
+                    "children": [
+                     {
+                      "type": "heading",
+                      "content": {
+                       "text": "Car-sharing",
+                       "level": "3"
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontSize": "24px",
+                        "fontWeight": "650",
+                        "color": "#ecedee",
+                        "margin": {
+                         "top": "40px",
+                         "right": "auto",
+                         "bottom": "8px",
+                         "left": "auto"
+                        }
+                       }
+                      },
+                      "id": "n_bo6ea9ab"
+                     },
+                     {
+                      "type": "text",
+                      "content": {
+                       "html": "High-quality car rental made easy."
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontSize": "18px",
+                        "color": "#ecedee",
+                        "opacity": 0.66,
+                        "margin": {
+                         "top": "0px",
+                         "right": "auto",
+                         "bottom": "24px",
+                         "left": "auto"
+                        }
+                       }
+                      },
+                      "id": "n_bo34173c"
+                     },
+                     {
+                      "type": "button",
+                      "content": {
+                       "text": "Go to Bolt Drive",
+                       "url": "#"
+                      },
+                      "style": {
+                       "desktop": {
+                        "backgroundColor": "#ddffe9",
+                        "color": "#0e1010",
+                        "fontWeight": "650",
+                        "fontSize": "18px",
+                        "height": "48px",
+                        "padding": {
+                         "top": "0px",
+                         "right": "24px",
+                         "bottom": "0px",
+                         "left": "24px"
+                        },
+                        "borderRadius": "40px"
+                       }
+                      },
+                      "id": "n_boc16a53"
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "type": "container",
+                  "content": {
+                   "tag": "div",
+                   "contentWidth": "full",
+                   "columnGap": 0,
+                   "rowGap": 0
+                  },
+                  "style": {
+                   "desktop": {
+                    "width": "389px",
+                    "height": "620px"
+                   }
+                  },
+                  "id": "n_boa5771b",
+                  "children": [
+                   {
+                    "type": "column",
+                    "content": {
+                     "width": "1_1",
+                     "widthMobile": "1_1",
+                     "widthTablet": "1_1",
+                     "verticalAlign": "start"
+                    },
+                    "style": {
+                     "desktop": {
+                      "backgroundColor": "#eef3f0",
+                      "borderRadius": "40px",
+                      "padding": {
+                       "top": "32px",
+                       "right": "32px",
+                       "bottom": "32px",
+                       "left": "32px"
+                      },
+                      "display": "flex",
+                      "flexDirection": "column",
+                      "alignItems": "flex-start"
+                     }
+                    },
+                    "id": "n_boa5bfc9",
+                    "children": [
+                     {
+                      "type": "heading",
+                      "content": {
+                       "text": "Groceries",
+                       "level": "3"
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontSize": "24px",
+                        "fontWeight": "650",
+                        "color": "#191f1c",
+                        "margin": {
+                         "top": "40px",
+                         "right": "auto",
+                         "bottom": "8px",
+                         "left": "auto"
+                        }
+                       }
+                      },
+                      "id": "n_boe36985"
+                     },
+                     {
+                      "type": "text",
+                      "content": {
+                       "html": "Everything you need, in minutes."
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontSize": "18px",
+                        "color": "#191f1c",
+                        "opacity": 0.66,
+                        "margin": {
+                         "top": "0px",
+                         "right": "auto",
+                         "bottom": "24px",
+                         "left": "auto"
+                        }
+                       }
+                      },
+                      "id": "n_bo1c383c"
+                     },
+                     {
+                      "type": "button",
+                      "content": {
+                       "text": "Go to Bolt Market",
+                       "url": "#"
+                      },
+                      "style": {
+                       "desktop": {
+                        "backgroundColor": "#2b8659",
+                        "color": "#ffffff",
+                        "fontWeight": "650",
+                        "fontSize": "18px",
+                        "height": "48px",
+                        "padding": {
+                         "top": "0px",
+                         "right": "24px",
+                         "bottom": "0px",
+                         "left": "24px"
+                        },
+                        "borderRadius": "40px"
+                       }
+                      },
+                      "id": "n_bo19ca14"
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "full",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "backgroundColor": "#0e1010",
+        "minHeight": "400px"
+       }
+      },
+      "id": "n_bod82c8d",
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthMobile": "1_1",
+         "widthTablet": "1_1",
+         "verticalAlign": "start"
+        },
+        "style": {
+         "desktop": {
+          "width": "100%",
+          "padding": {
+           "top": "0px",
+           "right": "24px",
+           "bottom": "0px",
+           "left": "24px"
+          }
+         }
+        },
+        "id": "n_bo9a1158",
+        "children": [
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {}
+          },
+          "id": "n_bo283802",
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthMobile": "1_1",
+             "widthTablet": "1_1",
+             "verticalAlign": "start"
+            },
+            "style": {
+             "desktop": {
+              "maxWidth": "1200px",
+              "width": "100%",
+              "margin": {
+               "top": "0px",
+               "right": "auto",
+               "bottom": "0px",
+               "left": "auto"
+              },
+              "display": "flex",
+              "flexDirection": "column",
+              "alignItems": "center",
+              "justifyContent": "center",
+              "minHeight": "400px"
+             }
+            },
+            "id": "n_boc0c7c7",
+            "children": [
+             {
+              "type": "heading",
+              "content": {
+               "text": "Meet Bolt 7",
+               "level": "2"
+              },
+              "style": {
+               "desktop": {
+                "fontFamily": "var(--wee-font-heading)",
+                "fontWeight": "750",
+                "fontSize": "72px",
+                "lineHeight": "1.1",
+                "letterSpacing": "-0.03em",
+                "color": "#eceeed",
+                "textAlign": "center",
+                "margin": {
+                 "top": "0px",
+                 "right": "auto",
+                 "bottom": "0px",
+                 "left": "auto"
+                }
+               },
+               "mobile": {
+                "fontSize": "43px"
+               }
+              },
+              "id": "n_bo6c8349"
+             },
+             {
+              "type": "text",
+              "content": {
+               "html": "Bolt 7 is the next-generation scooter, built together with riders."
+              },
+              "style": {
+               "desktop": {
+                "fontSize": "18px",
+                "lineHeight": "1.55",
+                "color": "#ecedee",
+                "textAlign": "center",
+                "maxWidth": "640px",
+                "margin": {
+                 "top": "16px",
+                 "right": "auto",
+                 "bottom": "0px",
+                 "left": "auto"
+                }
+               }
+              },
+              "id": "n_bod9d4f4"
+             },
+             {
+              "type": "container",
+              "content": {
+               "tag": "div",
+               "contentWidth": "full",
+               "columnGap": 0,
+               "rowGap": 0
+              },
+              "style": {
+               "desktop": {}
+              },
+              "id": "n_bof457c5",
+              "children": [
+               {
+                "type": "column",
+                "content": {
+                 "width": "1_1",
+                 "widthMobile": "1_1",
+                 "widthTablet": "1_1",
+                 "verticalAlign": "start"
+                },
+                "style": {
+                 "desktop": {
+                  "margin": {
+                   "top": "32px",
+                   "right": "auto",
+                   "bottom": "0px",
+                   "left": "auto"
+                  }
+                 }
+                },
+                "id": "n_bo642e92",
+                "children": [
+                 {
+                  "type": "button",
+                  "content": {
+                   "text": "Start riding",
+                   "url": "#"
+                  },
+                  "style": {
+                   "desktop": {
+                    "backgroundColor": "#2b8659",
+                    "color": "#ffffff",
+                    "fontWeight": "650",
+                    "fontSize": "18px",
+                    "height": "48px",
+                    "padding": {
+                     "top": "0px",
+                     "right": "24px",
+                     "bottom": "0px",
+                     "left": "24px"
+                    },
+                    "borderRadius": "40px"
+                   }
+                  },
+                  "id": "n_bo67c6a1"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "full",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "backgroundColor": "#207e52",
+        "minHeight": "464px"
+       }
+      },
+      "id": "n_bo7f39f8",
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthMobile": "1_1",
+         "widthTablet": "1_1",
+         "verticalAlign": "start"
+        },
+        "style": {
+         "desktop": {
+          "width": "100%",
+          "padding": {
+           "top": "0px",
+           "right": "24px",
+           "bottom": "0px",
+           "left": "24px"
+          }
+         }
+        },
+        "id": "n_bo072b03",
+        "children": [
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {}
+          },
+          "id": "n_bo093f65",
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthMobile": "1_1",
+             "widthTablet": "1_1",
+             "verticalAlign": "start"
+            },
+            "style": {
+             "desktop": {
+              "maxWidth": "1200px",
+              "width": "100%",
+              "margin": {
+               "top": "0px",
+               "right": "auto",
+               "bottom": "0px",
+               "left": "auto"
+              },
+              "display": "flex",
+              "flexDirection": "column",
+              "alignItems": "center",
+              "justifyContent": "center",
+              "minHeight": "464px"
+             }
+            },
+            "id": "n_bo66f041",
+            "children": [
+             {
+              "type": "heading",
+              "content": {
+               "text": "Bolt is the first European mobility super-app. We’re making cities for people, not cars.",
+               "level": "2"
+              },
+              "style": {
+               "desktop": {
+                "fontFamily": "var(--wee-font-heading)",
+                "fontWeight": "750",
+                "fontSize": "72px",
+                "lineHeight": "1.1",
+                "letterSpacing": "-0.03em",
+                "color": "#eceeed",
+                "textAlign": "center",
+                "margin": {
+                 "top": "0px",
+                 "right": "auto",
+                 "bottom": "0px",
+                 "left": "auto"
+                }
+               },
+               "mobile": {
+                "fontSize": "43px"
+               }
+              },
+              "id": "n_boa684ec"
+             },
+             {
+              "type": "container",
+              "content": {
+               "tag": "div",
+               "contentWidth": "full",
+               "columnGap": 0,
+               "rowGap": 0
+              },
+              "style": {
+               "desktop": {}
+              },
+              "id": "n_bo72b32a",
+              "children": [
+               {
+                "type": "column",
+                "content": {
+                 "width": "1_1",
+                 "widthMobile": "1_1",
+                 "widthTablet": "1_1",
+                 "verticalAlign": "start"
+                },
+                "style": {
+                 "desktop": {
+                  "margin": {
+                   "top": "40px",
+                   "right": "auto",
+                   "bottom": "0px",
+                   "left": "auto"
+                  }
+                 }
+                },
+                "id": "n_bo9f6140",
+                "children": [
+                 {
+                  "type": "button",
+                  "content": {
+                   "text": "Our mission",
+                   "url": "#"
+                  },
+                  "style": {
+                   "desktop": {
+                    "backgroundColor": "#ddffe9",
+                    "color": "#0e1010",
+                    "fontWeight": "650",
+                    "fontSize": "18px",
+                    "height": "48px",
+                    "padding": {
+                     "top": "0px",
+                     "right": "24px",
+                     "bottom": "0px",
+                     "left": "24px"
+                    },
+                    "borderRadius": "40px"
+                   }
+                  },
+                  "id": "n_bob53b3a"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "full",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "backgroundColor": "#ffffff",
+        "minHeight": "296px"
+       }
+      },
+      "id": "n_bo735b90",
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthMobile": "1_1",
+         "widthTablet": "1_1",
+         "verticalAlign": "start"
+        },
+        "style": {
+         "desktop": {
+          "width": "100%",
+          "padding": {
+           "top": "100px",
+           "right": "24px",
+           "bottom": "0px",
+           "left": "24px"
+          }
+         }
+        },
+        "id": "n_bo3295c7",
+        "children": [
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {}
+          },
+          "id": "n_bofc490c",
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthMobile": "1_1",
+             "widthTablet": "1_1",
+             "verticalAlign": "start"
+            },
+            "style": {
+             "desktop": {
+              "maxWidth": "1200px",
+              "width": "100%",
+              "margin": {
+               "top": "0px",
+               "right": "auto",
+               "bottom": "0px",
+               "left": "auto"
+              },
+              "display": "flex",
+              "flexDirection": "column",
+              "alignItems": "flex-start",
+              "justifyContent": "center",
+              "minHeight": "196px"
+             }
+            },
+            "id": "n_boea5d2f",
+            "children": [
+             {
+              "type": "heading",
+              "content": {
+               "text": "Earn money with Bolt",
+               "level": "2"
+              },
+              "style": {
+               "desktop": {
+                "fontFamily": "var(--wee-font-heading)",
+                "fontWeight": "750",
+                "fontSize": "48px",
+                "lineHeight": "1.1",
+                "letterSpacing": "-0.03em",
+                "color": "#191f1c",
+                "textAlign": "left",
+                "margin": {
+                 "top": "0px",
+                 "right": "auto",
+                 "bottom": "0px",
+                 "left": "auto"
+                }
+               },
+               "mobile": {
+                "fontSize": "28px"
+               }
+              },
+              "id": "n_bo44f683"
+             },
+             {
+              "type": "text",
+              "content": {
+               "html": "Join over 4.5 million partners worldwide that earn with Bolt."
+              },
+              "style": {
+               "desktop": {
+                "fontSize": "18px",
+                "lineHeight": "1.55",
+                "color": "#5a6660",
+                "textAlign": "left",
+                "maxWidth": "640px",
+                "margin": {
+                 "top": "16px",
+                 "right": "auto",
+                 "bottom": "0px",
+                 "left": "auto"
+                }
+               }
+              },
+              "id": "n_bo03afdb"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "full",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "backgroundColor": "#ffffff",
+        "minHeight": "683px"
+       }
+      },
+      "id": "n_bo9778d5",
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthMobile": "1_1",
+         "widthTablet": "1_1",
+         "verticalAlign": "start"
+        },
+        "style": {
+         "desktop": {
+          "width": "100%",
+          "padding": {
+           "top": "0px",
+           "right": "24px",
+           "bottom": "0px",
+           "left": "24px"
+          }
+         }
+        },
+        "id": "n_bo43ec51",
+        "children": [
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {}
+          },
+          "id": "n_bof033ab",
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthMobile": "1_1",
+             "widthTablet": "1_1",
+             "verticalAlign": "start"
+            },
+            "style": {
+             "desktop": {
+              "maxWidth": "1200px",
+              "width": "100%",
+              "margin": {
+               "top": "0px",
+               "right": "auto",
+               "bottom": "0px",
+               "left": "auto"
+              },
+              "display": "flex",
+              "flexDirection": "column",
+              "alignItems": "center",
+              "justifyContent": "center",
+              "minHeight": "683px"
+             }
+            },
+            "id": "n_bod1fe17",
+            "children": [
+             {
+              "type": "container",
+              "content": {
+               "tag": "div",
+               "contentWidth": "full",
+               "columnGap": 0,
+               "rowGap": 0
+              },
+              "style": {
+               "desktop": {}
+              },
+              "id": "n_bo35f4a8",
+              "children": [
+               {
+                "type": "column",
+                "content": {
+                 "width": "1_1",
+                 "widthMobile": "1_1",
+                 "widthTablet": "1_1",
+                 "verticalAlign": "start"
+                },
+                "style": {
+                 "desktop": {
+                  "display": "flex",
+                  "flexDirection": "row",
+                  "gap": "112px",
+                  "justifyContent": "center",
+                  "flexWrap": "wrap",
+                  "width": "100%",
+                  "alignItems": "center"
+                 }
+                },
+                "id": "n_bo28dd2c",
+                "children": [
+                 {
+                  "type": "container",
+                  "content": {
+                   "tag": "div",
+                   "contentWidth": "full",
+                   "columnGap": 0,
+                   "rowGap": 0
+                  },
+                  "style": {
+                   "desktop": {
+                    "width": "464px",
+                    "maxWidth": "100%"
+                   }
+                  },
+                  "id": "n_bo14bfa6",
+                  "children": [
+                   {
+                    "type": "column",
+                    "content": {
+                     "width": "1_1",
+                     "widthMobile": "1_1",
+                     "widthTablet": "1_1",
+                     "verticalAlign": "start"
+                    },
+                    "style": {
+                     "desktop": {
+                      "height": "619px",
+                      "borderRadius": "32px",
+                      "backgroundImage": "linear-gradient(135deg,#c9e8d6,#7bbf98)",
+                      "width": "100%"
+                     }
+                    },
+                    "id": "n_boa3f390",
+                    "children": []
+                   }
+                  ]
+                 },
+                 {
+                  "type": "container",
+                  "content": {
+                   "tag": "div",
+                   "contentWidth": "full",
+                   "columnGap": 0,
+                   "rowGap": 0
+                  },
+                  "style": {
+                   "desktop": {
+                    "maxWidth": "520px"
+                   }
+                  },
+                  "id": "n_bofbd793",
+                  "children": [
+                   {
+                    "type": "column",
+                    "content": {
+                     "width": "1_1",
+                     "widthMobile": "1_1",
+                     "widthTablet": "1_1",
+                     "verticalAlign": "start"
+                    },
+                    "style": {
+                     "desktop": {
+                      "maxWidth": "520px"
+                     }
+                    },
+                    "id": "n_bod09bf4",
+                    "children": [
+                     {
+                      "type": "heading",
+                      "content": {
+                       "text": "Drive and earn money",
+                       "level": "3"
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "750",
+                        "fontSize": "30px",
+                        "lineHeight": "1.1",
+                        "letterSpacing": "-0.03em",
+                        "color": "#191f1c",
+                        "textAlign": "left",
+                        "margin": {
+                         "top": "0px",
+                         "right": "auto",
+                         "bottom": "12px",
+                         "left": "auto"
+                        }
+                       },
+                       "mobile": {
+                        "fontSize": "18px"
+                       }
+                      },
+                      "id": "n_bo7cbbc4"
+                     },
+                     {
+                      "type": "text",
+                      "content": {
+                       "html": "Our 200+ million riders are waiting. Set your own hours."
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontSize": "18px",
+                        "lineHeight": "1.55",
+                        "color": "#5a6660",
+                        "textAlign": "left",
+                        "maxWidth": "520px",
+                        "margin": {
+                         "top": "0px",
+                         "right": "auto",
+                         "bottom": "0px",
+                         "left": "auto"
+                        }
+                       }
+                      },
+                      "id": "n_boe2c420"
+                     },
+                     {
+                      "type": "container",
+                      "content": {
+                       "tag": "div",
+                       "contentWidth": "full",
+                       "columnGap": 0,
+                       "rowGap": 0
+                      },
+                      "style": {
+                       "desktop": {}
+                      },
+                      "id": "n_boad61ab",
+                      "children": [
+                       {
+                        "type": "column",
+                        "content": {
+                         "width": "1_1",
+                         "widthMobile": "1_1",
+                         "widthTablet": "1_1",
+                         "verticalAlign": "start"
+                        },
+                        "style": {
+                         "desktop": {
+                          "margin": {
+                           "top": "24px",
+                           "right": "auto",
+                           "bottom": "0px",
+                           "left": "auto"
+                          }
+                         }
+                        },
+                        "id": "n_bod2ddea",
+                        "children": [
+                         {
+                          "type": "button",
+                          "content": {
+                           "text": "Register to drive",
+                           "url": "#"
+                          },
+                          "style": {
+                           "desktop": {
+                            "backgroundColor": "#2b8659",
+                            "color": "#ffffff",
+                            "fontWeight": "650",
+                            "fontSize": "18px",
+                            "height": "48px",
+                            "padding": {
+                             "top": "0px",
+                             "right": "24px",
+                             "bottom": "0px",
+                             "left": "24px"
+                            },
+                            "borderRadius": "40px"
+                           }
+                          },
+                          "id": "n_bo32bb90"
+                         }
+                        ]
+                       }
+                      ]
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "full",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "backgroundColor": "#ffffff",
+        "minHeight": "683px"
+       }
+      },
+      "id": "n_boe2ef52",
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthMobile": "1_1",
+         "widthTablet": "1_1",
+         "verticalAlign": "start"
+        },
+        "style": {
+         "desktop": {
+          "width": "100%",
+          "padding": {
+           "top": "0px",
+           "right": "24px",
+           "bottom": "0px",
+           "left": "24px"
+          }
+         }
+        },
+        "id": "n_bo26657d",
+        "children": [
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {}
+          },
+          "id": "n_bo812b4b",
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthMobile": "1_1",
+             "widthTablet": "1_1",
+             "verticalAlign": "start"
+            },
+            "style": {
+             "desktop": {
+              "maxWidth": "1200px",
+              "width": "100%",
+              "margin": {
+               "top": "0px",
+               "right": "auto",
+               "bottom": "0px",
+               "left": "auto"
+              },
+              "display": "flex",
+              "flexDirection": "column",
+              "alignItems": "center",
+              "justifyContent": "center",
+              "minHeight": "683px"
+             }
+            },
+            "id": "n_bof4b9ec",
+            "children": [
+             {
+              "type": "container",
+              "content": {
+               "tag": "div",
+               "contentWidth": "full",
+               "columnGap": 0,
+               "rowGap": 0
+              },
+              "style": {
+               "desktop": {}
+              },
+              "id": "n_bo98dce8",
+              "children": [
+               {
+                "type": "column",
+                "content": {
+                 "width": "1_1",
+                 "widthMobile": "1_1",
+                 "widthTablet": "1_1",
+                 "verticalAlign": "start"
+                },
+                "style": {
+                 "desktop": {
+                  "display": "flex",
+                  "flexDirection": "row",
+                  "gap": "112px",
+                  "justifyContent": "center",
+                  "flexWrap": "wrap",
+                  "width": "100%",
+                  "alignItems": "center"
+                 }
+                },
+                "id": "n_bo92cc22",
+                "children": [
+                 {
+                  "type": "container",
+                  "content": {
+                   "tag": "div",
+                   "contentWidth": "full",
+                   "columnGap": 0,
+                   "rowGap": 0
+                  },
+                  "style": {
+                   "desktop": {
+                    "maxWidth": "520px"
+                   }
+                  },
+                  "id": "n_bo54229a",
+                  "children": [
+                   {
+                    "type": "column",
+                    "content": {
+                     "width": "1_1",
+                     "widthMobile": "1_1",
+                     "widthTablet": "1_1",
+                     "verticalAlign": "start"
+                    },
+                    "style": {
+                     "desktop": {
+                      "maxWidth": "520px"
+                     }
+                    },
+                    "id": "n_bo861398",
+                    "children": [
+                     {
+                      "type": "heading",
+                      "content": {
+                       "text": "Earn with every delivery",
+                       "level": "3"
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "750",
+                        "fontSize": "30px",
+                        "lineHeight": "1.1",
+                        "letterSpacing": "-0.03em",
+                        "color": "#191f1c",
+                        "textAlign": "left",
+                        "margin": {
+                         "top": "0px",
+                         "right": "auto",
+                         "bottom": "12px",
+                         "left": "auto"
+                        }
+                       },
+                       "mobile": {
+                        "fontSize": "18px"
+                       }
+                      },
+                      "id": "n_bo3ef815"
+                     },
+                     {
+                      "type": "text",
+                      "content": {
+                       "html": "You decide when and where to deliver."
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontSize": "18px",
+                        "lineHeight": "1.55",
+                        "color": "#5a6660",
+                        "textAlign": "left",
+                        "maxWidth": "520px",
+                        "margin": {
+                         "top": "0px",
+                         "right": "auto",
+                         "bottom": "0px",
+                         "left": "auto"
+                        }
+                       }
+                      },
+                      "id": "n_bo93db85"
+                     },
+                     {
+                      "type": "container",
+                      "content": {
+                       "tag": "div",
+                       "contentWidth": "full",
+                       "columnGap": 0,
+                       "rowGap": 0
+                      },
+                      "style": {
+                       "desktop": {}
+                      },
+                      "id": "n_bo764796",
+                      "children": [
+                       {
+                        "type": "column",
+                        "content": {
+                         "width": "1_1",
+                         "widthMobile": "1_1",
+                         "widthTablet": "1_1",
+                         "verticalAlign": "start"
+                        },
+                        "style": {
+                         "desktop": {
+                          "margin": {
+                           "top": "24px",
+                           "right": "auto",
+                           "bottom": "0px",
+                           "left": "auto"
+                          }
+                         }
+                        },
+                        "id": "n_bo2a38a4",
+                        "children": [
+                         {
+                          "type": "button",
+                          "content": {
+                           "text": "Register to deliver",
+                           "url": "#"
+                          },
+                          "style": {
+                           "desktop": {
+                            "backgroundColor": "#2b8659",
+                            "color": "#ffffff",
+                            "fontWeight": "650",
+                            "fontSize": "18px",
+                            "height": "48px",
+                            "padding": {
+                             "top": "0px",
+                             "right": "24px",
+                             "bottom": "0px",
+                             "left": "24px"
+                            },
+                            "borderRadius": "40px"
+                           }
+                          },
+                          "id": "n_boc7e124"
+                         }
+                        ]
+                       }
+                      ]
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "type": "container",
+                  "content": {
+                   "tag": "div",
+                   "contentWidth": "full",
+                   "columnGap": 0,
+                   "rowGap": 0
+                  },
+                  "style": {
+                   "desktop": {
+                    "width": "464px",
+                    "maxWidth": "100%"
+                   }
+                  },
+                  "id": "n_bo68d30a",
+                  "children": [
+                   {
+                    "type": "column",
+                    "content": {
+                     "width": "1_1",
+                     "widthMobile": "1_1",
+                     "widthTablet": "1_1",
+                     "verticalAlign": "start"
+                    },
+                    "style": {
+                     "desktop": {
+                      "height": "619px",
+                      "borderRadius": "32px",
+                      "backgroundImage": "linear-gradient(135deg,#c9e8d6,#7bbf98)",
+                      "width": "100%"
+                     }
+                    },
+                    "id": "n_bofe9fc2",
+                    "children": []
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "full",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "backgroundColor": "#ffffff",
+        "minHeight": "683px"
+       }
+      },
+      "id": "n_bo7f6ffa",
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthMobile": "1_1",
+         "widthTablet": "1_1",
+         "verticalAlign": "start"
+        },
+        "style": {
+         "desktop": {
+          "width": "100%",
+          "padding": {
+           "top": "0px",
+           "right": "24px",
+           "bottom": "0px",
+           "left": "24px"
+          }
+         }
+        },
+        "id": "n_bo698d51",
+        "children": [
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {}
+          },
+          "id": "n_bo5f93f9",
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthMobile": "1_1",
+             "widthTablet": "1_1",
+             "verticalAlign": "start"
+            },
+            "style": {
+             "desktop": {
+              "maxWidth": "1200px",
+              "width": "100%",
+              "margin": {
+               "top": "0px",
+               "right": "auto",
+               "bottom": "0px",
+               "left": "auto"
+              },
+              "display": "flex",
+              "flexDirection": "column",
+              "alignItems": "center",
+              "justifyContent": "center",
+              "minHeight": "683px"
+             }
+            },
+            "id": "n_bo2723d0",
+            "children": [
+             {
+              "type": "container",
+              "content": {
+               "tag": "div",
+               "contentWidth": "full",
+               "columnGap": 0,
+               "rowGap": 0
+              },
+              "style": {
+               "desktop": {}
+              },
+              "id": "n_boa3c65c",
+              "children": [
+               {
+                "type": "column",
+                "content": {
+                 "width": "1_1",
+                 "widthMobile": "1_1",
+                 "widthTablet": "1_1",
+                 "verticalAlign": "start"
+                },
+                "style": {
+                 "desktop": {
+                  "display": "flex",
+                  "flexDirection": "row",
+                  "gap": "112px",
+                  "justifyContent": "center",
+                  "flexWrap": "wrap",
+                  "width": "100%",
+                  "alignItems": "center"
+                 }
+                },
+                "id": "n_boa97da6",
+                "children": [
+                 {
+                  "type": "container",
+                  "content": {
+                   "tag": "div",
+                   "contentWidth": "full",
+                   "columnGap": 0,
+                   "rowGap": 0
+                  },
+                  "style": {
+                   "desktop": {
+                    "width": "464px",
+                    "maxWidth": "100%"
+                   }
+                  },
+                  "id": "n_boac627a",
+                  "children": [
+                   {
+                    "type": "column",
+                    "content": {
+                     "width": "1_1",
+                     "widthMobile": "1_1",
+                     "widthTablet": "1_1",
+                     "verticalAlign": "start"
+                    },
+                    "style": {
+                     "desktop": {
+                      "height": "619px",
+                      "borderRadius": "32px",
+                      "backgroundImage": "linear-gradient(135deg,#c9e8d6,#7bbf98)",
+                      "width": "100%"
+                     }
+                    },
+                    "id": "n_boed3d2c",
+                    "children": []
+                   }
+                  ]
+                 },
+                 {
+                  "type": "container",
+                  "content": {
+                   "tag": "div",
+                   "contentWidth": "full",
+                   "columnGap": 0,
+                   "rowGap": 0
+                  },
+                  "style": {
+                   "desktop": {
+                    "maxWidth": "520px"
+                   }
+                  },
+                  "id": "n_bof0935e",
+                  "children": [
+                   {
+                    "type": "column",
+                    "content": {
+                     "width": "1_1",
+                     "widthMobile": "1_1",
+                     "widthTablet": "1_1",
+                     "verticalAlign": "start"
+                    },
+                    "style": {
+                     "desktop": {
+                      "maxWidth": "520px"
+                     }
+                    },
+                    "id": "n_bo65b9ee",
+                    "children": [
+                     {
+                      "type": "heading",
+                      "content": {
+                       "text": "Increase your sales",
+                       "level": "3"
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "750",
+                        "fontSize": "30px",
+                        "lineHeight": "1.1",
+                        "letterSpacing": "-0.03em",
+                        "color": "#191f1c",
+                        "textAlign": "left",
+                        "margin": {
+                         "top": "0px",
+                         "right": "auto",
+                         "bottom": "12px",
+                         "left": "auto"
+                        }
+                       },
+                       "mobile": {
+                        "fontSize": "18px"
+                       }
+                      },
+                      "id": "n_bof89913"
+                     },
+                     {
+                      "type": "text",
+                      "content": {
+                       "html": "Reach new customers with Bolt Food and Market."
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontSize": "18px",
+                        "lineHeight": "1.55",
+                        "color": "#5a6660",
+                        "textAlign": "left",
+                        "maxWidth": "520px",
+                        "margin": {
+                         "top": "0px",
+                         "right": "auto",
+                         "bottom": "0px",
+                         "left": "auto"
+                        }
+                       }
+                      },
+                      "id": "n_bo38b3ef"
+                     },
+                     {
+                      "type": "container",
+                      "content": {
+                       "tag": "div",
+                       "contentWidth": "full",
+                       "columnGap": 0,
+                       "rowGap": 0
+                      },
+                      "style": {
+                       "desktop": {}
+                      },
+                      "id": "n_boc9e107",
+                      "children": [
+                       {
+                        "type": "column",
+                        "content": {
+                         "width": "1_1",
+                         "widthMobile": "1_1",
+                         "widthTablet": "1_1",
+                         "verticalAlign": "start"
+                        },
+                        "style": {
+                         "desktop": {
+                          "margin": {
+                           "top": "24px",
+                           "right": "auto",
+                           "bottom": "0px",
+                           "left": "auto"
+                          }
+                         }
+                        },
+                        "id": "n_bo6974ce",
+                        "children": [
+                         {
+                          "type": "button",
+                          "content": {
+                           "text": "Become a partner",
+                           "url": "#"
+                          },
+                          "style": {
+                           "desktop": {
+                            "backgroundColor": "#2b8659",
+                            "color": "#ffffff",
+                            "fontWeight": "650",
+                            "fontSize": "18px",
+                            "height": "48px",
+                            "padding": {
+                             "top": "0px",
+                             "right": "24px",
+                             "bottom": "0px",
+                             "left": "24px"
+                            },
+                            "borderRadius": "40px"
+                           }
+                          },
+                          "id": "n_boec8956"
+                         }
+                        ]
+                       }
+                      ]
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "full",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "backgroundColor": "#ffffff",
+        "minHeight": "683px"
+       }
+      },
+      "id": "n_boec5dec",
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthMobile": "1_1",
+         "widthTablet": "1_1",
+         "verticalAlign": "start"
+        },
+        "style": {
+         "desktop": {
+          "width": "100%",
+          "padding": {
+           "top": "0px",
+           "right": "24px",
+           "bottom": "0px",
+           "left": "24px"
+          }
+         }
+        },
+        "id": "n_bo069059",
+        "children": [
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {}
+          },
+          "id": "n_bo3def18",
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthMobile": "1_1",
+             "widthTablet": "1_1",
+             "verticalAlign": "start"
+            },
+            "style": {
+             "desktop": {
+              "maxWidth": "1200px",
+              "width": "100%",
+              "margin": {
+               "top": "0px",
+               "right": "auto",
+               "bottom": "0px",
+               "left": "auto"
+              },
+              "display": "flex",
+              "flexDirection": "column",
+              "alignItems": "center",
+              "justifyContent": "center",
+              "minHeight": "683px"
+             }
+            },
+            "id": "n_boc8ffe9",
+            "children": [
+             {
+              "type": "container",
+              "content": {
+               "tag": "div",
+               "contentWidth": "full",
+               "columnGap": 0,
+               "rowGap": 0
+              },
+              "style": {
+               "desktop": {}
+              },
+              "id": "n_bo202cb9",
+              "children": [
+               {
+                "type": "column",
+                "content": {
+                 "width": "1_1",
+                 "widthMobile": "1_1",
+                 "widthTablet": "1_1",
+                 "verticalAlign": "start"
+                },
+                "style": {
+                 "desktop": {
+                  "display": "flex",
+                  "flexDirection": "row",
+                  "gap": "112px",
+                  "justifyContent": "center",
+                  "flexWrap": "wrap",
+                  "width": "100%",
+                  "alignItems": "center"
+                 }
+                },
+                "id": "n_boa0a080",
+                "children": [
+                 {
+                  "type": "container",
+                  "content": {
+                   "tag": "div",
+                   "contentWidth": "full",
+                   "columnGap": 0,
+                   "rowGap": 0
+                  },
+                  "style": {
+                   "desktop": {
+                    "maxWidth": "520px"
+                   }
+                  },
+                  "id": "n_bo4c56ff",
+                  "children": [
+                   {
+                    "type": "column",
+                    "content": {
+                     "width": "1_1",
+                     "widthMobile": "1_1",
+                     "widthTablet": "1_1",
+                     "verticalAlign": "start"
+                    },
+                    "style": {
+                     "desktop": {
+                      "maxWidth": "520px"
+                     }
+                    },
+                    "id": "n_boda4fb5",
+                    "children": [
+                     {
+                      "type": "heading",
+                      "content": {
+                       "text": "Grow your fleet",
+                       "level": "3"
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontFamily": "var(--wee-font-heading)",
+                        "fontWeight": "750",
+                        "fontSize": "30px",
+                        "lineHeight": "1.1",
+                        "letterSpacing": "-0.03em",
+                        "color": "#191f1c",
+                        "textAlign": "left",
+                        "margin": {
+                         "top": "0px",
+                         "right": "auto",
+                         "bottom": "12px",
+                         "left": "auto"
+                        }
+                       },
+                       "mobile": {
+                        "fontSize": "18px"
+                       }
+                      },
+                      "id": "n_bo2b4492"
+                     },
+                     {
+                      "type": "text",
+                      "content": {
+                       "html": "Grow your transport business with Bolt."
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontSize": "18px",
+                        "lineHeight": "1.55",
+                        "color": "#5a6660",
+                        "textAlign": "left",
+                        "maxWidth": "520px",
+                        "margin": {
+                         "top": "0px",
+                         "right": "auto",
+                         "bottom": "0px",
+                         "left": "auto"
+                        }
+                       }
+                      },
+                      "id": "n_boc45147"
+                     },
+                     {
+                      "type": "container",
+                      "content": {
+                       "tag": "div",
+                       "contentWidth": "full",
+                       "columnGap": 0,
+                       "rowGap": 0
+                      },
+                      "style": {
+                       "desktop": {}
+                      },
+                      "id": "n_bo07e1cd",
+                      "children": [
+                       {
+                        "type": "column",
+                        "content": {
+                         "width": "1_1",
+                         "widthMobile": "1_1",
+                         "widthTablet": "1_1",
+                         "verticalAlign": "start"
+                        },
+                        "style": {
+                         "desktop": {
+                          "margin": {
+                           "top": "24px",
+                           "right": "auto",
+                           "bottom": "0px",
+                           "left": "auto"
+                          }
+                         }
+                        },
+                        "id": "n_bo5ef059",
+                        "children": [
+                         {
+                          "type": "button",
+                          "content": {
+                           "text": "Register your fleet",
+                           "url": "#"
+                          },
+                          "style": {
+                           "desktop": {
+                            "backgroundColor": "#2b8659",
+                            "color": "#ffffff",
+                            "fontWeight": "650",
+                            "fontSize": "18px",
+                            "height": "48px",
+                            "padding": {
+                             "top": "0px",
+                             "right": "24px",
+                             "bottom": "0px",
+                             "left": "24px"
+                            },
+                            "borderRadius": "40px"
+                           }
+                          },
+                          "id": "n_boeb160d"
+                         }
+                        ]
+                       }
+                      ]
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "type": "container",
+                  "content": {
+                   "tag": "div",
+                   "contentWidth": "full",
+                   "columnGap": 0,
+                   "rowGap": 0
+                  },
+                  "style": {
+                   "desktop": {
+                    "width": "464px",
+                    "maxWidth": "100%"
+                   }
+                  },
+                  "id": "n_bo5fd0b3",
+                  "children": [
+                   {
+                    "type": "column",
+                    "content": {
+                     "width": "1_1",
+                     "widthMobile": "1_1",
+                     "widthTablet": "1_1",
+                     "verticalAlign": "start"
+                    },
+                    "style": {
+                     "desktop": {
+                      "height": "619px",
+                      "borderRadius": "32px",
+                      "backgroundImage": "linear-gradient(135deg,#c9e8d6,#7bbf98)",
+                      "width": "100%"
+                     }
+                    },
+                    "id": "n_bo73278a",
+                    "children": []
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "full",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "backgroundColor": "#f7f9f8",
+        "minHeight": "476px"
+       }
+      },
+      "id": "n_bo37a749",
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthMobile": "1_1",
+         "widthTablet": "1_1",
+         "verticalAlign": "start"
+        },
+        "style": {
+         "desktop": {
+          "width": "100%",
+          "padding": {
+           "top": "64px",
+           "right": "24px",
+           "bottom": "64px",
+           "left": "24px"
+          }
+         }
+        },
+        "id": "n_boa8f15e",
+        "children": [
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {}
+          },
+          "id": "n_bo7ef605",
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthMobile": "1_1",
+             "widthTablet": "1_1",
+             "verticalAlign": "start"
+            },
+            "style": {
+             "desktop": {
+              "maxWidth": "1200px",
+              "width": "100%",
+              "margin": {
+               "top": "0px",
+               "right": "auto",
+               "bottom": "0px",
+               "left": "auto"
+              },
+              "display": "flex",
+              "flexDirection": "column",
+              "alignItems": "flex-start",
+              "justifyContent": "flex-start",
+              "minHeight": "348px"
+             }
+            },
+            "id": "n_bof22170",
+            "children": [
+             {
+              "type": "heading",
+              "content": {
+               "text": "Latest features",
+               "level": "2"
+              },
+              "style": {
+               "desktop": {
+                "fontFamily": "var(--wee-font-heading)",
+                "fontWeight": "750",
+                "fontSize": "48px",
+                "lineHeight": "1.1",
+                "letterSpacing": "-0.03em",
+                "color": "#191f1c",
+                "textAlign": "left",
+                "margin": {
+                 "top": "0px",
+                 "right": "auto",
+                 "bottom": "32px",
+                 "left": "auto"
+                }
+               },
+               "mobile": {
+                "fontSize": "28px"
+               }
+              },
+              "id": "n_bo76dc61"
+             },
+             {
+              "type": "container",
+              "content": {
+               "tag": "div",
+               "contentWidth": "full",
+               "columnGap": 0,
+               "rowGap": 0
+              },
+              "style": {
+               "desktop": {}
+              },
+              "id": "n_bo47d1e9",
+              "children": [
+               {
+                "type": "column",
+                "content": {
+                 "width": "1_1",
+                 "widthMobile": "1_1",
+                 "widthTablet": "1_1",
+                 "verticalAlign": "start"
+                },
+                "style": {
+                 "desktop": {
+                  "display": "flex",
+                  "flexDirection": "row",
+                  "gap": "16px",
+                  "justifyContent": "flex-start",
+                  "flexWrap": "wrap",
+                  "width": "100%"
+                 }
+                },
+                "id": "n_bo8d5e95",
+                "children": [
+                 {
+                  "type": "container",
+                  "content": {
+                   "tag": "div",
+                   "contentWidth": "full",
+                   "columnGap": 0,
+                   "rowGap": 0
+                  },
+                  "style": {
+                   "desktop": {
+                    "width": "389px"
+                   }
+                  },
+                  "id": "n_bo02522a",
+                  "children": [
+                   {
+                    "type": "column",
+                    "content": {
+                     "width": "1_1",
+                     "widthMobile": "1_1",
+                     "widthTablet": "1_1",
+                     "verticalAlign": "start"
+                    },
+                    "style": {
+                     "desktop": {}
+                    },
+                    "id": "n_bo9fc3d7",
+                    "children": [
+                     {
+                      "type": "container",
+                      "content": {
+                       "tag": "div",
+                       "contentWidth": "full",
+                       "columnGap": 0,
+                       "rowGap": 0
+                      },
+                      "style": {
+                       "desktop": {
+                        "width": "389px",
+                        "maxWidth": "100%"
+                       }
+                      },
+                      "id": "n_bo9b8619",
+                      "children": [
+                       {
+                        "type": "column",
+                        "content": {
+                         "width": "1_1",
+                         "widthMobile": "1_1",
+                         "widthTablet": "1_1",
+                         "verticalAlign": "start"
+                        },
+                        "style": {
+                         "desktop": {
+                          "height": "140px",
+                          "borderRadius": "32px",
+                          "backgroundImage": "linear-gradient(135deg,#dfe8e3,#b9d3c6)",
+                          "width": "100%"
+                         }
+                        },
+                        "id": "n_bod1f491",
+                        "children": []
+                       }
+                      ]
+                     },
+                     {
+                      "type": "heading",
+                      "content": {
+                       "text": "Bolt Send",
+                       "level": "3"
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontSize": "24px",
+                        "fontWeight": "650",
+                        "color": "#191f1c",
+                        "margin": {
+                         "top": "20px",
+                         "right": "auto",
+                         "bottom": "8px",
+                         "left": "auto"
+                        }
+                       }
+                      },
+                      "id": "n_bo1afa34"
+                     },
+                     {
+                      "type": "text",
+                      "content": {
+                       "html": "On-demand parcel delivery."
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontSize": "18px",
+                        "color": "#5a6660"
+                       }
+                      },
+                      "id": "n_bo65ded5"
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "type": "container",
+                  "content": {
+                   "tag": "div",
+                   "contentWidth": "full",
+                   "columnGap": 0,
+                   "rowGap": 0
+                  },
+                  "style": {
+                   "desktop": {
+                    "width": "389px"
+                   }
+                  },
+                  "id": "n_bo138597",
+                  "children": [
+                   {
+                    "type": "column",
+                    "content": {
+                     "width": "1_1",
+                     "widthMobile": "1_1",
+                     "widthTablet": "1_1",
+                     "verticalAlign": "start"
+                    },
+                    "style": {
+                     "desktop": {}
+                    },
+                    "id": "n_boe00da0",
+                    "children": [
+                     {
+                      "type": "container",
+                      "content": {
+                       "tag": "div",
+                       "contentWidth": "full",
+                       "columnGap": 0,
+                       "rowGap": 0
+                      },
+                      "style": {
+                       "desktop": {
+                        "width": "389px",
+                        "maxWidth": "100%"
+                       }
+                      },
+                      "id": "n_bo42a0e1",
+                      "children": [
+                       {
+                        "type": "column",
+                        "content": {
+                         "width": "1_1",
+                         "widthMobile": "1_1",
+                         "widthTablet": "1_1",
+                         "verticalAlign": "start"
+                        },
+                        "style": {
+                         "desktop": {
+                          "height": "140px",
+                          "borderRadius": "32px",
+                          "backgroundImage": "linear-gradient(135deg,#dfe8e3,#b9d3c6)",
+                          "width": "100%"
+                         }
+                        },
+                        "id": "n_bo7f1de2",
+                        "children": []
+                       }
+                      ]
+                     },
+                     {
+                      "type": "heading",
+                      "content": {
+                       "text": "Bolt Business",
+                       "level": "3"
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontSize": "24px",
+                        "fontWeight": "650",
+                        "color": "#191f1c",
+                        "margin": {
+                         "top": "20px",
+                         "right": "auto",
+                         "bottom": "8px",
+                         "left": "auto"
+                        }
+                       }
+                      },
+                      "id": "n_bo3988c7"
+                     },
+                     {
+                      "type": "text",
+                      "content": {
+                       "html": "Rides for your team."
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontSize": "18px",
+                        "color": "#5a6660"
+                       }
+                      },
+                      "id": "n_bo013d40"
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "type": "container",
+                  "content": {
+                   "tag": "div",
+                   "contentWidth": "full",
+                   "columnGap": 0,
+                   "rowGap": 0
+                  },
+                  "style": {
+                   "desktop": {
+                    "width": "389px"
+                   }
+                  },
+                  "id": "n_boa5e001",
+                  "children": [
+                   {
+                    "type": "column",
+                    "content": {
+                     "width": "1_1",
+                     "widthMobile": "1_1",
+                     "widthTablet": "1_1",
+                     "verticalAlign": "start"
+                    },
+                    "style": {
+                     "desktop": {}
+                    },
+                    "id": "n_bo2b24d4",
+                    "children": [
+                     {
+                      "type": "container",
+                      "content": {
+                       "tag": "div",
+                       "contentWidth": "full",
+                       "columnGap": 0,
+                       "rowGap": 0
+                      },
+                      "style": {
+                       "desktop": {
+                        "width": "389px",
+                        "maxWidth": "100%"
+                       }
+                      },
+                      "id": "n_boa8baa5",
+                      "children": [
+                       {
+                        "type": "column",
+                        "content": {
+                         "width": "1_1",
+                         "widthMobile": "1_1",
+                         "widthTablet": "1_1",
+                         "verticalAlign": "start"
+                        },
+                        "style": {
+                         "desktop": {
+                          "height": "140px",
+                          "borderRadius": "32px",
+                          "backgroundImage": "linear-gradient(135deg,#dfe8e3,#b9d3c6)",
+                          "width": "100%"
+                         }
+                        },
+                        "id": "n_bo0f28b5",
+                        "children": []
+                       }
+                      ]
+                     },
+                     {
+                      "type": "heading",
+                      "content": {
+                       "text": "Bolt Plus",
+                       "level": "3"
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontSize": "24px",
+                        "fontWeight": "650",
+                        "color": "#191f1c",
+                        "margin": {
+                         "top": "20px",
+                         "right": "auto",
+                         "bottom": "8px",
+                         "left": "auto"
+                        }
+                       }
+                      },
+                      "id": "n_bo903ce9"
+                     },
+                     {
+                      "type": "text",
+                      "content": {
+                       "html": "Perks for riders."
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontSize": "18px",
+                        "color": "#5a6660"
+                       }
+                      },
+                      "id": "n_bo0a09c8"
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "full",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "backgroundColor": "#0e1010",
+        "minHeight": "268px"
+       }
+      },
+      "id": "n_bo064096",
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthMobile": "1_1",
+         "widthTablet": "1_1",
+         "verticalAlign": "start"
+        },
+        "style": {
+         "desktop": {
+          "width": "100%",
+          "padding": {
+           "top": "64px",
+           "right": "24px",
+           "bottom": "0px",
+           "left": "24px"
+          }
+         }
+        },
+        "id": "n_bo6c4b76",
+        "children": [
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {}
+          },
+          "id": "n_bo1c9ac0",
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthMobile": "1_1",
+             "widthTablet": "1_1",
+             "verticalAlign": "start"
+            },
+            "style": {
+             "desktop": {
+              "maxWidth": "1200px",
+              "width": "100%",
+              "margin": {
+               "top": "0px",
+               "right": "auto",
+               "bottom": "0px",
+               "left": "auto"
+              },
+              "display": "flex",
+              "flexDirection": "column",
+              "alignItems": "center",
+              "justifyContent": "center",
+              "minHeight": "204px"
+             }
+            },
+            "id": "n_bo2a79ea",
+            "children": [
+             {
+              "type": "heading",
+              "content": {
+               "text": "Download our apps",
+               "level": "2"
+              },
+              "style": {
+               "desktop": {
+                "fontFamily": "var(--wee-font-heading)",
+                "fontWeight": "750",
+                "fontSize": "48px",
+                "lineHeight": "1.1",
+                "letterSpacing": "-0.03em",
+                "color": "#ffffff",
+                "textAlign": "center",
+                "margin": {
+                 "top": "0px",
+                 "right": "auto",
+                 "bottom": "0px",
+                 "left": "auto"
+                }
+               },
+               "mobile": {
+                "fontSize": "28px"
+               }
+              },
+              "id": "n_bob3e3e3"
+             },
+             {
+              "type": "text",
+              "content": {
+               "html": "Available for iOS and Android devices."
+              },
+              "style": {
+               "desktop": {
+                "fontSize": "18px",
+                "lineHeight": "1.55",
+                "color": "#ecedee",
+                "textAlign": "center",
+                "maxWidth": "640px",
+                "margin": {
+                 "top": "16px",
+                 "right": "auto",
+                 "bottom": "0px",
+                 "left": "auto"
+                }
+               }
+              },
+              "id": "n_bo1d7f7a"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "full",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "backgroundColor": "#0e1010",
+        "minHeight": "683px"
+       }
+      },
+      "id": "n_bo1ff8a7",
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthMobile": "1_1",
+         "widthTablet": "1_1",
+         "verticalAlign": "start"
+        },
+        "style": {
+         "desktop": {
+          "width": "100%",
+          "padding": {
+           "top": "64px",
+           "right": "24px",
+           "bottom": "0px",
+           "left": "24px"
+          }
+         }
+        },
+        "id": "n_boa4a042",
+        "children": [
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {}
+          },
+          "id": "n_bo149e96",
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthMobile": "1_1",
+             "widthTablet": "1_1",
+             "verticalAlign": "start"
+            },
+            "style": {
+             "desktop": {
+              "maxWidth": "1200px",
+              "width": "100%",
+              "margin": {
+               "top": "0px",
+               "right": "auto",
+               "bottom": "0px",
+               "left": "auto"
+              },
+              "display": "flex",
+              "flexDirection": "column",
+              "alignItems": "center",
+              "justifyContent": "center",
+              "minHeight": "619px"
+             }
+            },
+            "id": "n_bo363663",
+            "children": [
+             {
+              "type": "container",
+              "content": {
+               "tag": "div",
+               "contentWidth": "full",
+               "columnGap": 0,
+               "rowGap": 0
+              },
+              "style": {
+               "desktop": {}
+              },
+              "id": "n_bo82aa4b",
+              "children": [
+               {
+                "type": "column",
+                "content": {
+                 "width": "1_1",
+                 "widthMobile": "1_1",
+                 "widthTablet": "1_1",
+                 "verticalAlign": "start"
+                },
+                "style": {
+                 "desktop": {
+                  "display": "flex",
+                  "flexDirection": "row",
+                  "gap": "16px",
+                  "justifyContent": "center",
+                  "flexWrap": "wrap",
+                  "width": "100%"
+                 }
+                },
+                "id": "n_bobd4c9a",
+                "children": [
+                 {
+                  "type": "button",
+                  "content": {
+                   "text": "Rides",
+                   "url": "#"
+                  },
+                  "style": {
+                   "desktop": {
+                    "backgroundColor": "#2b8659",
+                    "color": "#ffffff",
+                    "fontWeight": "650",
+                    "fontSize": "18px",
+                    "height": "48px",
+                    "padding": {
+                     "top": "0px",
+                     "right": "24px",
+                     "bottom": "0px",
+                     "left": "24px"
+                    },
+                    "borderRadius": "40px"
+                   }
+                  },
+                  "id": "n_bo140f69"
+                 },
+                 {
+                  "type": "button",
+                  "content": {
+                   "text": "Delivery",
+                   "url": "#"
+                  },
+                  "style": {
+                   "desktop": {
+                    "backgroundColor": "#eceeed",
+                    "color": "#191f1c",
+                    "fontWeight": "650",
+                    "fontSize": "18px",
+                    "height": "48px",
+                    "padding": {
+                     "top": "0px",
+                     "right": "24px",
+                     "bottom": "0px",
+                     "left": "24px"
+                    },
+                    "borderRadius": "40px"
+                   }
+                  },
+                  "id": "n_bob73ce3"
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "type": "heading",
+              "content": {
+               "text": "The fast, affordable way to ride.",
+               "level": "2"
+              },
+              "style": {
+               "desktop": {
+                "fontFamily": "var(--wee-font-heading)",
+                "fontWeight": "750",
+                "fontSize": "48px",
+                "lineHeight": "1.1",
+                "letterSpacing": "-0.03em",
+                "color": "#ffffff",
+                "textAlign": "center",
+                "margin": {
+                 "top": "0px",
+                 "right": "auto",
+                 "bottom": "16px",
+                 "left": "auto"
+                }
+               },
+               "mobile": {
+                "fontSize": "28px"
+               }
+              },
+              "id": "n_bo0777d5"
+             },
+             {
+              "type": "text",
+              "content": {
+               "html": "Available for iOS and Android devices."
+              },
+              "style": {
+               "desktop": {
+                "fontSize": "18px",
+                "lineHeight": "1.55",
+                "color": "#ecedee",
+                "textAlign": "center",
+                "maxWidth": "640px",
+                "margin": {
+                 "top": "16px",
+                 "right": "auto",
+                 "bottom": "0px",
+                 "left": "auto"
+                }
+               }
+              },
+              "id": "n_bofa7cdf"
+             },
+             {
+              "type": "container",
+              "content": {
+               "tag": "div",
+               "contentWidth": "full",
+               "columnGap": 0,
+               "rowGap": 0
+              },
+              "style": {
+               "desktop": {}
+              },
+              "id": "n_bo006f52",
+              "children": [
+               {
+                "type": "column",
+                "content": {
+                 "width": "1_1",
+                 "widthMobile": "1_1",
+                 "widthTablet": "1_1",
+                 "verticalAlign": "start"
+                },
+                "style": {
+                 "desktop": {
+                  "display": "flex",
+                  "flexDirection": "row",
+                  "gap": "16px",
+                  "justifyContent": "center",
+                  "flexWrap": "wrap",
+                  "width": "100%",
+                  "margin": {
+                   "top": "32px",
+                   "right": "auto",
+                   "bottom": "0px",
+                   "left": "auto"
+                  }
+                 }
+                },
+                "id": "n_bo5878a7",
+                "children": [
+                 {
+                  "type": "button",
+                  "content": {
+                   "text": "App Store",
+                   "url": "#"
+                  },
+                  "style": {
+                   "desktop": {
+                    "backgroundColor": "#ddffe9",
+                    "color": "#0e1010",
+                    "fontWeight": "650",
+                    "fontSize": "18px",
+                    "height": "48px",
+                    "padding": {
+                     "top": "0px",
+                     "right": "24px",
+                     "bottom": "0px",
+                     "left": "24px"
+                    },
+                    "borderRadius": "40px"
+                   }
+                  },
+                  "id": "n_bo976652"
+                 },
+                 {
+                  "type": "button",
+                  "content": {
+                   "text": "Google Play",
+                   "url": "#"
+                  },
+                  "style": {
+                   "desktop": {
+                    "backgroundColor": "#ddffe9",
+                    "color": "#0e1010",
+                    "fontWeight": "650",
+                    "fontSize": "18px",
+                    "height": "48px",
+                    "padding": {
+                     "top": "0px",
+                     "right": "24px",
+                     "bottom": "0px",
+                     "left": "24px"
+                    },
+                    "borderRadius": "40px"
+                   }
+                  },
+                  "id": "n_bo7e7757"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "full",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "backgroundColor": "#ffffff",
+        "minHeight": "684px"
+       }
+      },
+      "id": "n_bo85d8ce",
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthMobile": "1_1",
+         "widthTablet": "1_1",
+         "verticalAlign": "start"
+        },
+        "style": {
+         "desktop": {
+          "width": "100%",
+          "padding": {
+           "top": "64px",
+           "right": "24px",
+           "bottom": "64px",
+           "left": "24px"
+          }
+         }
+        },
+        "id": "n_bo084b6f",
+        "children": [
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {}
+          },
+          "id": "n_bo0336dc",
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthMobile": "1_1",
+             "widthTablet": "1_1",
+             "verticalAlign": "start"
+            },
+            "style": {
+             "desktop": {
+              "maxWidth": "1200px",
+              "width": "100%",
+              "margin": {
+               "top": "0px",
+               "right": "auto",
+               "bottom": "0px",
+               "left": "auto"
+              },
+              "display": "flex",
+              "flexDirection": "column",
+              "alignItems": "flex-start",
+              "justifyContent": "flex-start",
+              "minHeight": "556px"
+             }
+            },
+            "id": "n_boa597e5",
+            "children": [
+             {
+              "type": "heading",
+              "content": {
+               "text": "News and updates",
+               "level": "2"
+              },
+              "style": {
+               "desktop": {
+                "fontFamily": "var(--wee-font-heading)",
+                "fontWeight": "750",
+                "fontSize": "48px",
+                "lineHeight": "1.1",
+                "letterSpacing": "-0.03em",
+                "color": "#191f1c",
+                "textAlign": "left",
+                "margin": {
+                 "top": "0px",
+                 "right": "auto",
+                 "bottom": "32px",
+                 "left": "auto"
+                }
+               },
+               "mobile": {
+                "fontSize": "28px"
+               }
+              },
+              "id": "n_bof7e6c8"
+             },
+             {
+              "type": "container",
+              "content": {
+               "tag": "div",
+               "contentWidth": "full",
+               "columnGap": 0,
+               "rowGap": 0
+              },
+              "style": {
+               "desktop": {}
+              },
+              "id": "n_bobd686f",
+              "children": [
+               {
+                "type": "column",
+                "content": {
+                 "width": "1_1",
+                 "widthMobile": "1_1",
+                 "widthTablet": "1_1",
+                 "verticalAlign": "start"
+                },
+                "style": {
+                 "desktop": {
+                  "display": "flex",
+                  "flexDirection": "row",
+                  "gap": "16px",
+                  "justifyContent": "flex-start",
+                  "flexWrap": "wrap",
+                  "width": "100%"
+                 }
+                },
+                "id": "n_bo58a2fc",
+                "children": [
+                 {
+                  "type": "container",
+                  "content": {
+                   "tag": "div",
+                   "contentWidth": "full",
+                   "columnGap": 0,
+                   "rowGap": 0
+                  },
+                  "style": {
+                   "desktop": {
+                    "width": "389px"
+                   }
+                  },
+                  "id": "n_bo8f5329",
+                  "children": [
+                   {
+                    "type": "column",
+                    "content": {
+                     "width": "1_1",
+                     "widthMobile": "1_1",
+                     "widthTablet": "1_1",
+                     "verticalAlign": "start"
+                    },
+                    "style": {
+                     "desktop": {}
+                    },
+                    "id": "n_bo8f8551",
+                    "children": [
+                     {
+                      "type": "container",
+                      "content": {
+                       "tag": "div",
+                       "contentWidth": "full",
+                       "columnGap": 0,
+                       "rowGap": 0
+                      },
+                      "style": {
+                       "desktop": {
+                        "width": "389px",
+                        "maxWidth": "100%"
+                       }
+                      },
+                      "id": "n_bo821612",
+                      "children": [
+                       {
+                        "type": "column",
+                        "content": {
+                         "width": "1_1",
+                         "widthMobile": "1_1",
+                         "widthTablet": "1_1",
+                         "verticalAlign": "start"
+                        },
+                        "style": {
+                         "desktop": {
+                          "height": "200px",
+                          "borderRadius": "24px",
+                          "backgroundImage": "linear-gradient(135deg,#dfe8e3,#c3d9cd)",
+                          "width": "100%"
+                         }
+                        },
+                        "id": "n_bobf8229",
+                        "children": []
+                       }
+                      ]
+                     },
+                     {
+                      "type": "text",
+                      "content": {
+                       "html": "Bolt for Business · Dec 10, 2026"
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontSize": "14px",
+                        "color": "#5a6660",
+                        "margin": {
+                         "top": "16px",
+                         "right": "auto",
+                         "bottom": "6px",
+                         "left": "auto"
+                        }
+                       }
+                      },
+                      "id": "n_bo38af86"
+                     },
+                     {
+                      "type": "heading",
+                      "content": {
+                       "text": "Invoices are going digital by law",
+                       "level": "3"
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontSize": "20px",
+                        "fontWeight": "650",
+                        "color": "#191f1c"
+                       }
+                      },
+                      "id": "n_bo96da2f"
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "type": "container",
+                  "content": {
+                   "tag": "div",
+                   "contentWidth": "full",
+                   "columnGap": 0,
+                   "rowGap": 0
+                  },
+                  "style": {
+                   "desktop": {
+                    "width": "389px"
+                   }
+                  },
+                  "id": "n_boeecca5",
+                  "children": [
+                   {
+                    "type": "column",
+                    "content": {
+                     "width": "1_1",
+                     "widthMobile": "1_1",
+                     "widthTablet": "1_1",
+                     "verticalAlign": "start"
+                    },
+                    "style": {
+                     "desktop": {}
+                    },
+                    "id": "n_bo6cdd60",
+                    "children": [
+                     {
+                      "type": "container",
+                      "content": {
+                       "tag": "div",
+                       "contentWidth": "full",
+                       "columnGap": 0,
+                       "rowGap": 0
+                      },
+                      "style": {
+                       "desktop": {
+                        "width": "389px",
+                        "maxWidth": "100%"
+                       }
+                      },
+                      "id": "n_bofc2213",
+                      "children": [
+                       {
+                        "type": "column",
+                        "content": {
+                         "width": "1_1",
+                         "widthMobile": "1_1",
+                         "widthTablet": "1_1",
+                         "verticalAlign": "start"
+                        },
+                        "style": {
+                         "desktop": {
+                          "height": "200px",
+                          "borderRadius": "24px",
+                          "backgroundImage": "linear-gradient(135deg,#dfe8e3,#c3d9cd)",
+                          "width": "100%"
+                         }
+                        },
+                        "id": "n_bo045117",
+                        "children": []
+                       }
+                      ]
+                     },
+                     {
+                      "type": "text",
+                      "content": {
+                       "html": "Bolt for Business · Dec 8, 2026"
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontSize": "14px",
+                        "color": "#5a6660",
+                        "margin": {
+                         "top": "16px",
+                         "right": "auto",
+                         "bottom": "6px",
+                         "left": "auto"
+                        }
+                       }
+                      },
+                      "id": "n_bo4c5bde"
+                     },
+                     {
+                      "type": "heading",
+                      "content": {
+                       "text": "New safety features for riders",
+                       "level": "3"
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontSize": "20px",
+                        "fontWeight": "650",
+                        "color": "#191f1c"
+                       }
+                      },
+                      "id": "n_bocedebb"
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "type": "container",
+                  "content": {
+                   "tag": "div",
+                   "contentWidth": "full",
+                   "columnGap": 0,
+                   "rowGap": 0
+                  },
+                  "style": {
+                   "desktop": {
+                    "width": "389px"
+                   }
+                  },
+                  "id": "n_bo0aa188",
+                  "children": [
+                   {
+                    "type": "column",
+                    "content": {
+                     "width": "1_1",
+                     "widthMobile": "1_1",
+                     "widthTablet": "1_1",
+                     "verticalAlign": "start"
+                    },
+                    "style": {
+                     "desktop": {}
+                    },
+                    "id": "n_bocfecdb",
+                    "children": [
+                     {
+                      "type": "container",
+                      "content": {
+                       "tag": "div",
+                       "contentWidth": "full",
+                       "columnGap": 0,
+                       "rowGap": 0
+                      },
+                      "style": {
+                       "desktop": {
+                        "width": "389px",
+                        "maxWidth": "100%"
+                       }
+                      },
+                      "id": "n_bo31fefc",
+                      "children": [
+                       {
+                        "type": "column",
+                        "content": {
+                         "width": "1_1",
+                         "widthMobile": "1_1",
+                         "widthTablet": "1_1",
+                         "verticalAlign": "start"
+                        },
+                        "style": {
+                         "desktop": {
+                          "height": "200px",
+                          "borderRadius": "24px",
+                          "backgroundImage": "linear-gradient(135deg,#dfe8e3,#c3d9cd)",
+                          "width": "100%"
+                         }
+                        },
+                        "id": "n_bo9872ed",
+                        "children": []
+                       }
+                      ]
+                     },
+                     {
+                      "type": "text",
+                      "content": {
+                       "html": "Bolt for Business · Dec 3, 2026"
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontSize": "14px",
+                        "color": "#5a6660",
+                        "margin": {
+                         "top": "16px",
+                         "right": "auto",
+                         "bottom": "6px",
+                         "left": "auto"
+                        }
+                       }
+                      },
+                      "id": "n_bo9dcb88"
+                     },
+                     {
+                      "type": "heading",
+                      "content": {
+                       "text": "Bolt expands to new cities",
+                       "level": "3"
+                      },
+                      "style": {
+                       "desktop": {
+                        "fontSize": "20px",
+                        "fontWeight": "650",
+                        "color": "#191f1c"
+                       }
+                      },
+                      "id": "n_boa2557a"
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "templates": [
+  {
+   "title": "Bolt header",
+   "type": "header",
+   "tree": {
+    "version": 1,
+    "root": [
+     {
+      "type": "container",
+      "content": {
+       "tag": "header",
+       "contentWidth": "full",
+       "columnGap": 24,
+       "rowGap": 24
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "0px",
+         "right": "96px",
+         "bottom": "0px",
+         "left": "96px"
+        },
+        "backgroundColor": "#f7f9f8",
+        "borderBottom": "none",
+        "position": "sticky",
+        "top": "0",
+        "zIndex": 50,
+        "minHeight": "60px"
+       },
+       "mobile": {
+        "padding": {
+         "top": "0px",
+         "right": "16px",
+         "bottom": "0px",
+         "left": "16px"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_4",
+         "widthMobile": "1_3",
+         "verticalAlign": "center"
+        },
+        "children": [
+         {
+          "type": "site-logo",
+          "content": {
+           "linkHome": true,
+           "maxWidth": 140
+          },
+          "id": "n_a6982d9e",
+          "style": {
+           "desktop": {
+            "color": "#191f1c"
+           }
+          }
+         }
+        ],
+        "id": "n_8def8732",
+        "style": {
+         "desktop": {}
+        }
+       },
+       {
+        "type": "column",
+        "content": {
+         "width": "1_2",
+         "widthMobile": "1_6",
+         "verticalAlign": "center"
+        },
+        "children": [
+         {
+          "type": "nav-menu",
+          "content": {},
+          "id": "n_4c1f618a",
+          "style": {
+           "desktop": {
+            "color": "#191f1c"
+           }
+          }
+         }
+        ],
+        "id": "n_eb5d493f",
+        "style": {
+         "desktop": {}
+        }
+       },
+       {
+        "type": "column",
+        "content": {
+         "width": "1_4",
+         "widthMobile": "1_2",
+         "verticalAlign": "center"
+        },
+        "style": {
+         "desktop": {
+          "textAlign": "right"
+         },
+         "mobile": {
+          "textAlign": "right"
+         }
+        },
+        "children": [
+         {
+          "type": "button",
+          "content": {
+           "text": "Get started",
+           "url": "#"
+          },
+          "style": {
+           "desktop": {
+            "backgroundColor": "#000000",
+            "color": "#ffffff",
+            "padding": {
+             "top": "10px",
+             "right": "20px",
+             "bottom": "10px",
+             "left": "20px"
+            },
+            "borderRadius": "40px",
+            "fontWeight": "700",
+            "boxShadow": "none",
+            "borderStyle": "none",
+            "borderWidth": "0"
+           },
+           "hover": {
+            "backgroundColor": "#e0661f"
+           }
+          },
+          "id": "n_ae1da183"
+         }
+        ],
+        "id": "n_eadf0b87"
+       }
+      ],
+      "id": "n_74f17b7d"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Bolt footer",
+   "type": "footer",
+   "tree": {
+    "version": 1,
+    "root": [
+     {
+      "type": "container",
+      "content": {
+       "tag": "footer",
+       "contentWidth": "full",
+       "columnGap": 24,
+       "rowGap": 24
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "64px",
+         "right": "120px",
+         "bottom": "40px",
+         "left": "120px"
+        },
+        "backgroundColor": "#0e1010",
+        "color": "#ffffff",
+        "minHeight": "904px"
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "2_5",
+         "widthMobile": "1_1",
+         "verticalAlign": "start",
+         "widthTablet": "1_1"
+        },
+        "children": [
+         {
+          "type": "site-logo",
+          "content": {
+           "linkHome": true,
+           "maxWidth": 120
+          },
+          "id": "n_9f53933d"
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "Plugins that grow your site."
+          },
+          "style": {
+           "desktop": {
+            "color": "#b6c4e2",
+            "margin": {
+             "top": "10px",
+             "right": "0px",
+             "bottom": "0px",
+             "left": "0px"
+            }
+           }
+          },
+          "id": "n_4ba03b41"
+         }
+        ],
+        "id": "n_db92033d"
+       },
+       {
+        "type": "column",
+        "content": {
+         "width": "1_5",
+         "widthMobile": "1_1",
+         "verticalAlign": "start",
+         "widthTablet": "1_2"
+        },
+        "children": [
+         {
+          "type": "heading",
+          "content": {
+           "text": "Plugins",
+           "level": "4"
+          },
+          "style": {
+           "desktop": {
+            "fontFamily": "var(--wee-font-heading)",
+            "color": "#fff",
+            "margin": {
+             "top": "0px",
+             "right": "0px",
+             "bottom": "10px",
+             "left": "0px"
+            }
+           }
+          },
+          "id": "n_1b1e0962"
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "<a href=\"#\">Tables</a>"
+          },
+          "style": {
+           "desktop": {
+            "color": "#b6c4e2",
+            "margin": {
+             "top": "0px",
+             "right": "0px",
+             "bottom": "6px",
+             "left": "0px"
+            }
+           }
+          },
+          "id": "n_3d2d3e80"
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "<a href=\"#\">Forms</a>"
+          },
+          "style": {
+           "desktop": {
+            "color": "#b6c4e2",
+            "margin": {
+             "top": "0px",
+             "right": "0px",
+             "bottom": "6px",
+             "left": "0px"
+            }
+           }
+          },
+          "id": "n_a984df4d"
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "<a href=\"#\">Sliders</a>"
+          },
+          "style": {
+           "desktop": {
+            "color": "#b6c4e2",
+            "margin": {
+             "top": "0px",
+             "right": "0px",
+             "bottom": "6px",
+             "left": "0px"
+            }
+           }
+          },
+          "id": "n_bc525944"
+         }
+        ],
+        "id": "n_27148931"
+       },
+       {
+        "type": "column",
+        "content": {
+         "width": "1_5",
+         "widthMobile": "1_1",
+         "verticalAlign": "start",
+         "widthTablet": "1_2"
+        },
+        "children": [
+         {
+          "type": "heading",
+          "content": {
+           "text": "Support",
+           "level": "4"
+          },
+          "style": {
+           "desktop": {
+            "fontFamily": "var(--wee-font-heading)",
+            "color": "#fff",
+            "margin": {
+             "top": "0px",
+             "right": "0px",
+             "bottom": "10px",
+             "left": "0px"
+            }
+           }
+          },
+          "id": "n_7e1c397f"
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "<a href=\"#\">Docs</a>"
+          },
+          "style": {
+           "desktop": {
+            "color": "#b6c4e2",
+            "margin": {
+             "top": "0px",
+             "right": "0px",
+             "bottom": "6px",
+             "left": "0px"
+            }
+           }
+          },
+          "id": "n_4ba36654"
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "<a href=\"#\">Contact</a>"
+          },
+          "style": {
+           "desktop": {
+            "color": "#b6c4e2",
+            "margin": {
+             "top": "0px",
+             "right": "0px",
+             "bottom": "6px",
+             "left": "0px"
+            }
+           }
+          },
+          "id": "n_13627ba9"
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "<a href=\"#\">Status</a>"
+          },
+          "style": {
+           "desktop": {
+            "color": "#b6c4e2",
+            "margin": {
+             "top": "0px",
+             "right": "0px",
+             "bottom": "6px",
+             "left": "0px"
+            }
+           }
+          },
+          "id": "n_e68b19fd"
+         }
+        ],
+        "id": "n_39747e7d"
+       },
+       {
+        "type": "column",
+        "content": {
+         "width": "1_5",
+         "widthMobile": "1_1",
+         "verticalAlign": "start",
+         "widthTablet": "1_2"
+        },
+        "children": [
+         {
+          "type": "heading",
+          "content": {
+           "text": "Company",
+           "level": "4"
+          },
+          "style": {
+           "desktop": {
+            "fontFamily": "var(--wee-font-heading)",
+            "color": "#fff",
+            "margin": {
+             "top": "0px",
+             "right": "0px",
+             "bottom": "10px",
+             "left": "0px"
+            }
+           }
+          },
+          "id": "n_d7b2f987"
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "<a href=\"#\">About</a>"
+          },
+          "style": {
+           "desktop": {
+            "color": "#b6c4e2",
+            "margin": {
+             "top": "0px",
+             "right": "0px",
+             "bottom": "6px",
+             "left": "0px"
+            }
+           }
+          },
+          "id": "n_1a767e06"
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "<a href=\"#\">Blog</a>"
+          },
+          "style": {
+           "desktop": {
+            "color": "#b6c4e2",
+            "margin": {
+             "top": "0px",
+             "right": "0px",
+             "bottom": "6px",
+             "left": "0px"
+            }
+           }
+          },
+          "id": "n_e0c6bb36"
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "<a href=\"#\">Careers</a>"
+          },
+          "style": {
+           "desktop": {
+            "color": "#b6c4e2",
+            "margin": {
+             "top": "0px",
+             "right": "0px",
+             "bottom": "6px",
+             "left": "0px"
+            }
+           }
+          },
+          "id": "n_62496a45"
+         }
+        ],
+        "id": "n_e3bcf8c9"
+       }
+      ],
+      "id": "n_0153bf6b"
+     },
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "full",
+       "columnGap": 24,
+       "rowGap": 24
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "16px",
+         "right": "120px",
+         "bottom": "16px",
+         "left": "120px"
+        },
+        "backgroundColor": "#0e1010",
+        "color": "#ffffff",
+        "minHeight": "84px"
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthMobile": "1_1",
+         "verticalAlign": "start"
+        },
+        "children": [
+         {
+          "type": "text",
+          "content": {
+           "html": "© Your company"
+          },
+          "style": {
+           "desktop": {
+            "color": "#8ea0c7"
+           }
+          },
+          "id": "n_f50551ae"
+         }
+        ],
+        "id": "n_9336e1f8"
+       }
+      ],
+      "id": "n_c09ea521"
+     }
+    ]
+   }
+  }
+ ],
+ "sections": [
+  {
+   "key": "hero",
+   "title": "Hero",
+   "tree": {
+    "version": 1,
+    "root": [
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "full",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "backgroundColor": "#f7f9f8",
+        "minHeight": "1069px"
+       }
+      },
+      "id": "n_boc20ad4",
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthMobile": "1_1",
+         "widthTablet": "1_1",
+         "verticalAlign": "start"
+        },
+        "style": {
+         "desktop": {
+          "width": "100%"
+         }
+        },
+        "id": "n_bo6512bd",
+        "children": [
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {}
+          },
+          "id": "n_boc9f0f8",
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthMobile": "1_1",
+             "widthTablet": "1_1",
+             "verticalAlign": "start"
+            },
+            "style": {
+             "desktop": {
+              "display": "flex",
+              "flexDirection": "column",
+              "alignItems": "center",
+              "gap": "0px",
+              "width": "100%",
+              "padding": {
+               "top": "160px",
+               "right": "24px",
+               "bottom": "0px",
+               "left": "24px"
+              }
+             }
+            },
+            "id": "n_bo8f14e4",
+            "children": [
+             {
+              "type": "heading",
+              "content": {
+               "text": "Riding is the new driving",
+               "level": "1"
+              },
+              "style": {
+               "desktop": {
+                "fontFamily": "var(--wee-font-heading)",
+                "fontWeight": "750",
+                "fontSize": "72px",
+                "lineHeight": "1.1",
+                "letterSpacing": "-0.03em",
+                "color": "#191f1c",
+                "textAlign": "center",
+                "margin": {
+                 "top": "0px",
+                 "right": "auto",
+                 "bottom": "0px",
+                 "left": "auto"
+                }
+               },
+               "mobile": {
+                "fontSize": "43px"
+               }
+              },
+              "id": "n_boc4ca42"
+             },
+             {
+              "type": "text",
+              "content": {
+               "html": "The freedom to go anywhere without paying for parking, fuel, or maintenance. All you need is an app and a destination."
+              },
+              "style": {
+               "desktop": {
+                "fontSize": "18px",
+                "lineHeight": "1.55",
+                "color": "#5a6660",
+                "textAlign": "center",
+                "maxWidth": "700px",
+                "margin": {
+                 "top": "24px",
+                 "right": "auto",
+                 "bottom": "0px",
+                 "left": "auto"
+                }
+               }
+              },
+              "id": "n_boc81e72"
+             },
+             {
+              "type": "container",
+              "content": {
+               "tag": "div",
+               "contentWidth": "full",
+               "columnGap": 0,
+               "rowGap": 0
+              },
+              "style": {
+               "desktop": {}
+              },
+              "id": "n_bo167909",
+              "children": [
+               {
+                "type": "column",
+                "content": {
+                 "width": "1_1",
+                 "widthMobile": "1_1",
+                 "widthTablet": "1_1",
+                 "verticalAlign": "start"
+                },
+                "style": {
+                 "desktop": {
+                  "display": "flex",
+                  "flexDirection": "row",
+                  "gap": "16px",
+                  "justifyContent": "center",
+                  "flexWrap": "wrap",
+                  "width": "100%",
+                  "margin": {
+                   "top": "24px",
+                   "right": "auto",
+                   "bottom": "0px",
+                   "left": "auto"
+                  }
+                 }
+                },
+                "id": "n_boe4da3b",
+                "children": [
+                 {
+                  "type": "button",
+                  "content": {
+                   "text": "Get Bolt",
+                   "url": "#"
+                  },
+                  "style": {
+                   "desktop": {
+                    "backgroundColor": "#2b8659",
+                    "color": "#ffffff",
+                    "fontWeight": "650",
+                    "fontSize": "18px",
+                    "height": "48px",
+                    "padding": {
+                     "top": "0px",
+                     "right": "0px",
+                     "bottom": "0px",
+                     "left": "0px"
+                    },
+                    "borderRadius": "40px",
+                    "width": "161px"
+                   }
+                  },
+                  "id": "n_boeccbc8"
+                 },
+                 {
+                  "type": "button",
+                  "content": {
+                   "text": "Get Bolt Food",
+                   "url": "#"
+                  },
+                  "style": {
+                   "desktop": {
+                    "backgroundColor": "#eceeed",
+                    "color": "#191f1c",
+                    "fontWeight": "650",
+                    "fontSize": "18px",
+                    "height": "48px",
+                    "padding": {
+                     "top": "0px",
+                     "right": "0px",
+                     "bottom": "0px",
+                     "left": "0px"
+                    },
+                    "borderRadius": "40px",
+                    "width": "161px"
+                   }
+                  },
+                  "id": "n_boa87ff6"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {
+            "width": "100%"
+           }
+          },
+          "id": "n_bod3d944",
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthMobile": "1_1",
+             "widthTablet": "1_1",
+             "verticalAlign": "start"
+            },
+            "style": {
+             "desktop": {
+              "height": "589px",
+              "width": "100%",
+              "backgroundImage": "linear-gradient(180deg,#9ec9ea,#e5f0f7)",
+              "margin": {
+               "top": "60px",
+               "right": "auto",
+               "bottom": "0px",
+               "left": "auto"
+              }
+             }
+            },
+            "id": "n_bo45c48c",
+            "children": []
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

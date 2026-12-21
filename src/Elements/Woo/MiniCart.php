@@ -44,6 +44,12 @@ final class MiniCart extends WooElement {
 				'type'    => 'text',
 				'default' => __( 'Cart', 'wee-builder-pro' ),
 			),
+			array(
+				'key'     => 'icon',
+				'label'   => __( 'Show a cart icon with the count as a dot (instead of the label)', 'wee-builder-pro' ),
+				'type'    => 'toggle',
+				'default' => false,
+			),
 			self::preset_field(),
 		);
 	}
@@ -56,7 +62,7 @@ final class MiniCart extends WooElement {
 		$count = $cart ? (int) $cart->get_cart_contents_count() : 0;
 
 		return '<span class="wee-mini-cart__badge">'
-			. '<span class="wee-mini-cart__count">' . $count . '</span>'
+			. '<span class="wee-mini-cart__count" data-count="' . $count . '">' . $count . '</span>'
 			. '<span class="wee-mini-cart__total">' . ( $cart ? wp_kses_post( $cart->get_cart_subtotal() ) : '' ) . '</span></span>';
 	}
 
@@ -108,12 +114,12 @@ final class MiniCart extends WooElement {
 			wp_enqueue_script( 'wc-cart-fragments' );
 		}
 
-		$class = $this->preset_class( $node, 'wee-mini-cart' ) . ( $total ? '' : ' wee-mini-cart--no-total' ) . ( $dropdown ? '' : ' wee-mini-cart--no-dropdown' );
+		$class = $this->preset_class( $node, 'wee-mini-cart' ) . ( $total ? '' : ' wee-mini-cart--no-total' ) . ( $dropdown ? '' : ' wee-mini-cart--no-dropdown' ) . ( true === $this->content( $node, 'icon' ) ? ' wee-mini-cart--icon' : '' );
 		/* translators: %d: items in the cart. */
 		$aria = sprintf( _n( 'View cart, %d item', 'View cart, %d items', $count, 'wee-builder-pro' ), $count );
 
 		return '<div class="' . esc_attr( $class ) . '">'
-			. '<a class="wee-mini-cart__toggle" href="' . esc_url( $url ) . '" aria-label="' . esc_attr( $aria ) . '"><span class="wee-mini-cart__label">' . esc_html( $label ) . '</span>' . self::badge() . '</a>'
+			. '<a class="wee-mini-cart__toggle" href="' . esc_url( $url ) . '" aria-label="' . esc_attr( $aria ) . '">' . ( true === $this->content( $node, 'icon' ) ? '<span class="wee-mini-cart__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.4l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L20.4 8H6.2"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="17" cy="19.5" r="1.2"/></svg></span>' : '' ) . '<span class="wee-mini-cart__label">' . esc_html( $label ) . '</span>' . self::badge() . '</a>'
 			. ( $dropdown ? '<div class="wee-mini-cart__dropdown">' . self::list() . '</div>' : '' )
 			. '</div>';
 	}

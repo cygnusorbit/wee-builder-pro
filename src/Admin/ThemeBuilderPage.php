@@ -119,11 +119,25 @@ final class ThemeBuilderPage {
 	 * Back to the screen with a notice code.
 	 */
 	private static function back( string $notice ): void {
-		wp_safe_redirect( add_query_arg( 'wee_notice', $notice, self::url() ) );
+		$args = array( 'wee_notice' => $notice );
+		$tab  = isset( $_POST['tab'] ) ? sanitize_key( wp_unslash( (string) $_POST['tab'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification -- checked in authorize().
+
+		if ( '' !== $tab && array_key_exists( $tab, PostType::types() ) ) {
+			$args['tab'] = $tab;
+		}
+
+		wp_safe_redirect( add_query_arg( $args, self::url() ) );
 
 		if ( ! defined( 'WEE_BUILDER_PRO_TESTING' ) ) {
 			exit;
 		}
+	}
+
+	/**
+	 * Tab label: the type name without the explanation in brackets.
+	 */
+	private static function tab_label( string $label ): string {
+		return trim( (string) preg_replace( '/\s*\(.*\)\s*$/', '', $label ) );
 	}
 
 	/**
@@ -245,24 +259,49 @@ final class ThemeBuilderPage {
 
 		echo '<p>' . esc_html__( 'Build a header or footer in the Wee-Builder editor and choose where it shows. An active template replaces the theme\'s own header or footer on the pages that match its conditions. Block themes only.', 'wee-builder-pro' ) . '</p>';
 
+		$templates = self::templates();
+		$types     = PostType::types();
+		$tab       = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( (string) $_GET['tab'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		$tab       = array_key_exists( $tab, $types ) ? $tab : '';
+		$counts    = array();
+
+		foreach ( $templates as $template ) {
+			$kind            = PostType::type_of( (int) $template->ID );
+			$counts[ $kind ] = ( $counts[ $kind ] ?? 0 ) + 1;
+		}
+
+		echo '<style>.wee-tb .nav-tab-wrapper{margin:0 0 12px}.wee-tb .nav-tab .count{color:#787c82;font-weight:400;margin-left:4px}</style>';
+		echo '<nav class="nav-tab-wrapper" aria-label="' . esc_attr__( 'Template categories', 'wee-builder-pro' ) . '">';
+		echo '<a class="nav-tab' . ( '' === $tab ? ' nav-tab-active' : '' ) . '" href="' . esc_url( self::url() ) . '">' . esc_html__( 'All', 'wee-builder-pro' ) . '<span class="count">' . count( $templates ) . '</span></a>';
+		foreach ( $types as $slug => $label ) {
+			echo '<a class="nav-tab' . ( $slug === $tab ? ' nav-tab-active' : '' ) . '" href="' . esc_url( add_query_arg( 'tab', $slug, self::url() ) ) . '">' . esc_html( self::tab_label( $label ) ) . '<span class="count">' . (int) ( $counts[ $slug ] ?? 0 ) . '</span></a>';
+		}
+		echo '</nav>';
+
 		echo '<form class="wee-tb__new" method="post" action="' . esc_url( $post_url ) . '">';
+		echo '<input type="hidden" name="tab" value="' . esc_attr( $tab ) . '">';
 		echo '<input type="hidden" name="action" value="wee_tb_create">';
 		wp_nonce_field( 'wee_tb_create' );
 		echo '<input type="text" name="title" placeholder="' . esc_attr__( 'Template name', 'wee-builder-pro' ) . '" aria-label="' . esc_attr__( 'Template name', 'wee-builder-pro' ) . '"> ';
 		echo '<select name="type" aria-label="' . esc_attr__( 'Template type', 'wee-builder-pro' ) . '">';
 		foreach ( PostType::types() as $slug => $label ) {
-			echo '<option value="' . esc_attr( $slug ) . '">' . esc_html( $label ) . '</option>';
+			echo '<option value="' . esc_attr( $slug ) . '"' . selected( $tab, $slug, false ) . '>' . esc_html( $label ) . '</option>';
 		}
 		echo '</select> <button type="submit" class="button button-primary">' . esc_html__( 'Add template and open the editor', 'wee-builder-pro' ) . '</button></form>';
 
-		$templates = self::templates();
+		$shown = array_values(
+			array_filter(
+				$templates,
+				static fn( WP_Post $template ): bool => '' === $tab || PostType::type_of( (int) $template->ID ) === $tab
+			)
+		);
 
-		if ( array() === $templates ) {
-			echo '<p class="wee-tb__empty">' . esc_html__( 'No templates yet.', 'wee-builder-pro' ) . '</p>';
+		if ( array() === $shown ) {
+			echo '<p class="wee-tb__empty">' . esc_html__( 'No templates in this category yet.', 'wee-builder-pro' ) . '</p>';
 		}
 
-		foreach ( $templates as $post ) {
-			self::render_card( $post, $post_url );
+		foreach ( $shown as $post ) {
+			self::render_card( $post, $post_url, $tab );
 		}
 
 		echo '</div>';
@@ -273,8 +312,9 @@ final class ThemeBuilderPage {
 	 *
 	 * @param WP_Post $post     Template.
 	 * @param string  $post_url admin-post address.
+	 * @param string  $tab      Category tab to return to.
 	 */
-	private static function render_card( WP_Post $post, string $post_url ): void {
+	private static function render_card( WP_Post $post, string $post_url, string $tab = '' ): void {
 		$id     = (int) $post->ID;
 		$rules  = PostType::rules_of( $id );
 		$active = 'publish' === $post->post_status;
@@ -282,7 +322,7 @@ final class ThemeBuilderPage {
 		echo '<section class="wee-tb__card"><h2>' . esc_html( get_the_title( $post ) ) . '</h2>';
 		echo '<p class="wee-tb__summary">' . esc_html( self::summary( $rules ) ) . '</p>';
 		echo '<form method="post" action="' . esc_url( $post_url ) . '">';
-		echo '<input type="hidden" name="action" value="wee_tb_save"><input type="hidden" name="id" value="' . esc_attr( (string) $id ) . '">';
+		echo '<input type="hidden" name="action" value="wee_tb_save"><input type="hidden" name="tab" value="' . esc_attr( $tab ) . '"><input type="hidden" name="id" value="' . esc_attr( (string) $id ) . '">';
 		wp_nonce_field( 'wee_tb_save' );
 
 		echo '<p><label>' . esc_html__( 'Type', 'wee-builder-pro' ) . ' <select name="type">';
@@ -316,7 +356,7 @@ final class ThemeBuilderPage {
 
 		echo '<p><button type="submit" class="button button-primary">' . esc_html__( 'Save', 'wee-builder-pro' ) . '</button> <a class="button" href="' . esc_url( EditorPage::url( $id ) ) . '">' . esc_html__( 'Edit with Wee-Builder', 'wee-builder-pro' ) . '</a></p></form>';
 
-		echo '<form method="post" action="' . esc_url( $post_url ) . '"><input type="hidden" name="action" value="wee_tb_trash"><input type="hidden" name="id" value="' . esc_attr( (string) $id ) . '">';
+		echo '<form method="post" action="' . esc_url( $post_url ) . '"><input type="hidden" name="action" value="wee_tb_trash"><input type="hidden" name="tab" value="' . esc_attr( $tab ) . '"><input type="hidden" name="id" value="' . esc_attr( (string) $id ) . '">';
 		wp_nonce_field( 'wee_tb_trash' );
 		echo '<button type="submit" class="button-link button-link-delete">' . esc_html__( 'Move to the trash', 'wee-builder-pro' ) . '</button></form></section>';
 	}

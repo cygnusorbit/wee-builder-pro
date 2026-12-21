@@ -94,6 +94,19 @@ class WooTest extends WP_UnitTestCase {
 		}
 	}
 
+	public function test_cart_and_checkout_offer_block_toggle_off_by_default(): void {
+		foreach ( array( new \WeeBuilderPro\Elements\Woo\CartPage(), new \WeeBuilderPro\Elements\Woo\CheckoutPage() ) as $el ) {
+			$field = $el->schema()[0];
+			$this->assertSame( 'useBlocks', $field['key'] );
+			$this->assertSame( 'toggle', $field['type'] );
+			$this->assertFalse( $field['default'] );
+		}
+	}
+
+	public function test_woo_blocks_unknown_page_is_empty(): void {
+		$this->assertSame( '', \WeeBuilderPro\Elements\Woo\WooBlocks::markup( 'nope' ) );
+	}
+
 	public function test_catalog_ordering_form_when_woo_active(): void {
 		if ( ! $this->woo() ) {
 			$this->markTestSkipped( 'WooCommerce is not installed.' );

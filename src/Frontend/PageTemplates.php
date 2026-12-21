@@ -85,6 +85,16 @@ final class PageTemplates {
 
 		$id = Resolver::pick( $kind );
 
+		if ( $id < 1 ) {
+			/**
+			 * Template to use when no Theme Builder rule matches (WeellooW Options > Generic Pages).
+			 *
+			 * @param int    $id   Template id, 0 for the theme's own.
+			 * @param string $kind Page type.
+			 */
+			$id = (int) apply_filters( 'wee_builder_pro_fallback_template', 0, $kind );
+		}
+
 		if ( $id < 1 || ! Document::is_enabled( $id ) ) {
 			return 0;
 		}

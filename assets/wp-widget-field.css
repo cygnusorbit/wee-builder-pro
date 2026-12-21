@@ -1,0 +1,9 @@
+/* "WordPress Widget" field of the Wee-Builder editor. wee-patch-880 */
+.wee-wpw__class{width:100%;box-sizing:border-box;margin:0 0 12px}
+.wee-wpw__form p{margin:0 0 12px}
+.wee-wpw__form label{display:block;margin:0 0 4px}
+.wee-wpw__form .wee-field__label{margin:0 0 4px}
+.wee-wpw__form .wee-toggle{margin:0 0 12px} /* wee-patch-881 */
+.wee-wpw__form input[type=text],.wee-wpw__form input[type=number],.wee-wpw__form input[type=url],.wee-wpw__form input[type=email],.wee-wpw__form select,.wee-wpw__form textarea{width:100%;max-width:100%;box-sizing:border-box}
+.wee-wpw__form input[type=checkbox],.wee-wpw__form input[type=radio]{margin-right:6px}
+.wee-wpw__form [hidden]{display:none !important} /* wee-patch-882 */

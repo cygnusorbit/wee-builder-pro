@@ -53,6 +53,54 @@ final class PostMeta extends ThemeElement {
 				'default' => false,
 			),
 			array(
+				'key'     => 'avatar',
+				'label'   => __( 'Show author avatar', 'wee-builder-pro' ),
+				'type'    => 'toggle',
+				'default' => false,
+			),
+			array(
+				'key'     => 'avatarSize',
+				'label'   => __( 'Avatar size (px)', 'wee-builder-pro' ),
+				'type'    => 'number',
+				'default' => 60,
+			),
+			array(
+				'key'     => 'readingTime',
+				'label'   => __( 'Show reading time', 'wee-builder-pro' ),
+				'type'    => 'toggle',
+				'default' => false,
+			),
+			array(
+				'key'     => 'layout',
+				'label'   => __( 'Layout', 'wee-builder-pro' ),
+				'type'    => 'select',
+				'options' => array(
+					'inline'  => __( 'One line', 'wee-builder-pro' ),
+					'stacked' => __( 'Stacked (avatar on top, last update below)', 'wee-builder-pro' ),
+				),
+				'default' => 'inline',
+			),
+			array(
+				'key'     => 'modifiedLabel',
+				'label'   => __( 'Last update label', 'wee-builder-pro' ),
+				'type'    => 'text',
+				'default' => 'Updated %s',
+				'help'    => __( 'Use %s where the date goes, for example Last Updated: %s.', 'wee-builder-pro' ),
+			),
+			array(
+				'key'     => 'dateLabel',
+				'label'   => __( 'Date label', 'wee-builder-pro' ),
+				'type'    => 'text',
+				'default' => '%s',
+				'help'    => __( 'Use %s where the date goes, for example Published: %s.', 'wee-builder-pro' ),
+			),
+			array(
+				'key'     => 'tags',
+				'label'   => __( 'Show tags', 'wee-builder-pro' ),
+				'type'    => 'toggle',
+				'default' => false,
+			),
+			array(
 				'key'     => 'dateFormat',
 				'label'   => __( 'Date format', 'wee-builder-pro' ),
 				'type'    => 'text',
@@ -75,8 +123,18 @@ final class PostMeta extends ThemeElement {
 			return '';
 		}
 
-		$format = $this->string( $node, 'dateFormat' );
-		$parts  = array();
+		$format  = $this->string( $node, 'dateFormat' );
+		$parts   = array();
+		$stacked = 'stacked' === $this->string( $node, 'layout' );
+		$avatar  = '';
+		$second  = '';
+
+		if ( true === $this->content( $node, 'avatar' ) ) {
+			$size   = $this->content( $node, 'avatarSize' );
+			$size   = is_int( $size ) ? max( 16, min( 200, $size ) ) : 60;
+			$url    = get_avatar_url( (int) $post->post_author, array( 'size' => $size * 2 ) );
+			$avatar = is_string( $url ) && '' !== $url ? '<img class="wee-post-meta__avatar" src="' . esc_url( $url ) . '" width="' . $size . '" height="' . $size . '" alt="" loading="lazy">' : '';
+		}
 
 		if ( true === $this->content( $node, 'author' ) ) {
 			$name = get_the_author_meta( 'display_name', (int) $post->post_author );
@@ -87,11 +145,22 @@ final class PostMeta extends ThemeElement {
 		}
 
 		if ( true === $this->content( $node, 'date' ) ) {
-			$parts[] = '<time class="wee-post-meta__date" datetime="' . esc_attr( (string) get_the_date( 'c', $post ) ) . '">' . esc_html( (string) get_the_date( $format, $post ) ) . '</time>';
+			$parts[] = '<time class="wee-post-meta__date" datetime="' . esc_attr( (string) get_the_date( 'c', $post ) ) . '">' . esc_html( self::modified_text( '' === $this->string( $node, 'dateLabel' ) ? '%s' : $this->string( $node, 'dateLabel' ), (string) get_the_date( $format, $post ) ) ) . '</time>';
+		}
+
+		if ( true === $this->content( $node, 'readingTime' ) ) {
+			$minutes = max( 1, (int) ceil( str_word_count( wp_strip_all_tags( strip_shortcodes( $post->post_content ) ) ) / 200 ) );
+			$parts[] = '<span class="wee-post-meta__reading">' . esc_html( sprintf( /* translators: %d: minutes */ __( '%d min read', 'wee-builder-pro' ), $minutes ) ) . '</span>';
 		}
 
 		if ( true === $this->content( $node, 'modified' ) ) {
-			$parts[] = '<time class="wee-post-meta__modified" datetime="' . esc_attr( (string) get_the_modified_date( 'c', $post ) ) . '">' . esc_html( sprintf( /* translators: %s: date */ __( 'Updated %s', 'wee-builder-pro' ), (string) get_the_modified_date( $format, $post ) ) ) . '</time>';
+			$mod = '<time class="wee-post-meta__modified" datetime="' . esc_attr( (string) get_the_modified_date( 'c', $post ) ) . '">' . esc_html( self::modified_text( $this->string( $node, 'modifiedLabel' ), (string) get_the_modified_date( $format, $post ) ) ) . '</time>';
+
+			if ( $stacked ) {
+				$second = '<div class="wee-post-meta__line2">' . $mod . '</div>';
+			} else {
+				$parts[] = $mod;
+			}
 		}
 
 		if ( true === $this->content( $node, 'categories' ) ) {
@@ -102,16 +171,46 @@ final class PostMeta extends ThemeElement {
 			}
 		}
 
+		if ( true === $this->content( $node, 'tags' ) ) {
+			$tags = get_the_tags( $post->ID );
+
+			if ( is_array( $tags ) && array() !== $tags ) {
+				$links = array();
+
+				foreach ( $tags as $tag ) {
+					$links[] = '<a href="' . esc_url( (string) get_tag_link( $tag ) ) . '">' . esc_html( $tag->name ) . '</a>';
+				}
+
+				$parts[] = '<span class="wee-post-meta__tags"><strong class="wee-post-meta__tags-label">' . esc_html__( 'Tags:', 'wee-builder-pro' ) . '</strong> ' . implode( ', ', $links ) . '</span>';
+			}
+		}
+
 		if ( true === $this->content( $node, 'comments' ) ) {
 			$parts[] = '<span class="wee-post-meta__comments">' . esc_html( sprintf( /* translators: %s: number of comments */ _n( '%s comment', '%s comments', (int) get_comments_number( $post ), 'wee-builder-pro' ), number_format_i18n( (int) get_comments_number( $post ) ) ) ) . '</span>';
 		}
 
-		if ( array() === $parts ) {
+		if ( array() === $parts && '' === $second && '' === $avatar ) {
 			return '';
 		}
 
 		$sep = '<span class="wee-post-meta__sep" aria-hidden="true">' . esc_html( $this->string( $node, 'separator' ) ) . '</span>';
 
-		return '<div class="wee-post-meta">' . implode( $sep, $parts ) . '</div>';
+		if ( $stacked ) {
+			return self::base_css() . '<div class="wee-post-meta wee-post-meta--stacked">' . $avatar . ( array() !== $parts ? '<div class="wee-post-meta__row">' . implode( $sep, $parts ) . '</div>' : '' ) . $second . '</div>';
+		}
+
+		return self::base_css() . '<div class="wee-post-meta">' . $avatar . implode( $sep, $parts ) . '</div>';
+	}
+
+	/**
+	 * The last-update text: the label with %s replaced by the date.
+	 *
+	 * @param string $label Label, for example "Last Updated: %s".
+	 * @param string $date  Formatted date.
+	 */
+	private static function modified_text( string $label, string $date ): string {
+		$label = '' === $label ? 'Updated %s' : $label;
+
+		return false === strpos( $label, '%s' ) ? $label . ' ' . $date : str_replace( '%s', $date, $label );
 	}
 }

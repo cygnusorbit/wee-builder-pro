@@ -145,4 +145,36 @@ class PageTemplatesTest extends WP_UnitTestCase {
 		$this->assertSame( WEE_BUILDER_PRO_PATH . 'templates/body.php', $file );
 		$this->assertSame( $id, PageTemplates::active() );
 	}
+
+	public function test_fallback_template_fills_a_page_no_rule_matches(): void {
+		$id = $this->built( 'search', array( array( 'type' => 'front_page' ) ) );
+		$this->go_to( home_url( '/?s=abc' ) );
+		$this->assertSame( 0, PageTemplates::template_id(), 'no rule matches the search page' );
+
+		$use = static fn( $current, $kind ) => 'search' === $kind ? $id : $current;
+		add_filter( 'wee_builder_pro_fallback_template', $use, 10, 2 );
+		$this->assertSame( $id, PageTemplates::template_id() );
+		remove_filter( 'wee_builder_pro_fallback_template', $use, 10 );
+	}
+
+	public function test_fallback_template_is_only_used_for_its_own_kind(): void {
+		$id = $this->built( 'archive', array( array( 'type' => 'front_page' ) ) );
+		$this->go_to( home_url( '/?s=abc' ) );
+
+		$use = static fn( $current, $kind ) => 'archive' === $kind ? $id : $current;
+		add_filter( 'wee_builder_pro_fallback_template', $use, 10, 2 );
+		$this->assertSame( 0, PageTemplates::template_id() );
+		remove_filter( 'wee_builder_pro_fallback_template', $use, 10 );
+	}
+
+	public function test_a_matching_rule_wins_over_the_fallback(): void {
+		$rule     = $this->built( 'search' );
+		$fallback = $this->built( 'search', array( array( 'type' => 'front_page' ) ) );
+		$this->go_to( home_url( '/?s=abc' ) );
+
+		$use = static fn() => $fallback;
+		add_filter( 'wee_builder_pro_fallback_template', $use, 10, 2 );
+		$this->assertSame( $rule, PageTemplates::template_id() );
+		remove_filter( 'wee_builder_pro_fallback_template', $use, 10 );
+	}
 }

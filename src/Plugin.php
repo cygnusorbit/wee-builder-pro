@@ -31,8 +31,14 @@ final class Plugin {
 		Frontend\PageTemplates::hooks();
 		Frontend\ClassicParts::hooks();
 		Admin\ThemeBuilderPage::hooks();
+		Admin\TemplateEntry::hooks(); // wee-patch-865
+		Admin\TemplatePreview::hooks(); // wee-patch-867
 		Dynamic\Binder::hooks();
 		Rest\Lookup::hooks();
+		Rest\WpWidgets::hooks(); // wee-patch-880
+		Abilities\ThemeAbilities::hooks();
+		Abilities\KitAbilities::hooks(); // wee-patch-429
+		Abilities\ItemAbilities::hooks(); // wee-patch-428
 		Admin\EditorSettings::hooks();
 		Woo\Module::hooks();
 		Bp\Module::hooks();
@@ -61,10 +67,18 @@ final class Plugin {
 			new Elements\PostContent(),
 			new Elements\FeaturedImage(),
 			new Elements\PostMeta(),
+			new Elements\AuthorBox(), // wee-patch-869
+			new Elements\PostToc(), // wee-patch-876
+			new Elements\PostComments(),
+			new Elements\PostNavigation(),
 			new Elements\ArchiveTitle(),
 			new Elements\Breadcrumbs(),
 			new Elements\LoopGrid(),
 		) as $element ) {
+			$registry->register( $element );
+		}
+
+		foreach ( Elements\Wp\Set::all() as $element ) { // wee-patch-877
 			$registry->register( $element );
 		}
 	}

@@ -34,6 +34,12 @@ final class PostTitle extends ThemeElement {
 				'type'    => 'toggle',
 				'default' => false,
 			),
+			array(
+				'key'     => 'subtitle',
+				'label'   => __( 'Print the part after the colon as a sub-title', 'wee-builder-pro' ),
+				'type'    => 'toggle',
+				'default' => false,
+			),
 		);
 	}
 
@@ -52,6 +58,11 @@ final class PostTitle extends ThemeElement {
 		}
 
 		$inner = esc_html( $title );
+		$colon = true === $this->content( $node, 'subtitle' ) ? strpos( $title, ': ' ) : false; // wee-patch-872
+
+		if ( false !== $colon && $colon > 0 && $colon < strlen( $title ) - 2 ) {
+			$inner = esc_html( substr( $title, 0, $colon + 1 ) ) . '<span class="wee-post-title__sub" style="display:block;font-size:.55em;line-height:1.8">' . esc_html( substr( $title, $colon + 2 ) ) . '</span>';
+		}
 
 		if ( true === $this->content( $node, 'link' ) ) {
 			$inner = '<a href="' . esc_url( (string) get_permalink( $post ) ) . '">' . $inner . '</a>';

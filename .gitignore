@@ -6,3 +6,17 @@ dist/
 .patch-backups/
 __pycache__
 *.zip
+
+# --- clean push (patch 928) ---
+._*
+*.pyc
+*.bak
+*.orig
+*.rej
+*.tmp
+*.log
+.phpunit.cache/
+.env
+.idea/
+.vscode/
+*.swp

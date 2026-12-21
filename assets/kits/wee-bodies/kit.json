@@ -1,0 +1,3059 @@
+{
+ "slug": "wee-bodies",
+ "title": "Wee Bodies",
+ "category": "Body templates",
+ "description": "Neutral, token-driven body templates: single post, archive, search results, 404, a post card for loops, and sign-in, register and reset pages. Sample posts with generated pictures are included. Header and footer are left alone.",
+ "tokens": {
+  "colors": [
+   {
+    "slug": "bg",
+    "name": "Background",
+    "value": "#ffffff",
+    "dark": "#0f1115"
+   },
+   {
+    "slug": "surface",
+    "name": "Surface",
+    "value": "#f6f7f9",
+    "dark": "#171a20"
+   },
+   {
+    "slug": "text",
+    "name": "Ink",
+    "value": "#101319",
+    "dark": "#f1f3f7"
+   },
+   {
+    "slug": "muted",
+    "name": "Muted",
+    "value": "#5d6573",
+    "dark": "#9aa3b2"
+   },
+   {
+    "slug": "line",
+    "name": "Line",
+    "value": "#e3e6ec",
+    "dark": "#272c36"
+   },
+   {
+    "slug": "primary",
+    "name": "Accent",
+    "value": "#3b6cff",
+    "dark": "#4a78ff"
+   },
+   {
+    "slug": "secondary",
+    "name": "Secondary",
+    "value": "#2447c7",
+    "dark": "#3b6cff"
+   },
+   {
+    "slug": "accent",
+    "name": "Highlight",
+    "value": "#e8505b",
+    "dark": "#ff6a73"
+   },
+   {
+    "slug": "light",
+    "name": "Light",
+    "value": "#ffffff",
+    "dark": "#171a20"
+   }
+  ],
+  "fonts": [
+   {
+    "slug": "heading",
+    "name": "Heading",
+    "stack": "'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif"
+   },
+   {
+    "slug": "body",
+    "name": "Body",
+    "stack": "'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif"
+   },
+   {
+    "slug": "mono",
+    "name": "Mono",
+    "stack": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "key": "sign-in",
+   "title": "Sign in",
+   "front": false,
+   "tree": {
+    "version": 1,
+    "root": [
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "boxed",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "96px",
+         "right": "24px",
+         "bottom": "96px",
+         "left": "24px"
+        },
+        "backgroundColor": "var(--wee-color-bg)"
+       },
+       "mobile": {
+        "padding": {
+         "top": "56px",
+         "right": "20px",
+         "bottom": "56px",
+         "left": "20px"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthTablet": "",
+         "widthMobile": "1_1",
+         "verticalAlign": "start"
+        },
+        "style": {
+         "desktop": {
+          "maxWidth": "560px",
+          "margin": "0 auto"
+         }
+        },
+        "children": [
+         {
+          "type": "heading",
+          "content": {
+           "text": "Welcome back",
+           "level": "1"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-text)",
+            "fontFamily": "var(--wee-font-heading)",
+            "fontSize": "40px",
+            "fontWeight": "700",
+            "textAlign": "center",
+            "letterSpacing": "-0.02em",
+            "lineHeight": "1.1",
+            "margin": "0"
+           },
+           "mobile": {
+            "fontSize": "30px"
+           }
+          }
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "Sign in to continue.",
+           "tag": "p"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-muted)",
+            "fontSize": "17px",
+            "lineHeight": "1.6",
+            "textAlign": "center",
+            "margin": "12px 0 0"
+           },
+           "mobile": {
+            "fontSize": "16px"
+           }
+          }
+         },
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {
+            "padding": {
+             "top": "32px",
+             "right": "0px",
+             "bottom": "0px",
+             "left": "0px"
+            },
+            "maxWidth": "420px",
+            "margin": "0 auto"
+           }
+          },
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthTablet": "",
+             "widthMobile": "1_1",
+             "verticalAlign": "start"
+            },
+            "children": [
+             {
+              "type": "user-login",
+              "content": {
+               "form": "login",
+               "heading": "",
+               "redirect": "",
+               "links": true,
+               "align": "center",
+               "layout": "stacked",
+               "showLabels": true,
+               "showPlaceholders": true,
+               "showRemember": true
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "create-account",
+   "title": "Create account",
+   "front": false,
+   "tree": {
+    "version": 1,
+    "root": [
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "boxed",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "96px",
+         "right": "24px",
+         "bottom": "96px",
+         "left": "24px"
+        },
+        "backgroundColor": "var(--wee-color-bg)"
+       },
+       "mobile": {
+        "padding": {
+         "top": "56px",
+         "right": "20px",
+         "bottom": "56px",
+         "left": "20px"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthTablet": "",
+         "widthMobile": "1_1",
+         "verticalAlign": "start"
+        },
+        "style": {
+         "desktop": {
+          "maxWidth": "560px",
+          "margin": "0 auto"
+         }
+        },
+        "children": [
+         {
+          "type": "heading",
+          "content": {
+           "text": "Create your account",
+           "level": "1"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-text)",
+            "fontFamily": "var(--wee-font-heading)",
+            "fontSize": "40px",
+            "fontWeight": "700",
+            "textAlign": "center",
+            "letterSpacing": "-0.02em",
+            "lineHeight": "1.1",
+            "margin": "0"
+           },
+           "mobile": {
+            "fontSize": "30px"
+           }
+          }
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "It takes a minute.",
+           "tag": "p"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-muted)",
+            "fontSize": "17px",
+            "lineHeight": "1.6",
+            "textAlign": "center",
+            "margin": "12px 0 0"
+           },
+           "mobile": {
+            "fontSize": "16px"
+           }
+          }
+         },
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {
+            "padding": {
+             "top": "32px",
+             "right": "0px",
+             "bottom": "0px",
+             "left": "0px"
+            },
+            "maxWidth": "420px",
+            "margin": "0 auto"
+           }
+          },
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthTablet": "",
+             "widthMobile": "1_1",
+             "verticalAlign": "start"
+            },
+            "children": [
+             {
+              "type": "user-login",
+              "content": {
+               "form": "register",
+               "heading": "",
+               "redirect": "",
+               "links": true,
+               "align": "center",
+               "layout": "stacked",
+               "showLabels": true,
+               "showPlaceholders": true,
+               "showRemember": false
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "reset-password",
+   "title": "Reset password",
+   "front": false,
+   "tree": {
+    "version": 1,
+    "root": [
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "boxed",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "96px",
+         "right": "24px",
+         "bottom": "96px",
+         "left": "24px"
+        },
+        "backgroundColor": "var(--wee-color-bg)"
+       },
+       "mobile": {
+        "padding": {
+         "top": "56px",
+         "right": "20px",
+         "bottom": "56px",
+         "left": "20px"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthTablet": "",
+         "widthMobile": "1_1",
+         "verticalAlign": "start"
+        },
+        "style": {
+         "desktop": {
+          "maxWidth": "560px",
+          "margin": "0 auto"
+         }
+        },
+        "children": [
+         {
+          "type": "heading",
+          "content": {
+           "text": "Reset your password",
+           "level": "1"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-text)",
+            "fontFamily": "var(--wee-font-heading)",
+            "fontSize": "40px",
+            "fontWeight": "700",
+            "textAlign": "center",
+            "letterSpacing": "-0.02em",
+            "lineHeight": "1.1",
+            "margin": "0"
+           },
+           "mobile": {
+            "fontSize": "30px"
+           }
+          }
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "We will email you a link.",
+           "tag": "p"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-muted)",
+            "fontSize": "17px",
+            "lineHeight": "1.6",
+            "textAlign": "center",
+            "margin": "12px 0 0"
+           },
+           "mobile": {
+            "fontSize": "16px"
+           }
+          }
+         },
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {
+            "padding": {
+             "top": "32px",
+             "right": "0px",
+             "bottom": "0px",
+             "left": "0px"
+            },
+            "maxWidth": "420px",
+            "margin": "0 auto"
+           }
+          },
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthTablet": "",
+             "widthMobile": "1_1",
+             "verticalAlign": "start"
+            },
+            "children": [
+             {
+              "type": "user-login",
+              "content": {
+               "form": "lost",
+               "heading": "",
+               "redirect": "",
+               "links": true,
+               "align": "center",
+               "layout": "stacked",
+               "showLabels": true,
+               "showPlaceholders": true,
+               "showRemember": false
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "templates": [
+  {
+   "title": "Wee post card",
+   "type": "loop_item",
+   "tree": {
+    "version": 1,
+    "root": [
+     {
+      "type": "container",
+      "content": {
+       "tag": "article",
+       "contentWidth": "full",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "0px",
+         "right": "0px",
+         "bottom": "0px",
+         "left": "0px"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthTablet": "",
+         "widthMobile": "1_1",
+         "verticalAlign": "start"
+        },
+        "children": [
+         {
+          "type": "featured-image",
+          "content": {
+           "size": "large",
+           "link": true
+          },
+          "style": {
+           "desktop": {
+            "borderRadius": "12px",
+            "overflow": "hidden"
+           }
+          }
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "Category",
+           "tag": "p"
+          },
+          "style": {
+           "desktop": {
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "letterSpacing": "0.1em",
+            "textTransform": "uppercase",
+            "color": "var(--wee-color-primary)",
+            "margin": "16px 0 0"
+           }
+          },
+          "advanced": {
+           "dynamic": {
+            "html": {
+             "tag": "post_terms",
+             "args": {
+              "taxonomy": "category"
+             }
+            }
+           }
+          }
+         },
+         {
+          "type": "post-title",
+          "content": {
+           "tag": "h3",
+           "link": true
+          },
+          "style": {
+           "desktop": {
+            "fontSize": "22px",
+            "lineHeight": "1.25",
+            "fontWeight": "700",
+            "margin": "8px 0 0",
+            "color": "var(--wee-color-text)"
+           }
+          }
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "Excerpt",
+           "tag": "p"
+          },
+          "style": {
+           "desktop": {
+            "fontSize": "16px",
+            "lineHeight": "1.6",
+            "color": "var(--wee-color-muted)",
+            "margin": "10px 0 0"
+           }
+          },
+          "advanced": {
+           "dynamic": {
+            "html": {
+             "tag": "post_excerpt"
+            }
+           }
+          }
+         },
+         {
+          "type": "post-meta",
+          "content": {
+           "author": false,
+           "date": true,
+           "modified": false,
+           "categories": false,
+           "comments": false,
+           "dateFormat": "",
+           "separator": " · "
+          },
+          "style": {
+           "desktop": {
+            "fontSize": "13px",
+            "color": "var(--wee-color-muted)",
+            "margin": "12px 0 0"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Wee single post",
+   "type": "single",
+   "conditions": [
+    {
+     "mode": "include",
+     "type": "post_type",
+     "value": "post"
+    }
+   ],
+   "tree": {
+    "version": 1,
+    "root": [
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "boxed",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "64px",
+         "right": "24px",
+         "bottom": "64px",
+         "left": "24px"
+        },
+        "backgroundColor": "var(--wee-color-bg)"
+       },
+       "mobile": {
+        "padding": {
+         "top": "40px",
+         "right": "20px",
+         "bottom": "40px",
+         "left": "20px"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthTablet": "",
+         "widthMobile": "1_1",
+         "verticalAlign": "start"
+        },
+        "style": {
+         "desktop": {
+          "maxWidth": "880px",
+          "margin": "0 auto"
+         }
+        },
+        "children": [
+         {
+          "type": "breadcrumbs",
+          "content": {
+           "separator": "/",
+           "home": "Home",
+           "current": true
+          },
+          "style": {
+           "desktop": {
+            "fontSize": "14px",
+            "color": "var(--wee-color-muted)"
+           }
+          }
+         },
+         {
+          "type": "post-title",
+          "content": {
+           "tag": "h1",
+           "link": false
+          },
+          "style": {
+           "desktop": {
+            "fontSize": "48px",
+            "lineHeight": "1.1",
+            "fontWeight": "700",
+            "letterSpacing": "-0.02em",
+            "margin": "20px 0 0",
+            "color": "var(--wee-color-text)"
+           },
+           "mobile": {
+            "fontSize": "32px"
+           }
+          }
+         },
+         {
+          "type": "post-meta",
+          "content": {
+           "author": true,
+           "date": true,
+           "modified": false,
+           "categories": true,
+           "comments": false,
+           "dateFormat": "",
+           "separator": " · "
+          },
+          "style": {
+           "desktop": {
+            "fontSize": "14px",
+            "color": "var(--wee-color-muted)",
+            "margin": "16px 0 0"
+           }
+          }
+         },
+         {
+          "type": "featured-image",
+          "content": {
+           "size": "full",
+           "link": false
+          },
+          "style": {
+           "desktop": {
+            "borderRadius": "16px",
+            "overflow": "hidden",
+            "margin": "32px 0 0"
+           }
+          }
+         },
+         {
+          "type": "post-content",
+          "content": {},
+          "style": {
+           "desktop": {
+            "fontSize": "18px",
+            "lineHeight": "1.75",
+            "color": "var(--wee-color-text)",
+            "margin": "32px 0 0"
+           }
+          }
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "Tags",
+           "tag": "p"
+          },
+          "style": {
+           "desktop": {
+            "fontSize": "14px",
+            "color": "var(--wee-color-muted)",
+            "margin": "32px 0 0"
+           }
+          },
+          "advanced": {
+           "dynamic": {
+            "html": {
+             "tag": "post_terms",
+             "args": {
+              "taxonomy": "post_tag"
+             }
+            }
+           }
+          }
+         },
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {
+            "padding": {
+             "top": "24px",
+             "right": "0px",
+             "bottom": "0px",
+             "left": "0px"
+            }
+           }
+          },
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthTablet": "",
+             "widthMobile": "1_1",
+             "verticalAlign": "start"
+            },
+            "children": [
+             {
+              "type": "share-buttons",
+              "content": {
+               "x": true,
+               "facebook": true,
+               "linkedin": true,
+               "reddit": false,
+               "bluesky": false,
+               "email": true,
+               "copy": true,
+               "layout": "pills",
+               "label": "Share"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "boxed",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "72px",
+         "right": "24px",
+         "bottom": "72px",
+         "left": "24px"
+        },
+        "backgroundColor": "var(--wee-color-surface)"
+       },
+       "mobile": {
+        "padding": {
+         "top": "48px",
+         "right": "20px",
+         "bottom": "48px",
+         "left": "20px"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthTablet": "",
+         "widthMobile": "1_1",
+         "verticalAlign": "start"
+        },
+        "children": [
+         {
+          "type": "heading",
+          "content": {
+           "text": "Keep reading",
+           "level": "2"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-text)",
+            "fontFamily": "var(--wee-font-heading)",
+            "fontSize": "32px",
+            "fontWeight": "700",
+            "textAlign": "left",
+            "letterSpacing": "-0.02em",
+            "lineHeight": "1.1",
+            "margin": "0 0 28px"
+           },
+           "mobile": {
+            "fontSize": "26px"
+           }
+          }
+         },
+         {
+          "type": "loop-grid",
+          "content": {
+           "source": "custom",
+           "template": "kit:Wee post card",
+           "postType": "post",
+           "number": 3,
+           "offset": 0,
+           "orderby": "date",
+           "order": "DESC",
+           "columns": 3,
+           "gap": 28,
+           "lines": false,
+           "paginate": false,
+           "empty": "Nothing to show yet."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Wee archive",
+   "type": "archive",
+   "conditions": [
+    {
+     "mode": "include",
+     "type": "archive"
+    },
+    {
+     "mode": "include",
+     "type": "blog"
+    }
+   ],
+   "tree": {
+    "version": 1,
+    "root": [
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "boxed",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "72px",
+         "right": "24px",
+         "bottom": "72px",
+         "left": "24px"
+        },
+        "backgroundColor": "var(--wee-color-surface)"
+       },
+       "mobile": {
+        "padding": {
+         "top": "44px",
+         "right": "20px",
+         "bottom": "44px",
+         "left": "20px"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthTablet": "",
+         "widthMobile": "1_1",
+         "verticalAlign": "start"
+        },
+        "children": [
+         {
+          "type": "breadcrumbs",
+          "content": {
+           "separator": "/",
+           "home": "Home",
+           "current": true
+          },
+          "style": {
+           "desktop": {
+            "fontSize": "14px",
+            "color": "var(--wee-color-muted)"
+           }
+          }
+         },
+         {
+          "type": "archive-title",
+          "content": {
+           "tag": "h1",
+           "prefix": true
+          },
+          "style": {
+           "desktop": {
+            "fontSize": "44px",
+            "fontWeight": "700",
+            "letterSpacing": "-0.02em",
+            "margin": "16px 0 0",
+            "color": "var(--wee-color-text)"
+           },
+           "mobile": {
+            "fontSize": "30px"
+           }
+          }
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "Fresh writing, in one place.",
+           "tag": "p"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-muted)",
+            "fontSize": "18px",
+            "lineHeight": "1.6",
+            "textAlign": "left",
+            "margin": "12px 0 0"
+           },
+           "mobile": {
+            "fontSize": "16px"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "boxed",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "64px",
+         "right": "24px",
+         "bottom": "64px",
+         "left": "24px"
+        },
+        "backgroundColor": "var(--wee-color-bg)"
+       },
+       "mobile": {
+        "padding": {
+         "top": "40px",
+         "right": "20px",
+         "bottom": "40px",
+         "left": "20px"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthTablet": "",
+         "widthMobile": "1_1",
+         "verticalAlign": "start"
+        },
+        "children": [
+         {
+          "type": "loop-grid",
+          "content": {
+           "source": "current",
+           "template": "kit:Wee post card",
+           "postType": "post",
+           "number": 9,
+           "offset": 0,
+           "orderby": "date",
+           "order": "DESC",
+           "columns": 3,
+           "gap": 28,
+           "lines": false,
+           "paginate": true,
+           "empty": "No posts here yet."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Wee search results",
+   "type": "search",
+   "conditions": [
+    {
+     "mode": "include",
+     "type": "search"
+    }
+   ],
+   "tree": {
+    "version": 1,
+    "root": [
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "boxed",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "64px",
+         "right": "24px",
+         "bottom": "64px",
+         "left": "24px"
+        },
+        "backgroundColor": "var(--wee-color-surface)"
+       },
+       "mobile": {
+        "padding": {
+         "top": "40px",
+         "right": "20px",
+         "bottom": "40px",
+         "left": "20px"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthTablet": "",
+         "widthMobile": "1_1",
+         "verticalAlign": "start"
+        },
+        "children": [
+         {
+          "type": "breadcrumbs",
+          "content": {
+           "separator": "/",
+           "home": "Home",
+           "current": true
+          },
+          "style": {
+           "desktop": {
+            "fontSize": "14px",
+            "color": "var(--wee-color-muted)"
+           }
+          }
+         },
+         {
+          "type": "archive-title",
+          "content": {
+           "tag": "h1",
+           "prefix": true
+          },
+          "style": {
+           "desktop": {
+            "fontSize": "40px",
+            "fontWeight": "700",
+            "letterSpacing": "-0.02em",
+            "margin": "16px 0 0",
+            "color": "var(--wee-color-text)"
+           },
+           "mobile": {
+            "fontSize": "28px"
+           }
+          }
+         },
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {
+            "padding": {
+             "top": "24px",
+             "right": "0px",
+             "bottom": "0px",
+             "left": "0px"
+            },
+            "maxWidth": "560px"
+           }
+          },
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthTablet": "",
+             "widthMobile": "1_1",
+             "verticalAlign": "start"
+            },
+            "children": [
+             {
+              "type": "search",
+              "content": {
+               "placeholder": "Search the site",
+               "buttonText": "Search",
+               "postType": ""
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "boxed",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "56px",
+         "right": "24px",
+         "bottom": "56px",
+         "left": "24px"
+        },
+        "backgroundColor": "var(--wee-color-bg)"
+       },
+       "mobile": {
+        "padding": {
+         "top": "36px",
+         "right": "20px",
+         "bottom": "36px",
+         "left": "20px"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthTablet": "",
+         "widthMobile": "1_1",
+         "verticalAlign": "start"
+        },
+        "children": [
+         {
+          "type": "loop-grid",
+          "content": {
+           "source": "current",
+           "template": "kit:Wee post card",
+           "postType": "post",
+           "number": 9,
+           "offset": 0,
+           "orderby": "date",
+           "order": "DESC",
+           "columns": 3,
+           "gap": 28,
+           "lines": false,
+           "paginate": true,
+           "empty": "Nothing matched your search. Try different words."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Wee 404",
+   "type": "error_404",
+   "conditions": [
+    {
+     "mode": "include",
+     "type": "not_found"
+    }
+   ],
+   "tree": {
+    "version": 1,
+    "root": [
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "boxed",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "120px",
+         "right": "24px",
+         "bottom": "120px",
+         "left": "24px"
+        },
+        "backgroundColor": "var(--wee-color-bg)"
+       },
+       "mobile": {
+        "padding": {
+         "top": "72px",
+         "right": "20px",
+         "bottom": "72px",
+         "left": "20px"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthTablet": "",
+         "widthMobile": "1_1",
+         "verticalAlign": "start"
+        },
+        "style": {
+         "desktop": {
+          "maxWidth": "760px",
+          "margin": "0 auto"
+         }
+        },
+        "children": [
+         {
+          "type": "heading",
+          "content": {
+           "text": "404",
+           "level": "1"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-primary)",
+            "fontFamily": "var(--wee-font-heading)",
+            "fontSize": "140px",
+            "fontWeight": "800",
+            "textAlign": "center",
+            "letterSpacing": "-0.04em",
+            "lineHeight": "1.1",
+            "margin": "0"
+           },
+           "mobile": {
+            "fontSize": "84px"
+           }
+          }
+         },
+         {
+          "type": "heading",
+          "content": {
+           "text": "This page wandered off",
+           "level": "2"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-text)",
+            "fontFamily": "var(--wee-font-heading)",
+            "fontSize": "36px",
+            "fontWeight": "700",
+            "textAlign": "center",
+            "letterSpacing": "-0.02em",
+            "lineHeight": "1.1",
+            "margin": "8px 0 0"
+           },
+           "mobile": {
+            "fontSize": "26px"
+           }
+          }
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "The link may be old, or the page has moved. Search for it, or head back home.",
+           "tag": "p"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-muted)",
+            "fontSize": "18px",
+            "lineHeight": "1.6",
+            "textAlign": "center",
+            "margin": "16px auto 0",
+            "maxWidth": "520px"
+           },
+           "mobile": {
+            "fontSize": "16px"
+           }
+          }
+         },
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {
+            "padding": {
+             "top": "28px",
+             "right": "0px",
+             "bottom": "0px",
+             "left": "0px"
+            },
+            "maxWidth": "480px",
+            "margin": "0 auto"
+           }
+          },
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthTablet": "",
+             "widthMobile": "1_1",
+             "verticalAlign": "start"
+            },
+            "children": [
+             {
+              "type": "search",
+              "content": {
+               "placeholder": "Search the site",
+               "buttonText": "Search",
+               "postType": ""
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {
+            "padding": {
+             "top": "24px",
+             "right": "0px",
+             "bottom": "0px",
+             "left": "0px"
+            }
+           }
+          },
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthTablet": "",
+             "widthMobile": "1_1",
+             "verticalAlign": "start"
+            },
+            "style": {
+             "desktop": {
+              "display": "flex",
+              "flexDirection": "row",
+              "flexWrap": "wrap",
+              "alignItems": "center",
+              "justifyContent": "center",
+              "gap": "12px"
+             }
+            },
+            "children": [
+             {
+              "type": "button",
+              "content": {
+               "text": "Back to home",
+               "url": "/"
+              },
+              "style": {
+               "desktop": {
+                "padding": {
+                 "top": "14px",
+                 "right": "28px",
+                 "bottom": "14px",
+                 "left": "28px"
+                },
+                "borderRadius": "8px",
+                "fontWeight": "600",
+                "fontSize": "16px",
+                "display": "inline-flex",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "backgroundColor": "var(--wee-color-primary)",
+                "color": "var(--wee-color-bg)",
+                "borderWidth": "1px",
+                "borderStyle": "solid",
+                "borderColor": "transparent"
+               },
+               "hover": {
+                "filter": "brightness(1.1)"
+               }
+              }
+             },
+             {
+              "type": "button",
+              "content": {
+               "text": "Browse the blog",
+               "url": "/blog/"
+              },
+              "style": {
+               "desktop": {
+                "padding": {
+                 "top": "14px",
+                 "right": "28px",
+                 "bottom": "14px",
+                 "left": "28px"
+                },
+                "borderRadius": "8px",
+                "fontWeight": "600",
+                "fontSize": "16px",
+                "display": "inline-flex",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "backgroundColor": "transparent",
+                "color": "var(--wee-color-text)",
+                "borderWidth": "1px",
+                "borderStyle": "solid",
+                "borderColor": "var(--wee-color-line)"
+               },
+               "hover": {
+                "backgroundColor": "var(--wee-color-surface)"
+               }
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "sections": [
+  {
+   "key": "single-post",
+   "title": "Single post body",
+   "tree": {
+    "version": 1,
+    "root": [
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "boxed",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "64px",
+         "right": "24px",
+         "bottom": "64px",
+         "left": "24px"
+        },
+        "backgroundColor": "var(--wee-color-bg)"
+       },
+       "mobile": {
+        "padding": {
+         "top": "40px",
+         "right": "20px",
+         "bottom": "40px",
+         "left": "20px"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthTablet": "",
+         "widthMobile": "1_1",
+         "verticalAlign": "start"
+        },
+        "style": {
+         "desktop": {
+          "maxWidth": "880px",
+          "margin": "0 auto"
+         }
+        },
+        "children": [
+         {
+          "type": "breadcrumbs",
+          "content": {
+           "separator": "/",
+           "home": "Home",
+           "current": true
+          },
+          "style": {
+           "desktop": {
+            "fontSize": "14px",
+            "color": "var(--wee-color-muted)"
+           }
+          }
+         },
+         {
+          "type": "post-title",
+          "content": {
+           "tag": "h1",
+           "link": false
+          },
+          "style": {
+           "desktop": {
+            "fontSize": "48px",
+            "lineHeight": "1.1",
+            "fontWeight": "700",
+            "letterSpacing": "-0.02em",
+            "margin": "20px 0 0",
+            "color": "var(--wee-color-text)"
+           },
+           "mobile": {
+            "fontSize": "32px"
+           }
+          }
+         },
+         {
+          "type": "post-meta",
+          "content": {
+           "author": true,
+           "date": true,
+           "modified": false,
+           "categories": true,
+           "comments": false,
+           "dateFormat": "",
+           "separator": " · "
+          },
+          "style": {
+           "desktop": {
+            "fontSize": "14px",
+            "color": "var(--wee-color-muted)",
+            "margin": "16px 0 0"
+           }
+          }
+         },
+         {
+          "type": "featured-image",
+          "content": {
+           "size": "full",
+           "link": false
+          },
+          "style": {
+           "desktop": {
+            "borderRadius": "16px",
+            "overflow": "hidden",
+            "margin": "32px 0 0"
+           }
+          }
+         },
+         {
+          "type": "post-content",
+          "content": {},
+          "style": {
+           "desktop": {
+            "fontSize": "18px",
+            "lineHeight": "1.75",
+            "color": "var(--wee-color-text)",
+            "margin": "32px 0 0"
+           }
+          }
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "Tags",
+           "tag": "p"
+          },
+          "style": {
+           "desktop": {
+            "fontSize": "14px",
+            "color": "var(--wee-color-muted)",
+            "margin": "32px 0 0"
+           }
+          },
+          "advanced": {
+           "dynamic": {
+            "html": {
+             "tag": "post_terms",
+             "args": {
+              "taxonomy": "post_tag"
+             }
+            }
+           }
+          }
+         },
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {
+            "padding": {
+             "top": "24px",
+             "right": "0px",
+             "bottom": "0px",
+             "left": "0px"
+            }
+           }
+          },
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthTablet": "",
+             "widthMobile": "1_1",
+             "verticalAlign": "start"
+            },
+            "children": [
+             {
+              "type": "share-buttons",
+              "content": {
+               "x": true,
+               "facebook": true,
+               "linkedin": true,
+               "reddit": false,
+               "bluesky": false,
+               "email": true,
+               "copy": true,
+               "layout": "pills",
+               "label": "Share"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "boxed",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "72px",
+         "right": "24px",
+         "bottom": "72px",
+         "left": "24px"
+        },
+        "backgroundColor": "var(--wee-color-surface)"
+       },
+       "mobile": {
+        "padding": {
+         "top": "48px",
+         "right": "20px",
+         "bottom": "48px",
+         "left": "20px"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthTablet": "",
+         "widthMobile": "1_1",
+         "verticalAlign": "start"
+        },
+        "children": [
+         {
+          "type": "heading",
+          "content": {
+           "text": "Keep reading",
+           "level": "2"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-text)",
+            "fontFamily": "var(--wee-font-heading)",
+            "fontSize": "32px",
+            "fontWeight": "700",
+            "textAlign": "left",
+            "letterSpacing": "-0.02em",
+            "lineHeight": "1.1",
+            "margin": "0 0 28px"
+           },
+           "mobile": {
+            "fontSize": "26px"
+           }
+          }
+         },
+         {
+          "type": "loop-grid",
+          "content": {
+           "source": "custom",
+           "template": "kit:Wee post card",
+           "postType": "post",
+           "number": 3,
+           "offset": 0,
+           "orderby": "date",
+           "order": "DESC",
+           "columns": 3,
+           "gap": 28,
+           "lines": false,
+           "paginate": false,
+           "empty": "Nothing to show yet."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "archive-grid",
+   "title": "Archive: heading and grid",
+   "tree": {
+    "version": 1,
+    "root": [
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "boxed",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "72px",
+         "right": "24px",
+         "bottom": "72px",
+         "left": "24px"
+        },
+        "backgroundColor": "var(--wee-color-surface)"
+       },
+       "mobile": {
+        "padding": {
+         "top": "44px",
+         "right": "20px",
+         "bottom": "44px",
+         "left": "20px"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthTablet": "",
+         "widthMobile": "1_1",
+         "verticalAlign": "start"
+        },
+        "children": [
+         {
+          "type": "breadcrumbs",
+          "content": {
+           "separator": "/",
+           "home": "Home",
+           "current": true
+          },
+          "style": {
+           "desktop": {
+            "fontSize": "14px",
+            "color": "var(--wee-color-muted)"
+           }
+          }
+         },
+         {
+          "type": "archive-title",
+          "content": {
+           "tag": "h1",
+           "prefix": true
+          },
+          "style": {
+           "desktop": {
+            "fontSize": "44px",
+            "fontWeight": "700",
+            "letterSpacing": "-0.02em",
+            "margin": "16px 0 0",
+            "color": "var(--wee-color-text)"
+           },
+           "mobile": {
+            "fontSize": "30px"
+           }
+          }
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "Fresh writing, in one place.",
+           "tag": "p"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-muted)",
+            "fontSize": "18px",
+            "lineHeight": "1.6",
+            "textAlign": "left",
+            "margin": "12px 0 0"
+           },
+           "mobile": {
+            "fontSize": "16px"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "boxed",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "64px",
+         "right": "24px",
+         "bottom": "64px",
+         "left": "24px"
+        },
+        "backgroundColor": "var(--wee-color-bg)"
+       },
+       "mobile": {
+        "padding": {
+         "top": "40px",
+         "right": "20px",
+         "bottom": "40px",
+         "left": "20px"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthTablet": "",
+         "widthMobile": "1_1",
+         "verticalAlign": "start"
+        },
+        "children": [
+         {
+          "type": "loop-grid",
+          "content": {
+           "source": "current",
+           "template": "kit:Wee post card",
+           "postType": "post",
+           "number": 9,
+           "offset": 0,
+           "orderby": "date",
+           "order": "DESC",
+           "columns": 3,
+           "gap": 28,
+           "lines": false,
+           "paginate": true,
+           "empty": "No posts here yet."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "search-results",
+   "title": "Search results",
+   "tree": {
+    "version": 1,
+    "root": [
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "boxed",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "64px",
+         "right": "24px",
+         "bottom": "64px",
+         "left": "24px"
+        },
+        "backgroundColor": "var(--wee-color-surface)"
+       },
+       "mobile": {
+        "padding": {
+         "top": "40px",
+         "right": "20px",
+         "bottom": "40px",
+         "left": "20px"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthTablet": "",
+         "widthMobile": "1_1",
+         "verticalAlign": "start"
+        },
+        "children": [
+         {
+          "type": "breadcrumbs",
+          "content": {
+           "separator": "/",
+           "home": "Home",
+           "current": true
+          },
+          "style": {
+           "desktop": {
+            "fontSize": "14px",
+            "color": "var(--wee-color-muted)"
+           }
+          }
+         },
+         {
+          "type": "archive-title",
+          "content": {
+           "tag": "h1",
+           "prefix": true
+          },
+          "style": {
+           "desktop": {
+            "fontSize": "40px",
+            "fontWeight": "700",
+            "letterSpacing": "-0.02em",
+            "margin": "16px 0 0",
+            "color": "var(--wee-color-text)"
+           },
+           "mobile": {
+            "fontSize": "28px"
+           }
+          }
+         },
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {
+            "padding": {
+             "top": "24px",
+             "right": "0px",
+             "bottom": "0px",
+             "left": "0px"
+            },
+            "maxWidth": "560px"
+           }
+          },
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthTablet": "",
+             "widthMobile": "1_1",
+             "verticalAlign": "start"
+            },
+            "children": [
+             {
+              "type": "search",
+              "content": {
+               "placeholder": "Search the site",
+               "buttonText": "Search",
+               "postType": ""
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "boxed",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "56px",
+         "right": "24px",
+         "bottom": "56px",
+         "left": "24px"
+        },
+        "backgroundColor": "var(--wee-color-bg)"
+       },
+       "mobile": {
+        "padding": {
+         "top": "36px",
+         "right": "20px",
+         "bottom": "36px",
+         "left": "20px"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthTablet": "",
+         "widthMobile": "1_1",
+         "verticalAlign": "start"
+        },
+        "children": [
+         {
+          "type": "loop-grid",
+          "content": {
+           "source": "current",
+           "template": "kit:Wee post card",
+           "postType": "post",
+           "number": 9,
+           "offset": 0,
+           "orderby": "date",
+           "order": "DESC",
+           "columns": 3,
+           "gap": 28,
+           "lines": false,
+           "paginate": true,
+           "empty": "Nothing matched your search. Try different words."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "error-404",
+   "title": "404 body",
+   "tree": {
+    "version": 1,
+    "root": [
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "boxed",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "120px",
+         "right": "24px",
+         "bottom": "120px",
+         "left": "24px"
+        },
+        "backgroundColor": "var(--wee-color-bg)"
+       },
+       "mobile": {
+        "padding": {
+         "top": "72px",
+         "right": "20px",
+         "bottom": "72px",
+         "left": "20px"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthTablet": "",
+         "widthMobile": "1_1",
+         "verticalAlign": "start"
+        },
+        "style": {
+         "desktop": {
+          "maxWidth": "760px",
+          "margin": "0 auto"
+         }
+        },
+        "children": [
+         {
+          "type": "heading",
+          "content": {
+           "text": "404",
+           "level": "1"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-primary)",
+            "fontFamily": "var(--wee-font-heading)",
+            "fontSize": "140px",
+            "fontWeight": "800",
+            "textAlign": "center",
+            "letterSpacing": "-0.04em",
+            "lineHeight": "1.1",
+            "margin": "0"
+           },
+           "mobile": {
+            "fontSize": "84px"
+           }
+          }
+         },
+         {
+          "type": "heading",
+          "content": {
+           "text": "This page wandered off",
+           "level": "2"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-text)",
+            "fontFamily": "var(--wee-font-heading)",
+            "fontSize": "36px",
+            "fontWeight": "700",
+            "textAlign": "center",
+            "letterSpacing": "-0.02em",
+            "lineHeight": "1.1",
+            "margin": "8px 0 0"
+           },
+           "mobile": {
+            "fontSize": "26px"
+           }
+          }
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "The link may be old, or the page has moved. Search for it, or head back home.",
+           "tag": "p"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-muted)",
+            "fontSize": "18px",
+            "lineHeight": "1.6",
+            "textAlign": "center",
+            "margin": "16px auto 0",
+            "maxWidth": "520px"
+           },
+           "mobile": {
+            "fontSize": "16px"
+           }
+          }
+         },
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {
+            "padding": {
+             "top": "28px",
+             "right": "0px",
+             "bottom": "0px",
+             "left": "0px"
+            },
+            "maxWidth": "480px",
+            "margin": "0 auto"
+           }
+          },
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthTablet": "",
+             "widthMobile": "1_1",
+             "verticalAlign": "start"
+            },
+            "children": [
+             {
+              "type": "search",
+              "content": {
+               "placeholder": "Search the site",
+               "buttonText": "Search",
+               "postType": ""
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {
+            "padding": {
+             "top": "24px",
+             "right": "0px",
+             "bottom": "0px",
+             "left": "0px"
+            }
+           }
+          },
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthTablet": "",
+             "widthMobile": "1_1",
+             "verticalAlign": "start"
+            },
+            "style": {
+             "desktop": {
+              "display": "flex",
+              "flexDirection": "row",
+              "flexWrap": "wrap",
+              "alignItems": "center",
+              "justifyContent": "center",
+              "gap": "12px"
+             }
+            },
+            "children": [
+             {
+              "type": "button",
+              "content": {
+               "text": "Back to home",
+               "url": "/"
+              },
+              "style": {
+               "desktop": {
+                "padding": {
+                 "top": "14px",
+                 "right": "28px",
+                 "bottom": "14px",
+                 "left": "28px"
+                },
+                "borderRadius": "8px",
+                "fontWeight": "600",
+                "fontSize": "16px",
+                "display": "inline-flex",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "backgroundColor": "var(--wee-color-primary)",
+                "color": "var(--wee-color-bg)",
+                "borderWidth": "1px",
+                "borderStyle": "solid",
+                "borderColor": "transparent"
+               },
+               "hover": {
+                "filter": "brightness(1.1)"
+               }
+              }
+             },
+             {
+              "type": "button",
+              "content": {
+               "text": "Browse the blog",
+               "url": "/blog/"
+              },
+              "style": {
+               "desktop": {
+                "padding": {
+                 "top": "14px",
+                 "right": "28px",
+                 "bottom": "14px",
+                 "left": "28px"
+                },
+                "borderRadius": "8px",
+                "fontWeight": "600",
+                "fontSize": "16px",
+                "display": "inline-flex",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "backgroundColor": "transparent",
+                "color": "var(--wee-color-text)",
+                "borderWidth": "1px",
+                "borderStyle": "solid",
+                "borderColor": "var(--wee-color-line)"
+               },
+               "hover": {
+                "backgroundColor": "var(--wee-color-surface)"
+               }
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "account-login",
+   "title": "Account: sign in",
+   "tree": {
+    "version": 1,
+    "root": [
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "boxed",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "96px",
+         "right": "24px",
+         "bottom": "96px",
+         "left": "24px"
+        },
+        "backgroundColor": "var(--wee-color-bg)"
+       },
+       "mobile": {
+        "padding": {
+         "top": "56px",
+         "right": "20px",
+         "bottom": "56px",
+         "left": "20px"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthTablet": "",
+         "widthMobile": "1_1",
+         "verticalAlign": "start"
+        },
+        "style": {
+         "desktop": {
+          "maxWidth": "560px",
+          "margin": "0 auto"
+         }
+        },
+        "children": [
+         {
+          "type": "heading",
+          "content": {
+           "text": "Welcome back",
+           "level": "1"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-text)",
+            "fontFamily": "var(--wee-font-heading)",
+            "fontSize": "40px",
+            "fontWeight": "700",
+            "textAlign": "center",
+            "letterSpacing": "-0.02em",
+            "lineHeight": "1.1",
+            "margin": "0"
+           },
+           "mobile": {
+            "fontSize": "30px"
+           }
+          }
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "Sign in to continue.",
+           "tag": "p"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-muted)",
+            "fontSize": "17px",
+            "lineHeight": "1.6",
+            "textAlign": "center",
+            "margin": "12px 0 0"
+           },
+           "mobile": {
+            "fontSize": "16px"
+           }
+          }
+         },
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {
+            "padding": {
+             "top": "32px",
+             "right": "0px",
+             "bottom": "0px",
+             "left": "0px"
+            },
+            "maxWidth": "420px",
+            "margin": "0 auto"
+           }
+          },
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthTablet": "",
+             "widthMobile": "1_1",
+             "verticalAlign": "start"
+            },
+            "children": [
+             {
+              "type": "user-login",
+              "content": {
+               "form": "login",
+               "heading": "",
+               "redirect": "",
+               "links": true,
+               "align": "center",
+               "layout": "stacked",
+               "showLabels": true,
+               "showPlaceholders": true,
+               "showRemember": true
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "account-register",
+   "title": "Account: create account",
+   "tree": {
+    "version": 1,
+    "root": [
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "boxed",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "96px",
+         "right": "24px",
+         "bottom": "96px",
+         "left": "24px"
+        },
+        "backgroundColor": "var(--wee-color-bg)"
+       },
+       "mobile": {
+        "padding": {
+         "top": "56px",
+         "right": "20px",
+         "bottom": "56px",
+         "left": "20px"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthTablet": "",
+         "widthMobile": "1_1",
+         "verticalAlign": "start"
+        },
+        "style": {
+         "desktop": {
+          "maxWidth": "560px",
+          "margin": "0 auto"
+         }
+        },
+        "children": [
+         {
+          "type": "heading",
+          "content": {
+           "text": "Create your account",
+           "level": "1"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-text)",
+            "fontFamily": "var(--wee-font-heading)",
+            "fontSize": "40px",
+            "fontWeight": "700",
+            "textAlign": "center",
+            "letterSpacing": "-0.02em",
+            "lineHeight": "1.1",
+            "margin": "0"
+           },
+           "mobile": {
+            "fontSize": "30px"
+           }
+          }
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "It takes a minute.",
+           "tag": "p"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-muted)",
+            "fontSize": "17px",
+            "lineHeight": "1.6",
+            "textAlign": "center",
+            "margin": "12px 0 0"
+           },
+           "mobile": {
+            "fontSize": "16px"
+           }
+          }
+         },
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {
+            "padding": {
+             "top": "32px",
+             "right": "0px",
+             "bottom": "0px",
+             "left": "0px"
+            },
+            "maxWidth": "420px",
+            "margin": "0 auto"
+           }
+          },
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthTablet": "",
+             "widthMobile": "1_1",
+             "verticalAlign": "start"
+            },
+            "children": [
+             {
+              "type": "user-login",
+              "content": {
+               "form": "register",
+               "heading": "",
+               "redirect": "",
+               "links": true,
+               "align": "center",
+               "layout": "stacked",
+               "showLabels": true,
+               "showPlaceholders": true,
+               "showRemember": false
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "account-lost",
+   "title": "Account: reset password",
+   "tree": {
+    "version": 1,
+    "root": [
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "boxed",
+       "columnGap": 0,
+       "rowGap": 0
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "96px",
+         "right": "24px",
+         "bottom": "96px",
+         "left": "24px"
+        },
+        "backgroundColor": "var(--wee-color-bg)"
+       },
+       "mobile": {
+        "padding": {
+         "top": "56px",
+         "right": "20px",
+         "bottom": "56px",
+         "left": "20px"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthTablet": "",
+         "widthMobile": "1_1",
+         "verticalAlign": "start"
+        },
+        "style": {
+         "desktop": {
+          "maxWidth": "560px",
+          "margin": "0 auto"
+         }
+        },
+        "children": [
+         {
+          "type": "heading",
+          "content": {
+           "text": "Reset your password",
+           "level": "1"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-text)",
+            "fontFamily": "var(--wee-font-heading)",
+            "fontSize": "40px",
+            "fontWeight": "700",
+            "textAlign": "center",
+            "letterSpacing": "-0.02em",
+            "lineHeight": "1.1",
+            "margin": "0"
+           },
+           "mobile": {
+            "fontSize": "30px"
+           }
+          }
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "We will email you a link.",
+           "tag": "p"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-muted)",
+            "fontSize": "17px",
+            "lineHeight": "1.6",
+            "textAlign": "center",
+            "margin": "12px 0 0"
+           },
+           "mobile": {
+            "fontSize": "16px"
+           }
+          }
+         },
+         {
+          "type": "container",
+          "content": {
+           "tag": "div",
+           "contentWidth": "full",
+           "columnGap": 0,
+           "rowGap": 0
+          },
+          "style": {
+           "desktop": {
+            "padding": {
+             "top": "32px",
+             "right": "0px",
+             "bottom": "0px",
+             "left": "0px"
+            },
+            "maxWidth": "420px",
+            "margin": "0 auto"
+           }
+          },
+          "children": [
+           {
+            "type": "column",
+            "content": {
+             "width": "1_1",
+             "widthTablet": "",
+             "widthMobile": "1_1",
+             "verticalAlign": "start"
+            },
+            "children": [
+             {
+              "type": "user-login",
+              "content": {
+               "form": "lost",
+               "heading": "",
+               "redirect": "",
+               "links": true,
+               "align": "center",
+               "layout": "stacked",
+               "showLabels": true,
+               "showPlaceholders": true,
+               "showRemember": false
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "posts": [
+  {
+   "type": "post",
+   "title": "Designing a calmer homepage",
+   "slug": "wee-sample-1",
+   "excerpt": "A short summary of the post goes here, written in plain words.",
+   "content": "<p>This is sample text. Replace it with your own words. A good post opens with one clear idea and keeps every paragraph short enough to read on a phone.</p><h2>A second heading</h2><p>Use headings to break up the page. Lists help too:</p><ul><li>Keep sentences short.</li><li>Show, do not tell.</li><li>End with a next step.</li></ul><p>That is all for this example post. Edit it, delete it or publish your own.</p>",
+   "order": 0,
+   "thumbnail": {
+    "w": 1200,
+    "h": 800,
+    "color": "#3b6cff",
+    "label": "Designing a calmer homepage",
+    "alt": "Designing a calmer homepage"
+   },
+   "terms": {
+    "category": [
+     "Design"
+    ],
+    "post_tag": [
+     "layout",
+     "ux"
+    ]
+   }
+  },
+  {
+   "type": "post",
+   "title": "Ten habits of fast sites",
+   "slug": "wee-sample-2",
+   "excerpt": "A short summary of the post goes here, written in plain words.",
+   "content": "<p>This is sample text. Replace it with your own words. A good post opens with one clear idea and keeps every paragraph short enough to read on a phone.</p><h2>A second heading</h2><p>Use headings to break up the page. Lists help too:</p><ul><li>Keep sentences short.</li><li>Show, do not tell.</li><li>End with a next step.</li></ul><p>That is all for this example post. Edit it, delete it or publish your own.</p>",
+   "order": 1,
+   "thumbnail": {
+    "w": 1200,
+    "h": 800,
+    "color": "#e8505b",
+    "label": "Ten habits of fast sites",
+    "alt": "Ten habits of fast sites"
+   },
+   "terms": {
+    "category": [
+     "Guides"
+    ],
+    "post_tag": [
+     "speed",
+     "seo"
+    ]
+   }
+  },
+  {
+   "type": "post",
+   "title": "What is new in this release",
+   "slug": "wee-sample-3",
+   "excerpt": "A short summary of the post goes here, written in plain words.",
+   "content": "<p>This is sample text. Replace it with your own words. A good post opens with one clear idea and keeps every paragraph short enough to read on a phone.</p><h2>A second heading</h2><p>Use headings to break up the page. Lists help too:</p><ul><li>Keep sentences short.</li><li>Show, do not tell.</li><li>End with a next step.</li></ul><p>That is all for this example post. Edit it, delete it or publish your own.</p>",
+   "order": 2,
+   "thumbnail": {
+    "w": 1200,
+    "h": 800,
+    "color": "#2fa37a",
+    "label": "What is new in this release",
+    "alt": "What is new in this release"
+   },
+   "terms": {
+    "category": [
+     "News"
+    ],
+    "post_tag": [
+     "release"
+    ]
+   }
+  },
+  {
+   "type": "post",
+   "title": "How we pick our colours",
+   "slug": "wee-sample-4",
+   "excerpt": "A short summary of the post goes here, written in plain words.",
+   "content": "<p>This is sample text. Replace it with your own words. A good post opens with one clear idea and keeps every paragraph short enough to read on a phone.</p><h2>A second heading</h2><p>Use headings to break up the page. Lists help too:</p><ul><li>Keep sentences short.</li><li>Show, do not tell.</li><li>End with a next step.</li></ul><p>That is all for this example post. Edit it, delete it or publish your own.</p>",
+   "order": 3,
+   "thumbnail": {
+    "w": 1200,
+    "h": 800,
+    "color": "#f2a93b",
+    "label": "How we pick our colours",
+    "alt": "How we pick our colours"
+   },
+   "terms": {
+    "category": [
+     "Design"
+    ],
+    "post_tag": [
+     "colour",
+     "tokens"
+    ]
+   }
+  },
+  {
+   "type": "post",
+   "title": "A short guide to white label",
+   "slug": "wee-sample-5",
+   "excerpt": "A short summary of the post goes here, written in plain words.",
+   "content": "<p>This is sample text. Replace it with your own words. A good post opens with one clear idea and keeps every paragraph short enough to read on a phone.</p><h2>A second heading</h2><p>Use headings to break up the page. Lists help too:</p><ul><li>Keep sentences short.</li><li>Show, do not tell.</li><li>End with a next step.</li></ul><p>That is all for this example post. Edit it, delete it or publish your own.</p>",
+   "order": 4,
+   "thumbnail": {
+    "w": 1200,
+    "h": 800,
+    "color": "#7a5af8",
+    "label": "A short guide to white label",
+    "alt": "A short guide to white label"
+   },
+   "terms": {
+    "category": [
+     "Guides"
+    ],
+    "post_tag": [
+     "agency"
+    ]
+   }
+  },
+  {
+   "type": "post",
+   "title": "Behind the scenes of the builder",
+   "slug": "wee-sample-6",
+   "excerpt": "A short summary of the post goes here, written in plain words.",
+   "content": "<p>This is sample text. Replace it with your own words. A good post opens with one clear idea and keeps every paragraph short enough to read on a phone.</p><h2>A second heading</h2><p>Use headings to break up the page. Lists help too:</p><ul><li>Keep sentences short.</li><li>Show, do not tell.</li><li>End with a next step.</li></ul><p>That is all for this example post. Edit it, delete it or publish your own.</p>",
+   "order": 5,
+   "thumbnail": {
+    "w": 1200,
+    "h": 800,
+    "color": "#0ea5b7",
+    "label": "Behind the scenes of the builder",
+    "alt": "Behind the scenes of the builder"
+   },
+   "terms": {
+    "category": [
+     "News"
+    ],
+    "post_tag": [
+     "team",
+     "builder"
+    ]
+   }
+  }
+ ],
+ "menus": [],
+ "options": {}
+}

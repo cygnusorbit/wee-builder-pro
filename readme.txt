@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.1
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,19 @@ Wee-Builder Pro is part of the WeellooW family: WeellooW (theme), Wee-Builder (b
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.4 =
+* Recon to kit: converts a captured page into a kit built only from Wee-Builder elements (recon-to-kit ability), with tablet and mobile styles.
+* Recon: correct column widths with row gaps, tick-plus-text rows, sideways sliders, hoisted list gaps and margins, and images that keep their size and ratio per width.
+
+= 1.0.3 =
+* Kit switcher: several kits can be imported side by side; one is live, the others are parked as drafts. New ability switch-kit and an inactive option on import-kit.
+* Templates screen: Live badge and a Live kit toggle on every imported kit, plus Keep the current kit live on import.
+* Pop kit: home slider built from builder settings (no custom classes), review cards wrap on narrow widths.
+
+= 1.0.2 =
+* Pop starter kit rebuilt from Wee-Builder elements only: every value is editable in the builder.
+* Kit icons use the new solid and duotone variants.
 
 = 1.0.1 =
 * Builder elements wiring

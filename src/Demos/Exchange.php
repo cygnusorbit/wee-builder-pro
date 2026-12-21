@@ -2,7 +2,7 @@
 /**
  * Kit exchange: export this site's design as a kit JSON file and import a
  * kit file from another site. Imported kits are kept in an option and appear
- * next to the bundled kits on the Websites page.
+ * next to the bundled kits on the Templates page.
  *
  * @package WeeBuilderPro
  */
@@ -35,17 +35,18 @@ final class Exchange {
 	/**
 	 * This site's builder pages, templates and tokens as a kit.
 	 *
-	 * @param string $title Kit title ('' = site name).
+	 * @param string   $title    Kit title ('' = site name).
+	 * @param string[] $statuses Page statuses to include (wee-patch-429; default published only).
 	 * @return array<string,mixed>
 	 */
-	public static function export( string $title ): array {
+	public static function export( string $title, array $statuses = array( 'publish' ) ): array {
 		$title = trim( sanitize_text_field( $title ) );
 		$title = '' !== $title ? $title : ( '' !== (string) get_bloginfo( 'name' ) ? (string) get_bloginfo( 'name' ) : 'My kit' );
 		$front = (int) get_option( 'page_on_front' );
 		$pages = array();
 		$used  = array();
 
-		foreach ( get_posts( array( 'post_type' => 'page', 'post_status' => 'publish', 'numberposts' => self::MAX_ITEMS, 'orderby' => 'menu_order title', 'order' => 'ASC' ) ) as $post ) {
+		foreach ( get_posts( array( 'post_type' => 'page', 'post_status' => $statuses, 'numberposts' => self::MAX_ITEMS, 'orderby' => 'menu_order title', 'order' => 'ASC' ) ) as $post ) {
 			if ( ! Document::is_enabled( (int) $post->ID ) ) {
 				continue;
 			}

@@ -3,7 +3,7 @@
  * Design kits: complete site designs shipped as JSON in assets/kits/<slug>/kit.json.
  *
  * A kit carries design tokens (colours incl. dark values, fonts, sizes), page
- * and header / footer templates, and reusable sections. The Websites page
+ * and header / footer templates, and reusable sections. The Templates page
  * imports a whole kit or one page; the editor's template library lists the
  * kit sections next to the starters. Kits contain neutral placeholder content
  * only.
@@ -52,6 +52,9 @@ final class Kits {
 				'pages'       => isset( $kit['pages'] ) && is_array( $kit['pages'] ) ? array_values( $kit['pages'] ) : array(),
 				'templates'   => isset( $kit['templates'] ) && is_array( $kit['templates'] ) ? array_values( $kit['templates'] ) : array(),
 				'sections'    => isset( $kit['sections'] ) && is_array( $kit['sections'] ) ? array_values( $kit['sections'] ) : array(),
+				'posts'       => isset( $kit['posts'] ) && is_array( $kit['posts'] ) ? array_values( $kit['posts'] ) : array(),
+				'menus'       => isset( $kit['menus'] ) && is_array( $kit['menus'] ) ? array_values( $kit['menus'] ) : array(),
+				'options'     => isset( $kit['options'] ) && is_array( $kit['options'] ) ? $kit['options'] : array(),
 				'needs'       => array(),
 			);
 		}

@@ -13,6 +13,7 @@
 namespace WeeBuilderPro\Dynamic;
 
 use WeeBuilder\Elements\Element;
+use WeeBuilder\Support\RichText;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -50,7 +51,8 @@ final class Binder {
 			$args  = isset( $binding['args'] ) && is_array( $binding['args'] ) ? array_map( 'strval', array_filter( $binding['args'], 'is_scalar' ) ) : array();
 			$value = Tags::resolve( $binding['tag'], $args );
 			$type  = $types[ $key ] ?? 'text';
-			$value = self::coerce( $value, $type );
+			$markup = true === ( Tags::all()[ $binding['tag'] ]['markup'] ?? false ) && 'richtext' === $type && is_string( $value ) && '' !== $value;
+			$value  = $markup ? RichText::kses( $value ) : self::coerce( $value, $type );
 
 			if ( null === $value ) {
 				if ( true === $editor_mode ) {
@@ -122,6 +124,12 @@ final class Binder {
 
 		if ( 'url' === $type ) {
 			return esc_url_raw( $value );
+		}
+
+		if ( 'link' === $type ) {
+			$url = esc_url_raw( $value );
+
+			return '' === $url ? null : array( 'url' => $url, 'target' => '', 'rel' => '' );
 		}
 
 		if ( 'richtext' === $type ) {

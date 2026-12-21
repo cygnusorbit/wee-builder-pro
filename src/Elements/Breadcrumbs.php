@@ -129,6 +129,6 @@ final class Breadcrumbs extends ThemeElement {
 			$items[] = '<li class="wee-breadcrumbs__item">' . $inner . ( $i < $last ? '<span class="wee-breadcrumbs__sep" aria-hidden="true">' . esc_html( $separator ) . '</span>' : '' ) . '</li>';
 		}
 
-		return '<nav class="wee-breadcrumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'wee-builder-pro' ) . '"><ol class="wee-breadcrumbs__list">' . implode( '', $items ) . '</ol></nav>';
+		return self::base_css() . '<nav class="wee-breadcrumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'wee-builder-pro' ) . '"><ol class="wee-breadcrumbs__list">' . implode( '', $items ) . '</ol></nav>';
 	}
 }

@@ -210,7 +210,7 @@ class DynamicTest extends WP_UnitTestCase {
 			''
 		);
 
-		$this->assertStringContainsString( 'repeat(2,', $html );
+		$this->assertStringContainsString( '--wee-cols:2', $html );
 		$this->assertSame( 2, substr_count( $html, 'class="wee-loop-item"' ) );
 		$this->assertLessThan( strpos( $html, 'Beta' ), strpos( $html, 'Alpha' ) );
 	}
@@ -224,7 +224,7 @@ class DynamicTest extends WP_UnitTestCase {
 		self::factory()->post->create( array( 'post_title' => 'Solo' ) );
 		$card = $el->render( array( 'id' => 'n_g', 'type' => 'loop-grid', 'content' => array( 'columns' => 99, 'number' => 1 ) ), '' );
 		$this->assertStringContainsString( 'wee-loop-card', $card );
-		$this->assertStringContainsString( 'repeat(6,', $card );
+		$this->assertStringContainsString( 'wee-loop-grid--dense', $card );
 	}
 
 	public function test_loop_grid_current_uses_the_main_query(): void {

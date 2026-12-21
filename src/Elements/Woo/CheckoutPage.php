@@ -25,7 +25,9 @@ final class CheckoutPage extends WooElement {
 	}
 
 	public function schema(): array {
-		return array();
+		return array(
+			array( 'key' => 'useBlocks', 'label' => __( 'Use block version', 'wee-builder-pro' ), 'type' => 'toggle', 'default' => false ),
+		);
 	}
 
 	public function render( array $node, string $children_html ): string {
@@ -35,7 +37,13 @@ final class CheckoutPage extends WooElement {
 
 		self::style();
 
-		return '<div class="wee-shop-checkout">' . do_shortcode( '[woocommerce_checkout]' ) . '</div>';
+		$html = true === $this->content( $node, 'useBlocks' ) ? WooBlocks::render( 'checkout' ) : '';
+
+		if ( '' === $html ) {
+			$html = do_shortcode( '[woocommerce_checkout]' );
+		}
+
+		return '<div class="wee-shop-checkout">' . $html . '</div>';
 	}
 
 	public function placeholder( array $node ): string {

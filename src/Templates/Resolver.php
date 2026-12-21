@@ -79,6 +79,33 @@ final class Resolver {
 	}
 
 	/**
+	 * The template chosen for the viewed page in Page Options (Header / Footer tab), 0 when none or not usable.
+	 *
+	 * @param string                                     $type   header|footer.
+	 * @param array<int,array{id:int,priority:int}>      $active Active templates of the type.
+	 */
+	private static function page_choice( string $type, array $active ): int {
+		if ( ! function_exists( 'is_singular' ) || ! is_singular() ) {
+			return 0;
+		}
+
+		$meta = get_post_meta( (int) get_queried_object_id(), 'weelloow_page_options', true );
+		$id   = is_array( $meta ) && isset( $meta[ $type . '_tpl' ] ) ? (int) $meta[ $type . '_tpl' ] : 0;
+
+		if ( $id <= 0 ) {
+			return 0;
+		}
+
+		foreach ( $active as $item ) {
+			if ( (int) $item['id'] === $id ) {
+				return $id;
+			}
+		}
+
+		return 0;
+	}
+
+	/**
 	 * The template id to use, 0 when none matches.
 	 *
 	 * @param string                   $type Type slug.
@@ -86,6 +113,14 @@ final class Resolver {
 	 */
 	public static function pick( string $type, ?array $ctx = null ): int {
 		$active = self::active( $type );
+
+		if ( null === $ctx && in_array( $type, array( 'header', 'footer' ), true ) ) {
+			$chosen = self::page_choice( $type, $active );
+
+			if ( $chosen > 0 ) {
+				return $chosen;
+			}
+		}
 
 		if ( array() === $active ) {
 			return 0;

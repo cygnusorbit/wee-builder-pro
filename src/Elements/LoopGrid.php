@@ -10,6 +10,7 @@ namespace WeeBuilderPro\Elements;
 
 use WeeBuilder\Document;
 use WeeBuilder\Frontend;
+use WeeBuilderPro\Dynamic\Tags;
 use WeeBuilderPro\Templates\PostType;
 use WP_Query;
 
@@ -117,6 +118,15 @@ class LoopGrid extends ThemeElement {
 				'default' => 6,
 			),
 			array(
+				'key'     => 'offset',
+				'label'   => __( 'Skip the first posts', 'wee-builder-pro' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => self::MAX_POSTS,
+				'step'    => 1,
+				'default' => 0,
+			),
+			array(
 				'key'     => 'orderby',
 				'label'   => __( 'Order by', 'wee-builder-pro' ),
 				'type'    => 'select',
@@ -124,6 +134,7 @@ class LoopGrid extends ThemeElement {
 					'date'          => __( 'Date', 'wee-builder-pro' ),
 					'modified'      => __( 'Last updated', 'wee-builder-pro' ),
 					'title'         => __( 'Title', 'wee-builder-pro' ),
+					'menu_order'    => __( 'Menu order', 'wee-builder-pro' ),
 					'comment_count' => __( 'Comments', 'wee-builder-pro' ),
 					'rand'          => __( 'Random', 'wee-builder-pro' ),
 				),
@@ -144,7 +155,7 @@ class LoopGrid extends ThemeElement {
 				'label'   => __( 'Columns', 'wee-builder-pro' ),
 				'type'    => 'number',
 				'min'     => 1,
-				'max'     => 6,
+				'max'     => 12,
 				'step'    => 1,
 				'default' => 3,
 			),
@@ -157,6 +168,37 @@ class LoopGrid extends ThemeElement {
 				'step'    => 2,
 				'unit'    => 'px',
 				'default' => 24,
+			),
+			array(
+				'key'     => 'accentField',
+				'label'   => __( 'Accent colour from custom field', 'wee-builder-pro' ),
+				'type'    => 'text',
+				'default' => '',
+			),
+			array(
+				'key'     => 'filterTaxonomy',
+				'label'   => __( 'Filter tabs by taxonomy (slug, e.g. category)', 'wee-builder-pro' ),
+				'type'    => 'text',
+				'default' => '',
+			),
+			array(
+				'key'     => 'lines',
+				'label'   => __( 'Hairlines between items', 'wee-builder-pro' ),
+				'type'    => 'toggle',
+				'default' => false,
+			),
+			// wee-patch-899: equal height cards.
+			array(
+				'key'     => 'equalHeight',
+				'label'   => __( 'Equal height cards', 'wee-builder-pro' ),
+				'type'    => 'toggle',
+				'default' => false,
+			),
+			array(
+				'key'     => 'stickyFilter',
+				'label'   => __( 'Keep the filter tabs stuck to the top while scrolling', 'wee-builder-pro' ),
+				'type'    => 'toggle',
+				'default' => false,
 			),
 			array(
 				'key'     => 'paginate',
@@ -182,6 +224,8 @@ class LoopGrid extends ThemeElement {
 	public function posts( array $node ): array {
 		$number = $this->content( $node, 'number' );
 		$number = is_numeric( $number ) ? max( 1, min( self::MAX_POSTS, (int) $number ) ) : 6;
+		$offset = $this->content( $node, 'offset' );
+		$offset = is_numeric( $offset ) ? max( 0, min( self::MAX_POSTS, (int) $offset ) ) : 0;
 
 		if ( 'current' === $this->string( $node, 'source' ) && ! Scope::is_preview() ) {
 			global $wp_query;
@@ -205,7 +249,8 @@ class LoopGrid extends ThemeElement {
 				'post_type'           => isset( $types[ $type ] ) ? $type : 'post',
 				'post_status'         => 'publish',
 				'posts_per_page'      => $number,
-				'orderby'             => in_array( $orderby, array( 'date', 'modified', 'title', 'comment_count', 'rand' ), true ) ? $orderby : 'date',
+				'offset'              => $offset,
+				'orderby'             => in_array( $orderby, array( 'date', 'modified', 'title', 'menu_order', 'comment_count', 'rand' ), true ) ? $orderby : 'date',
 				'order'               => $order,
 				'ignore_sticky_posts' => true,
 				'no_found_rows'       => true,
@@ -233,28 +278,58 @@ class LoopGrid extends ThemeElement {
 		$template = (int) $this->string( $node, 'template' );
 		$template = $template > 0 && PostType::NAME === get_post_type( $template ) && 'publish' === get_post_status( $template ) && Document::is_enabled( $template ) ? $template : 0;
 		$columns  = $this->content( $node, 'columns' );
-		$columns  = is_numeric( $columns ) ? max( 1, min( 6, (int) $columns ) ) : 3;
+		$columns  = is_numeric( $columns ) ? max( 1, min( 12, (int) $columns ) ) : 3;
 		$gap      = $this->content( $node, 'gap' );
 		$gap      = is_numeric( $gap ) ? max( 0, min( 80, (int) $gap ) ) : 24;
 
 		++self::$depth;
 
 		try {
-			$cards = '';
+			$cards  = '';
+			$accent = trim( $this->string( $node, 'accentField' ) );
+			$index  = 0;
+			$ftax   = sanitize_key( $this->string( $node, 'filterTaxonomy' ) );
+			$ftax   = '' !== $ftax && taxonomy_exists( $ftax ) ? $ftax : '';
+			$fterms = array();
 
 			foreach ( $found['posts'] as $post ) {
+				++$index;
 				$inner = Scope::in_loop(
 					$post,
-					fn(): string => $template > 0 ? Frontend::embed( $template, true ) : $this->card( $post )
+					fn(): string => $template > 0 ? Frontend::embed( $template, true ) : $this->card( $post ),
+					$index
 				);
 
-				$cards .= '<article class="wee-loop-item">' . $inner . '</article>';
+				$style = '--wee-i:' . $index . ';';
+
+				if ( '' !== $accent && Tags::meta_allowed( $accent, $post ) ) {
+					$color = self::safe_color( get_post_meta( $post->ID, $accent, true ) );
+					$style .= '' !== $color ? '--wee-accent:' . $color . ';' : '';
+				}
+
+				$terms_attr = '';
+
+				if ( '' !== $ftax ) {
+					$slugs = array();
+
+					foreach ( (array) wp_get_post_terms( $post->ID, $ftax ) as $term ) {
+						if ( $term instanceof \WP_Term ) {
+							$slugs[]                  = $term->slug;
+							$fterms[ $term->slug ] = $term->name;
+						}
+					}
+
+					$terms_attr = ' data-wee-terms="' . esc_attr( implode( ' ', $slugs ) ) . '"';
+				}
+
+				$cards .= '<article class="wee-loop-item" data-wee-index="' . $index . '" style="' . esc_attr( $style ) . '"' . $terms_attr . '>' . $inner . '</article>';
 			}
 		} finally {
 			--self::$depth;
 		}
 
-		$html = '<div class="wee-loop-grid" style="display:grid;grid-template-columns:repeat(' . $columns . ',minmax(0,1fr));gap:' . $gap . 'px">' . $cards . '</div>';
+		$lines = true === $this->content( $node, 'lines' );
+		$html  = self::filter_bar( $fterms, true === $this->content( $node, 'stickyFilter' ) ) . self::grid_css() . '<div class="wee-loop-grid' . ( $lines ? ' wee-loop-grid--lines' : '' ) . ( true === $this->content( $node, 'equalHeight' ) ? ' wee-loop-grid--equal' : '' ) . ( $columns >= 6 ? ' wee-loop-grid--dense' : '' ) . '" style="--wee-cols:' . $columns . ';gap:' . $gap . 'px">' . $cards . '</div>';
 
 		if ( true === $this->content( $node, 'paginate' ) && 'current' === $this->string( $node, 'source' ) && $found['pages'] > 1 && ! Scope::is_preview() ) {
 			$links = paginate_links(
@@ -266,11 +341,84 @@ class LoopGrid extends ThemeElement {
 			);
 
 			if ( is_string( $links ) && '' !== $links ) {
-				$html .= '<nav class="wee-loop-pagination" aria-label="' . esc_attr__( 'Pagination', 'wee-builder-pro' ) . '">' . $links . '</nav>';
+				$html .= self::base_css() . '<nav class="wee-loop-pagination" aria-label="' . esc_attr__( 'Pagination', 'wee-builder-pro' ) . '">' . $links . '</nav>';
 			}
 		}
 
 		return $html;
+	}
+
+	/**
+	 * Filter tabs: All + one button per term; the first call also prints the small script and styles.
+	 *
+	 * @param array<string,string> $terms slug => name.
+	 */
+	/**
+	 * Responsive columns and the hairline variant; printed once per page.
+	 */
+	private static function grid_css(): string {
+		static $printed = false;
+
+		if ( $printed ) {
+			return '';
+		}
+
+		$printed = true;
+
+		return '<style>.wee-loop-grid{display:grid;grid-template-columns:repeat(var(--wee-cols,3),minmax(0,1fr))}'
+			. '.wee-loop-grid--equal>.wee-loop-item{display:flex}.wee-loop-grid--equal>.wee-loop-item>.wee-builder{display:flex;flex:1;min-width:0}.wee-loop-grid--equal>.wee-loop-item>.wee-builder>*{flex:1;min-width:0}'
+			. '.wee-loop-grid--lines{border-top:1px solid var(--wee-color-line,#2a2b30);border-left:1px solid var(--wee-color-line,#2a2b30)}'
+			. '.wee-loop-grid--lines>.wee-loop-item{border-right:1px solid var(--wee-color-line,#2a2b30);border-bottom:1px solid var(--wee-color-line,#2a2b30);min-width:0}'
+			. '[data-wee-filter][data-sticky]{position:sticky;top:var(--wee-sticky-top,49px);z-index:5;margin:0;padding:8px 12px;border:1px solid var(--wee-color-line,#2a2b30);border-bottom:0;background:color-mix(in srgb,var(--wee-color-bg,#121316) 70%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}'
+			. '@media(max-width:1024px){.wee-loop-grid{grid-template-columns:repeat(min(var(--wee-cols,3),2),minmax(0,1fr))}.wee-loop-grid--dense{grid-template-columns:repeat(6,80px);justify-content:start}}'
+			. '@media(max-width:640px){.wee-loop-grid{grid-template-columns:minmax(0,1fr)}.wee-loop-grid--dense{grid-template-columns:repeat(4,72px);justify-content:start;gap:12px!important}}</style>';
+	}
+
+	private static function filter_bar( array $terms, bool $sticky = false ): string {
+		static $printed = false;
+
+		if ( array() === $terms ) {
+			return '';
+		}
+
+		$bar = '<div class="wee-loop-filter" data-wee-filter' . ( $sticky ? ' data-sticky="1"' : '' ) . ' role="group" aria-label="' . esc_attr__( 'Filter', 'wee-builder-pro' ) . '"><button type="button" data-term="*" aria-pressed="true">' . esc_html__( 'All', 'wee-builder-pro' ) . '</button>';
+
+		foreach ( $terms as $slug => $name ) {
+			$bar .= '<button type="button" data-term="' . esc_attr( (string) $slug ) . '" aria-pressed="false">' . esc_html( (string) $name ) . '</button>';
+		}
+
+		$bar .= '</div>';
+
+		if ( ! $printed ) {
+			$printed = true;
+			$bar    .= '<style>.wee-loop-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.wee-loop-filter button{font:inherit;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;cursor:pointer;opacity:.7}.wee-loop-filter button[aria-pressed=true]{opacity:1;background:var(--wee-color-text,#fff);border-color:var(--wee-color-text,#fff);color:var(--wee-color-bg,#000)}.wee-loop-filter button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.wee-loop-item[hidden]{display:none}</style>'
+				. '<script>(function(){document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-wee-filter] button");if(!b){return}var bar=b.parentNode,g=bar.nextElementSibling,t=b.getAttribute("data-term");while(g&&!g.classList.contains("wee-loop-grid")){g=g.nextElementSibling}if(!g){return}bar.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});g.querySelectorAll(".wee-loop-item").forEach(function(i){i.hidden=!(t==="*"||(" "+(i.getAttribute("data-wee-terms")||"")+" ").indexOf(" "+t+" ")>-1)})})})();</script>';
+		}
+
+		return $bar;
+	}
+
+	/**
+	 * A colour that is safe inside a style attribute: #hex, rgb(a)() or hsl(a)(); anything else is dropped.
+	 *
+	 * @param mixed $value Raw custom field value.
+	 */
+	public static function safe_color( mixed $value ): string {
+		if ( ! is_string( $value ) ) {
+			return '';
+		}
+
+		$value = trim( $value );
+
+		if ( 1 === preg_match( '/\A#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\z/', $value ) ) {
+			return $value;
+		}
+
+		if ( 1 === preg_match( '/\A(?:rgb|hsl)a?\(\s*[0-9.%]+(?:\s*[, \/]\s*[0-9.%]+(?:deg)?){2,3}\s*\)\z/', $value ) ) {
+			return $value;
+		}
+
+		return '';
 	}
 
 	/**
