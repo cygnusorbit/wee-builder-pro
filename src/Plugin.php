@@ -33,6 +33,9 @@ final class Plugin {
 		Admin\ThemeBuilderPage::hooks();
 		Admin\TemplateEntry::hooks(); // wee-patch-865
 		Admin\TemplatePreview::hooks(); // wee-patch-867
+		Admin\Collections::hooks(); // wee-patch-980
+		Admin\Entries::hooks(); // wee-patch-982
+		Admin\Wizards::hooks(); // wee-patch-982
 		Dynamic\Binder::hooks();
 		Rest\Lookup::hooks();
 		Rest\WpWidgets::hooks(); // wee-patch-880
@@ -46,6 +49,12 @@ final class Plugin {
 		Mycred\Module::hooks();
 		Extended\Module::hooks();
 		Demos\Module::hooks();
+		Demos\Scopes::hooks(); // wee-patch-983
+		Admin\DemoScopesPage::hooks(); // wee-patch-983
+		CloneEngine\Page::hooks(); // wee-patch-985
+		CloneEngine\Abilities::hooks(); // wee-patch-985
+		CloneEngine\RunAbilities::hooks(); // wee-patch-986
+		CloneEngine\CloneSite::hooks(); // wee-patch-1060
 		Licensing\Updates::hooks();
 		Licensing\Page::hooks();
 

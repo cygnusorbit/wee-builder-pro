@@ -112,7 +112,7 @@ final class Resolver {
 	 * @param array<string,mixed>|null $ctx  Context (the current request when null).
 	 */
 	public static function pick( string $type, ?array $ctx = null ): int {
-		$active = self::active( $type );
+		$active = \WeeBuilderPro\Demos\Scopes::narrow( self::active( $type ) ); // wee-patch-983
 
 		if ( null === $ctx && in_array( $type, array( 'header', 'footer' ), true ) ) {
 			$chosen = self::page_choice( $type, $active );

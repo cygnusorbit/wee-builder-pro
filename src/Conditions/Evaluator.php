@@ -52,6 +52,8 @@ final class Evaluator {
 				return in_array( $value, (array) ( $ctx['terms'] ?? array() ), true );
 			case 'post':
 				return true === ( $ctx['singular'] ?? false ) && (int) $value === (int) ( $ctx['post_id'] ?? 0 );
+			case 'demo':
+				return '' !== $value && $value === (string) ( $ctx['demo'] ?? '' );
 			case 'woo_archive':
 			case 'woo_product':
 			case 'woo_shop':

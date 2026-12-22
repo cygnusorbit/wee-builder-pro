@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,22 @@ Wee-Builder Pro is part of the WeellooW family: WeellooW (theme), Wee-Builder (b
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.6 =
+* Editing a page's Single template from the admin bar now previews that page, not the newest blog post.
+* Edit with Wee-Builder on the post lists and the edit screen opens the Single template (previewing that post) when the post has no layout of its own, as the admin bar does.
+* The same link now finds the product Single template for WooCommerce products.
+* Clone Engine: copy a site into an editable kit and draft page from one call. A headless browser captures it, then the engine builds, measures and corrects the draft until it stops improving, checks it against quality gates (capture completeness, Wee-Builder elements only) and returns a report. Settings and runs are also available to AI through abilities.
+* Demo scopes: a kit can run as its own demo at its own address (for example /demo-1/) with its own header, footer, templates, front page and colours, while the default kit keeps working at the root.
+* Templates page follows Avada's Prebuilt Websites layout.
+* Form Entries, Performance Wizard and Setup Wizard screens.
+* Clone Engine also compares screenshots of the source and the draft, and carries icons, fonts, grids, button sizes and per-width columns into the clone.
+* Studio rebuilt as a gallery with filters.
+* Templates: Preview dialog with required plugins, pages and import options.
+* New screens: Off Canvas, Icons, Forms, Sliders and Library (create, edit, clone, trash; Icomoon icon sets).
+* Lattice lineup cards.
+* Clone Engine draft page shows the clone's own header and footer (limited to that page, removed when it is trashed), dismisses popups before screenshots, and hides the admin bar on its own requests.
+* Clone Engine: a flex box with no recorded direction is a row, stacked boxes that overlap by a few pixels are no longer rebuilt as a row, and a box with negative side margins gets a matching width.
 
 = 1.0.5 =
 * Internal: the Search widget test now declares HTML5 markup support. No change for visitors.

@@ -106,6 +106,9 @@ final class Studio {
 			'archive'   => __( 'Archive', 'wee-builder-pro' ),
 			'search'    => __( 'Search', 'wee-builder-pro' ),
 			'error_404' => __( '404', 'wee-builder-pro' ),
+			'off_canvas' => __( 'Off Canvas', 'wee-builder-pro' ),
+			'form'      => __( 'Forms', 'wee-builder-pro' ),
+			'slider'    => __( 'Sliders', 'wee-builder-pro' ),
 		);
 	}
 
@@ -152,7 +155,7 @@ final class Studio {
 
 					$items[] = $base + array(
 						'id'         => $slug . '|' . $kind . '|' . $doc['key'],
-						'kind'       => $kind,
+						'kind'       => 'section' === $kind && isset( $doc['studio'] ) && in_array( $doc['studio'], array( 'off_canvas', 'form', 'slider' ), true ) ? (string) $doc['studio'] : $kind,
 						'title'      => (string) ( $doc['title'] ?? $doc['key'] ),
 						'tree'       => $doc['tree'],
 						'conditions' => array(),
@@ -233,50 +236,82 @@ final class Studio {
 		$notice = isset( $_GET['wee_notice'] ) ? sanitize_key( wp_unslash( (string) $_GET['wee_notice'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 		$post   = esc_url( admin_url( 'admin-post.php' ) );
 
-		echo '<div class="wrap wee-studio"><style>'
-			. '.wee-studio{max-width:1400px}.wee-studio h2{margin:0 0 6px}.wee-studio__intro,.wee-studio__bar,.wee-studio__grid{margin-top:16px}'
-			. '.wee-studio__intro{background:#fff;border:1px solid #dcdcde;padding:20px 24px}.wee-studio__intro p{margin:0;color:#50575e;max-width:760px}'
-			. '.wee-studio__bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#fff;border:1px solid #dcdcde;padding:0 12px}'
-			. '.wee-studio__tabs{display:flex;flex-wrap:wrap;gap:0}.wee-studio__tab{appearance:none;background:none;border:0;border-bottom:3px solid transparent;padding:16px 14px 13px;font:inherit;font-weight:500;color:#50575e;cursor:pointer}'
-			. '.wee-studio__tab[aria-pressed="true"]{color:#1d2327;border-bottom-color:#2271b1}.wee-studio__tab span{color:#8c8f94;font-weight:400;margin-left:4px}'
-			. '.wee-studio__tools{display:flex;gap:8px;align-items:center}.wee-studio__tools input,.wee-studio__tools select{min-height:34px}'
-			. '.wee-studio__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}'
-			. '.wee-studio__card{background:#fff;border:1px solid #dcdcde;display:flex;flex-direction:column;overflow:hidden}.wee-studio__card[hidden]{display:none}'
-			. '.wee-studio__shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:#f0f0f1;border-bottom:1px solid #dcdcde}'
-			. '.wee-studio__shot iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none;background:#fff}'
-			. '.wee-studio__body{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px}.wee-studio__body h3{margin:0;font-size:14px}.wee-studio__body small{color:#646970}'
-			. '.wee-studio__badge{display:inline-block;padding:1px 8px;border-radius:99px;background:#edfaef;color:#007017;font-size:11px;font-weight:600}'
-			. '.wee-studio__empty{padding:40px;text-align:center;color:#646970;background:#fff;border:1px solid #dcdcde;margin-top:16px}'
-			. '</style>';
+		$icons = array(
+			''          => 'screenoptions',
+			'header'    => 'table-row-before',
+			'footer'    => 'table-row-after',
+			'section'   => 'index-card',
+			'page'      => 'media-document',
+			'loop_item' => 'grid-view',
+			'single'    => 'admin-post',
+			'archive'   => 'archive',
+			'search'    => 'search',
+			'error_404' => 'warning',
+		);
+		$kit_counts = array();
+
+		foreach ( $items as $item ) {
+			$kit_counts[ $item['kit'] ] = ( $kit_counts[ $item['kit'] ] ?? 0 ) + 1;
+		}
+
+		echo '<div class="wrap wee-studio"><style>' . self::css() . '</style>';
 		echo '<h1 class="screen-reader-text">' . esc_html__( 'Studio', 'wee-builder-pro' ) . '</h1>';
 
 		$texts = array(
 			'saved'  => __( 'Saved to your Library.', 'wee-builder-pro' ),
 			'failed' => __( 'That item could not be saved.', 'wee-builder-pro' ),
+			'synced' => __( 'Wee Studio is up to date.', 'wee-builder-pro' ),
 		);
 
 		if ( isset( $texts[ $notice ] ) ) {
-			echo '<div class="notice ' . ( 'saved' === $notice ? 'notice-success' : 'notice-error' ) . ' is-dismissible"><p>' . esc_html( $texts[ $notice ] ) . '</p></div>';
+			echo '<div class="notice ' . ( 'failed' === $notice ? 'notice-error' : 'notice-success' ) . ' is-dismissible"><p>' . esc_html( $texts[ $notice ] ) . '</p></div>';
 		}
 
-		echo '<section class="wee-studio__intro"><h2>' . esc_html__( 'Studio', 'wee-builder-pro' ) . '</h2><p>'
-			. esc_html__( 'Preview every header, footer, section, page and post card that ships with a template, and save any of them to your local Library. Headers and footers are saved as inactive drafts in Theme Builder (assign them there); sections and pages go to the template library in the editor.', 'wee-builder-pro' )
-			. '</p></section>';
+		echo '<section class="wee-studio__card wee-studio__start"><h2>' . esc_html__( 'Studio', 'wee-builder-pro' ) . '</h2><p>'
+			. esc_html__( 'Preview every header, footer, section, page and post card that ships with a template, and save any of them to your local Library.', 'wee-builder-pro' )
+			. '</p><div class="wee-studio__notes"><div class="wee-studio__note"><span class="dashicons dashicons-info-outline" aria-hidden="true"></span><p>'
+			. esc_html__( 'Wee Studio content comes from your templates. You can also sync manually with the button.', 'wee-builder-pro' )
+			. '</p></div><div class="wee-studio__note wee-studio__note--action"><a class="wee-studio__btn wee-studio__sync" href="' . esc_url( add_query_arg( array( 'page' => self::SLUG, 'wee_notice' => 'synced' ), admin_url( 'admin.php' ) ) ) . '"><span>'
+			. esc_html__( 'Sync Wee Studio', 'wee-builder-pro' ) . '</span></a></div></div></section>';
 
-		echo '<div class="wee-studio__bar"><div class="wee-studio__tabs" role="group" aria-label="' . esc_attr__( 'Content type', 'wee-builder-pro' ) . '">'
-			. '<button type="button" class="wee-studio__tab" data-kind="" aria-pressed="true">' . esc_html__( 'All', 'wee-builder-pro' ) . '<span>' . count( $items ) . '</span></button>';
+		// Content tabs in the order of the Avada Studio; only tabs that have items are shown.
+		$tab_defs = array(
+			array( __( 'Templates', 'wee-builder-pro' ), 'media-document', array( 'page' ) ),
+			array( __( 'Headers', 'wee-builder-pro' ), 'table-row-before', array( 'header' ) ),
+			array( __( 'Content', 'wee-builder-pro' ), 'index-card', array( 'section' ) ),
+			array( __( 'Footers', 'wee-builder-pro' ), 'table-row-after', array( 'footer' ) ),
+			array( __( 'Forms', 'wee-builder-pro' ), 'feedback', array( 'form' ) ),
+			array( __( 'Post Cards', 'wee-builder-pro' ), 'grid-view', array( 'loop_item' ) ),
+			array( __( 'Off Canvas', 'wee-builder-pro' ), 'align-pull-right', array( 'off_canvas' ) ),
+			array( __( 'Sliders', 'wee-builder-pro' ), 'images-alt2', array( 'slider' ) ),
+			array( __( 'Layouts', 'wee-builder-pro' ), 'layout', array( 'single', 'archive', 'search', 'error_404' ) ),
+		);
+		$known = array();
 
-		foreach ( $kinds as $kind => $count ) {
-			echo '<button type="button" class="wee-studio__tab" data-kind="' . esc_attr( $kind ) . '" aria-pressed="false">' . esc_html( $labels[ $kind ] ?? ucfirst( str_replace( '_', ' ', $kind ) ) ) . '<span>' . (int) $count . '</span></button>';
+		foreach ( $tab_defs as $def ) {
+			$known = array_merge( $known, $def[2] );
 		}
 
-		echo '</div><div class="wee-studio__tools"><select id="wee-studio-kit" aria-label="' . esc_attr__( 'Template', 'wee-builder-pro' ) . '"><option value="">' . esc_html__( 'All templates', 'wee-builder-pro' ) . '</option>';
+		$tab_defs[ count( $tab_defs ) - 1 ][2] = array_merge( $tab_defs[ count( $tab_defs ) - 1 ][2], array_values( array_diff( array_keys( $kinds ), $known ) ) );
+		$tab_defs = array_values( array_filter( $tab_defs, static fn( array $d ): bool => array() !== array_intersect( $d[2], array_keys( $kinds ) ) ) );
+		$first_kinds = array() !== $tab_defs ? $tab_defs[0][2] : array();
+		$tab_total   = 0;
+		$tab_kits    = array();
 
-		foreach ( $kits as $slug => $title ) {
-			echo '<option value="' . esc_attr( (string) $slug ) . '">' . esc_html( (string) $title ) . '</option>';
+		foreach ( $items as $item ) {
+			if ( in_array( (string) $item['kind'], $first_kinds, true ) ) {
+				++$tab_total;
+				$tab_kits[ $item['kit'] ] = ( $tab_kits[ $item['kit'] ] ?? 0 ) + 1;
+			}
 		}
 
-		echo '</select><input type="search" id="wee-studio-search" placeholder="' . esc_attr__( 'Search', 'wee-builder-pro' ) . '" aria-label="' . esc_attr__( 'Search', 'wee-builder-pro' ) . '"></div></div>';
+		echo '<section class="wee-studio__card wee-studio__tabs"><ul role="group" aria-label="' . esc_attr__( 'Content type', 'wee-builder-pro' ) . '">';
+
+		foreach ( $tab_defs as $i => $def ) {
+			echo '<li class="' . ( 0 === $i ? 'is-active' : '' ) . '" data-kinds="' . esc_attr( implode( ',', $def[2] ) ) . '" role="button" tabindex="0" aria-pressed="' . ( 0 === $i ? 'true' : 'false' ) . '"><span class="dashicons dashicons-' . esc_attr( $def[1] ) . '" aria-hidden="true"></span><span>' . esc_html( $def[0] ) . '</span></li>';
+		}
+
+		echo '</ul></section>';
 
 		if ( array() === $items ) {
 			echo '<div class="wee-studio__empty">' . esc_html__( 'No templates are installed yet.', 'wee-builder-pro' ) . '</div></div>';
@@ -284,35 +319,102 @@ final class Studio {
 			return;
 		}
 
-		echo '<div class="wee-studio__grid" id="wee-studio-grid">';
+		echo '<section class="wee-studio__body"><aside class="wee-studio__card wee-studio__side"><input type="search" id="wee-studio-search" placeholder="' . esc_attr__( 'Search', 'wee-builder-pro' ) . '" aria-label="' . esc_attr__( 'Search', 'wee-builder-pro' ) . '">'
+			. '<nav aria-label="' . esc_attr__( 'Template', 'wee-builder-pro' ) . '"><a href="#" class="is-active" data-kit="">' . esc_html__( 'All', 'wee-builder-pro' ) . '<span>' . $tab_total . '</span></a>';
+
+		foreach ( $kits as $slug => $title ) {
+			echo '<a href="#" data-kit="' . esc_attr( (string) $slug ) . '"' . ( empty( $tab_kits[ $slug ] ) ? ' hidden' : '' ) . '>' . esc_html( (string) $title ) . '<span>' . (int) ( $tab_kits[ $slug ] ?? 0 ) . '</span></a>';
+		}
+
+		echo '</nav></aside><main class="wee-studio__main"><div class="wee-studio__grid" id="wee-studio-grid">';
 
 		foreach ( $items as $item ) {
 			$id      = (string) $item['id'];
 			$is_done = isset( $saved[ $id ] );
 			$preview = self::nonce_url( 'wee_studio_preview', array( 'item' => $id ) );
+			$sub     = ( $labels[ $item['kind'] ] ?? ucfirst( str_replace( '_', ' ', (string) $item['kind'] ) ) ) . ' · ' . $item['kit_title'];
 
-			echo '<article class="wee-studio__card" data-kind="' . esc_attr( (string) $item['kind'] ) . '" data-kit="' . esc_attr( (string) $item['kit'] ) . '" data-title="' . esc_attr( strtolower( $item['title'] . ' ' . $item['kit_title'] ) ) . '">'
+			echo '<article class="wee-studio__item"' . ( in_array( (string) $item['kind'], $first_kinds, true ) ? '' : ' hidden' ) . ' data-kind="' . esc_attr( (string) $item['kind'] ) . '" data-kit="' . esc_attr( (string) $item['kit'] ) . '" data-title="' . esc_attr( strtolower( $item['title'] . ' ' . $item['kit_title'] ) ) . '">'
 				. '<div class="wee-studio__shot"><iframe src="' . esc_url( $preview ) . '" loading="lazy" sandbox="" tabindex="-1" aria-hidden="true" title="' . esc_attr( $item['title'] ) . '"></iframe></div>'
-				. '<div class="wee-studio__body"><div><h3>' . esc_html( $item['title'] ) . '</h3><small>' . esc_html( ( $labels[ $item['kind'] ] ?? ucfirst( str_replace( '_', ' ', (string) $item['kind'] ) ) ) . ' · ' . $item['kit_title'] ) . '</small></div>';
+				. '<div class="wee-studio__bar"><h3 title="' . esc_attr( $sub ) . '">' . esc_html( $item['title'] ) . '</h3>';
 
 			if ( $is_done ) {
-				echo '<span class="wee-studio__badge">' . esc_html__( 'In your Library', 'wee-builder-pro' ) . '</span>';
+				echo '<span class="wee-studio__act is-done" title="' . esc_attr__( 'In your Library', 'wee-builder-pro' ) . '"><span class="dashicons dashicons-yes" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__( 'In your Library', 'wee-builder-pro' ) . '</span></span>';
 			} else {
 				echo '<form method="post" action="' . $post . '">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 				wp_nonce_field( 'wee_studio_import' );
 				echo '<input type="hidden" name="action" value="wee_studio_import"><input type="hidden" name="item" value="' . esc_attr( $id ) . '">'
-					. '<button type="submit" class="button button-primary">' . esc_html__( 'Add to Library', 'wee-builder-pro' ) . '</button></form>';
+					. '<button type="submit" class="wee-studio__act" title="' . esc_attr__( 'Add to Library', 'wee-builder-pro' ) . '"><span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__( 'Add to Library', 'wee-builder-pro' ) . '</span></button></form>';
 			}
 
 			echo '</div></article>';
 		}
 
-		echo '</div><div class="wee-studio__empty" id="wee-studio-none" hidden>' . esc_html__( 'Nothing matches.', 'wee-builder-pro' ) . '</div>';
-		echo '<script>(function(){var g=document.getElementById("wee-studio-grid"),cards=[].slice.call(g.children),tabs=[].slice.call(document.querySelectorAll(".wee-studio__tab")),q=document.getElementById("wee-studio-search"),k=document.getElementById("wee-studio-kit"),none=document.getElementById("wee-studio-none"),kind="";'
+		echo '</div><div class="wee-studio__empty" id="wee-studio-none" hidden>' . esc_html__( 'Nothing matches.', 'wee-builder-pro' ) . '</div></main></section>';
+		echo '<script>' . self::js() . '</script></div>';
+	}
+
+	/**
+	 * Studio page styles: scoped to .wee-studio, mirrors the Avada Studio layout.
+	 */
+	public static function css(): string {
+		$b = '#198fd9';
+		$t = '#eef7fd';
+
+		return '.wee-studio{max-width:1200px;margin-top:0;font-size:16px;line-height:1.4}'
+			. '.wee-studio__card{background:#fff;border-radius:5.6px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.1);margin-top:27px}'
+			. '/*1073*/.wee-studio__start{padding:44.8px;margin-top:51px}.wee-studio__start h2{margin:0 0 14px;font-size:28.8px;line-height:1.3;font-weight:600;color:#32373c;padding:0}'
+			. '.wee-studio__start>p{margin:0 0 16px;font-size:16px;line-height:1.7;color:#555d66}'
+			. '.wee-studio__notes{display:flex;justify-content:space-around;align-items:stretch;margin:16px -2px 0}'
+			. '.wee-studio__note{display:flex;align-items:center;background:#f8f8f8;border-radius:11px;padding:23px 22px 22px;margin:0 2px;box-sizing:border-box}'
+			. '.wee-studio__note:first-child{flex:1 1 auto}.wee-studio__note p{margin:0 6px;font-size:16px;line-height:1.7;color:#555d66}'
+			. '.wee-studio__note .dashicons-info-outline{color:' . $b . ';font-size:19px;width:19px;height:19px;margin:0 8px}'
+			. '.wee-studio__note--action{flex:0 0 auto;margin-left:24px}'
+			. '.wee-studio__btn{display:inline-flex;justify-content:center;align-items:center;gap:6px;padding:10.2px 12.8px;background:#fff;color:#2a3035;font-weight:600;font-size:16px;line-height:1.3;border:1px solid #dfdfdf;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.05),inset 0 -1px 0 rgba(0,0,0,.05);text-decoration:none;cursor:pointer;transition:color .2s cubic-bezier(.21,.6,.35,1)}'
+			. '.wee-studio__btn:hover,.wee-studio__btn:focus{color:' . $b . ';outline:0}.wee-studio__btn:focus-visible{box-shadow:0 0 0 2px ' . $b . '}'
+			. '.wee-studio__tabs{padding:0 9.6px}.wee-studio__tabs ul{display:flex;flex-wrap:wrap;justify-content:space-between;margin:0;padding:0;list-style:none}'
+			. '.wee-studio__tabs li{flex:0 1 auto;margin:0;padding:22.4px 9.6px;text-align:center;cursor:pointer;color:#555d66;border-bottom:3px solid transparent;transition:color .3s cubic-bezier(.21,.6,.35,1),border-color .3s cubic-bezier(.21,.6,.35,1)}'
+			. '.wee-studio__tabs li .dashicons{display:block;margin:0 auto;font-size:25.6px;width:25.6px;height:25.6px;line-height:25.6px}'
+			. '.wee-studio__tabs li span:last-child{display:block;margin-top:13.6px;font-size:14.4px;line-height:1.4;white-space:nowrap}'
+			. '.wee-studio__tabs li:hover,.wee-studio__tabs li:focus-visible,.wee-studio__tabs li.is-active{color:' . $b . ';outline:0}.wee-studio__tabs li.is-active{border-bottom-color:' . $b . '}'
+			. '.wee-studio__body{display:flex;align-items:flex-start}'
+			. '.wee-studio__side{box-sizing:border-box;width:263px;flex:0 0 263px;padding:22.4px;margin-top:27px}'
+			. '.wee-studio.wrap .wee-studio__side input[type=search]{display:block;box-sizing:border-box;width:100%;height:48px;min-height:48px;margin:0 0 32px;padding:0 16px;background:#f9fafb;color:#2a3035;border:0;border-radius:10px;box-shadow:none;font-size:16px;line-height:1.7;transition:border-color .2s cubic-bezier(.21,.6,.35,1)}'
+			. '.wee-studio.wrap .wee-studio__side input[type=search]::placeholder{color:#93999f}.wee-studio.wrap .wee-studio__side input[type=search]:focus{outline:0;box-shadow:0 0 0 2px ' . $b . '}'
+			. '.wee-studio__side nav a{display:flex;justify-content:space-between;gap:8px;margin:0 0 1px;padding:16px;border-radius:10px;font-size:16px;font-weight:500;line-height:1.1;color:#2a3035;text-decoration:none;transition:color .2s cubic-bezier(.21,.6,.35,1)}'
+			. '.wee-studio__side nav a span{color:#93999f}.wee-studio__side nav a:hover,.wee-studio__side nav a.is-active{background:' . $t . ';color:' . $b . ';outline:0}'
+			. '.wee-studio__side nav a:hover span,.wee-studio__side nav a.is-active span{color:' . $b . '}.wee-studio__side nav a:focus-visible{box-shadow:0 0 0 2px ' . $b . '}'
+			. '.wee-studio__main{flex:1 1 0;min-width:0;position:relative}'
+			. '.wee-studio__grid{column-width:270px;column-gap:20px;padding:19px 0 0 27px;overflow:hidden}'
+			. '.wee-studio__item{display:inline-block;width:100%;box-sizing:border-box;margin:8px 0;background:#fff;border:2px solid transparent;border-radius:5.6px;box-shadow:0 2px 10px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.1);overflow:hidden;break-inside:avoid;transition:.3s ease-in-out}'
+			. '.wee-studio__side nav a[hidden]{display:none}'
+			. '.wee-studio__item[hidden]{display:none}.wee-studio__item:hover{border-color:' . $b . '}'
+			. '.wee-studio__shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:' . $t . '}'
+			. '.wee-studio__shot iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none;background:#fff}'
+			. '.wee-studio__bar{display:flex;justify-content:space-between;align-items:center;height:50px;padding:0 10px;border-top:1px solid #efefef;background:#fff;color:#32373c;font-weight:600;box-sizing:border-box}'
+			. '.wee-studio__bar h3{margin:0 3px;padding:0;font-size:13.6px;line-height:1.3;letter-spacing:-.01em;font-weight:600;color:#32373c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+			. '.wee-studio__bar form{margin:0 -3px;flex-shrink:0}'
+			. '.wee-studio__act{display:inline-flex;justify-content:center;align-items:center;box-sizing:border-box;width:30px;height:30px;margin:0 6px;padding:0;border:0;border-radius:0;background:#93999f;color:#fff;cursor:pointer;transition:background .2s cubic-bezier(.21,.6,.35,1)}'
+			. '.wee-studio__act .dashicons{font-size:13px;width:13px;height:13px;line-height:13px}.wee-studio__act:hover,.wee-studio__act:focus-visible{background:' . $b . ';outline:0}'
+			. '.wee-studio__act.is-done{background:#65bc7b;cursor:default}'
+			. '.wee-studio__empty{padding:40px;text-align:center;color:#646970;background:#fff;border-radius:5.6px;margin:27px 0 0 27px}.wee-studio__empty[hidden]{display:none}'
+			. '@media (max-width:1100px){.wee-studio__notes{flex-direction:column}.wee-studio__note{margin:0 2px 8px}.wee-studio__note--action{margin-left:2px}}'
+			. '@media (prefers-reduced-motion:reduce){.wee-studio *{transition:none!important}}';
+	}
+
+	/**
+	 * Studio page behaviour: type tabs, template list, search, preview scaling.
+	 */
+	public static function js(): string {
+		return '(function(){var g=document.getElementById("wee-studio-grid");if(!g){return;}var cards=[].slice.call(g.children),tabs=[].slice.call(document.querySelectorAll(".wee-studio__tabs li")),kits=[].slice.call(document.querySelectorAll(".wee-studio__side nav a")),q=document.getElementById("wee-studio-search"),none=document.getElementById("wee-studio-none"),on=document.querySelector(".wee-studio__tabs li.is-active"),kinds=(on?on.dataset.kinds:"").split(","),kit="";'
 			. 'function scale(){[].forEach.call(document.querySelectorAll(".wee-studio__shot"),function(s){var f=s.firstChild;if(f&&s.clientWidth){f.style.transform="scale("+(s.clientWidth/1280)+")";}});}'
-			. 'function apply(){var t=(q.value||"").toLowerCase(),n=0;cards.forEach(function(c){var ok=(!kind||c.dataset.kind===kind)&&(!k.value||c.dataset.kit===k.value)&&(!t||c.dataset.title.indexOf(t)>-1);c.hidden=!ok;if(ok)n++;});none.hidden=n>0;scale();}'
-			. 'tabs.forEach(function(b){b.addEventListener("click",function(){kind=b.dataset.kind;tabs.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});apply();});});'
-			. 'q.addEventListener("input",apply);k.addEventListener("change",apply);window.addEventListener("resize",scale);scale();})();</script></div>';
+			. 'function apply(){var t=(q.value||"").toLowerCase(),n=0,total=0,counts={};cards.forEach(function(c){if(kinds.indexOf(c.dataset.kind)>-1){counts[c.dataset.kit]=(counts[c.dataset.kit]||0)+1;total++;}});if(kit&&!counts[kit]){kit="";}'
+			. 'kits.forEach(function(a){var k=a.dataset.kit,m=k===""?total:(counts[k]||0);a.lastChild.textContent=m;a.hidden=k!==""&&m===0;a.classList.toggle("is-active",k===kit);});'
+			. 'cards.forEach(function(c){var ok=kinds.indexOf(c.dataset.kind)>-1&&(!kit||c.dataset.kit===kit)&&(!t||c.dataset.title.indexOf(t)>-1);c.hidden=!ok;if(ok){n++;}});none.hidden=n>0;scale();}'
+			. 'function pick(b){kinds=b.dataset.kinds.split(",");tabs.forEach(function(x){var o=x===b;x.classList.toggle("is-active",o);x.setAttribute("aria-pressed",o?"true":"false");});apply();}'
+			. 'tabs.forEach(function(b){b.addEventListener("click",function(){pick(b);});b.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(b);}});});'
+			. 'kits.forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();kit=a.dataset.kit;apply();});});'
+			. 'q.addEventListener("input",apply);window.addEventListener("resize",scale);scale();})();';
 	}
 
 	/**
@@ -344,8 +446,8 @@ final class Studio {
 	public static function save( array $item ): bool {
 		$tree = self::with_menus( $item['tree'], $item );
 
-		if ( in_array( $item['kind'], array( 'section', 'page' ), true ) ) {
-			$made = Library::create( $item['title'], $item['kind'], $tree );
+		if ( in_array( $item['kind'], array( 'section', 'page', 'off_canvas', 'form', 'slider' ), true ) ) {
+			$made = Library::create( $item['title'], 'page' === $item['kind'] ? 'page' : 'section', $tree );
 
 			if ( is_wp_error( $made ) || ! isset( $made['id'] ) ) {
 				return false;

@@ -300,7 +300,7 @@ final class Importer {
 		$parked = array();
 
 		foreach ( array_keys( $all ) as $other ) {
-			if ( (string) $other !== $slug && self::park( (string) $other ) ) {
+			if ( (string) $other !== $slug && ! Scopes::has_scope( (string) $other ) && self::park( (string) $other ) ) { // wee-patch-984: scoped kits stay published.
 				$parked[] = (string) $other;
 			}
 		}

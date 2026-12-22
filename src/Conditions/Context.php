@@ -31,6 +31,7 @@ final class Context {
 			'terms'      => array(),
 			'roles'      => array(),
 			'logged_in'  => false,
+			'demo'       => '',
 		) + self::shop_flags( false );
 	}
 

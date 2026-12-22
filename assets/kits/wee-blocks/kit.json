@@ -21127,6 +21127,358 @@
      }
     ]
    }
+  },
+  {
+   "key": "off-canvas-menu",
+   "title": "Off canvas: menu panel",
+   "studio": "off_canvas",
+   "tree": {
+    "version": 1,
+    "root": [
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "boxed",
+       "columnGap": 32,
+       "rowGap": 32
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "96px",
+         "right": "24px",
+         "bottom": "96px",
+         "left": "24px"
+        },
+        "backgroundColor": "var(--wee-color-surface)"
+       },
+       "mobile": {
+        "padding": {
+         "top": "64px",
+         "right": "20px",
+         "bottom": "64px",
+         "left": "20px"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthTablet": "",
+         "widthMobile": "1_1",
+         "verticalAlign": "start"
+        },
+        "children": [
+         {
+          "type": "heading",
+          "content": {
+           "text": "Menu in a side panel",
+           "level": "2"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-text)",
+            "fontFamily": "var(--wee-font-heading)",
+            "fontSize": "44px",
+            "fontWeight": "700",
+            "textAlign": "center",
+            "letterSpacing": "-0.02em",
+            "lineHeight": "1.1",
+            "margin": "0"
+           },
+           "mobile": {
+            "fontSize": "30px"
+           }
+          }
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "A button that slides a panel in from the side. The panel holds your menu and a short note.",
+           "tag": "p"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-text)",
+            "fontSize": "18px",
+            "lineHeight": "1.6",
+            "textAlign": "center",
+            "margin": "16px auto 32px",
+            "maxWidth": "560px"
+           },
+           "mobile": {
+            "fontSize": "16px"
+           }
+          }
+         },
+         {
+          "type": "off-canvas",
+          "content": {
+           "label": "Open menu",
+           "side": "right",
+           "menu": "0",
+           "body": "<p>Need help? Write to us any time.</p>"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "form-contact",
+   "title": "Form: contact",
+   "studio": "form",
+   "tree": {
+    "version": 1,
+    "root": [
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "boxed",
+       "columnGap": 32,
+       "rowGap": 32
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "96px",
+         "right": "24px",
+         "bottom": "96px",
+         "left": "24px"
+        },
+        "backgroundColor": "var(--wee-color-surface)"
+       },
+       "mobile": {
+        "padding": {
+         "top": "64px",
+         "right": "20px",
+         "bottom": "64px",
+         "left": "20px"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthTablet": "",
+         "widthMobile": "1_1",
+         "verticalAlign": "start"
+        },
+        "children": [
+         {
+          "type": "heading",
+          "content": {
+           "text": "Contact us",
+           "level": "2"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-text)",
+            "fontFamily": "var(--wee-font-heading)",
+            "fontSize": "44px",
+            "fontWeight": "700",
+            "textAlign": "center",
+            "letterSpacing": "-0.02em",
+            "lineHeight": "1.1",
+            "margin": "0"
+           },
+           "mobile": {
+            "fontSize": "30px"
+           }
+          }
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "Three fields and a button. Messages go to the site admin email.",
+           "tag": "p"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-text)",
+            "fontSize": "18px",
+            "lineHeight": "1.6",
+            "textAlign": "center",
+            "margin": "16px auto 32px",
+            "maxWidth": "560px"
+           },
+           "mobile": {
+            "fontSize": "16px"
+           }
+          }
+         },
+         {
+          "type": "form",
+          "content": {
+           "fields": [
+            {
+             "label": "Name",
+             "type": "text",
+             "required": true,
+             "options": ""
+            },
+            {
+             "label": "Email",
+             "type": "email",
+             "required": true,
+             "options": ""
+            },
+            {
+             "label": "Message",
+             "type": "textarea",
+             "required": true,
+             "options": ""
+            }
+           ],
+           "button": "Send message"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "slider-hero",
+   "title": "Slider: three slides",
+   "studio": "slider",
+   "tree": {
+    "version": 1,
+    "root": [
+     {
+      "type": "container",
+      "content": {
+       "tag": "section",
+       "contentWidth": "boxed",
+       "columnGap": 32,
+       "rowGap": 32
+      },
+      "style": {
+       "desktop": {
+        "padding": {
+         "top": "96px",
+         "right": "24px",
+         "bottom": "96px",
+         "left": "24px"
+        },
+        "backgroundColor": "var(--wee-color-surface)"
+       },
+       "mobile": {
+        "padding": {
+         "top": "64px",
+         "right": "20px",
+         "bottom": "64px",
+         "left": "20px"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "column",
+        "content": {
+         "width": "1_1",
+         "widthTablet": "",
+         "widthMobile": "1_1",
+         "verticalAlign": "start"
+        },
+        "children": [
+         {
+          "type": "heading",
+          "content": {
+           "text": "Latest news",
+           "level": "2"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-text)",
+            "fontFamily": "var(--wee-font-heading)",
+            "fontSize": "44px",
+            "fontWeight": "700",
+            "textAlign": "center",
+            "letterSpacing": "-0.02em",
+            "lineHeight": "1.1",
+            "margin": "0"
+           },
+           "mobile": {
+            "fontSize": "30px"
+           }
+          }
+         },
+         {
+          "type": "text",
+          "content": {
+           "html": "A slider with arrows and dots. Add an image and a caption to every slide.",
+           "tag": "p"
+          },
+          "style": {
+           "desktop": {
+            "color": "var(--wee-color-text)",
+            "fontSize": "18px",
+            "lineHeight": "1.6",
+            "textAlign": "center",
+            "margin": "16px auto 32px",
+            "maxWidth": "560px"
+           },
+           "mobile": {
+            "fontSize": "16px"
+           }
+          }
+         },
+         {
+          "type": "slider",
+          "content": {
+           "slides": [
+            {
+             "title": "Slide 1",
+             "image": {
+              "id": 0,
+              "url": "",
+              "alt": ""
+             },
+             "caption": "First slide"
+            },
+            {
+             "title": "Slide 2",
+             "image": {
+              "id": 0,
+              "url": "",
+              "alt": ""
+             },
+             "caption": "Second slide"
+            },
+            {
+             "title": "Slide 3",
+             "image": {
+              "id": 0,
+              "url": "",
+              "alt": ""
+             },
+             "caption": "Third slide"
+            }
+           ],
+           "autoplay": false,
+           "interval": 5,
+           "arrows": true,
+           "dots": true
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
   }
  ],
  "posts": [],

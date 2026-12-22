@@ -23,6 +23,7 @@ final class Page {
 		self::$hooked = true;
 		add_filter( 'wee_builder_admin_pages', array( self::class, 'shell_pages' ) );
 		add_action( 'admin_post_wee_license', array( self::class, 'handle' ) );
+		add_filter( 'wee_builder_admin_registration', array( self::class, 'registration' ) );
 	}
 
 	/**
@@ -44,6 +45,15 @@ final class Page {
 		);
 
 		return $pages;
+	}
+
+	/**
+	 * Header badge: registered when Pro may run (licensing off counts as registered).
+	 *
+	 * @param mixed $current Value so far.
+	 */
+	public static function registration( $current ): string {
+		return License::allows_pro() ? 'registered' : 'unregistered';
 	}
 
 	public static function url( string $notice = '' ): string {

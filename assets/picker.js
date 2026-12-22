@@ -156,6 +156,9 @@
 		if ( kind === 'post_type' ) {
 			return selectControl( cfg.postTypes || [], value, onChange );
 		}
+		if ( kind === 'demo' ) {
+			return selectControl( cfg.demos || [], value, onChange );
+		}
 		if ( kind === 'role' ) {
 			return selectControl( cfg.roles || [], value, onChange );
 		}

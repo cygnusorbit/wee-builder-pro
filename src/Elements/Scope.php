@@ -31,6 +31,20 @@ final class Scope {
 	private static int $loop_index = 0;
 
 	/**
+	 * The document being rendered for the editor (wee-patch-972).
+	 */
+	private static int $document = 0;
+
+	/**
+	 * `wee_builder_render_document`: remember which document the editor is rendering.
+	 *
+	 * @param int $post_id Document id.
+	 */
+	public static function for_document( int $post_id ): void {
+		self::$document = max( 0, $post_id );
+	}
+
+	/**
 	 * Whether this render is for the editor canvas (or another admin/REST view).
 	 */
 	public static function is_preview(): bool {
@@ -111,6 +125,13 @@ final class Scope {
 
 		if ( $filtered instanceof WP_Post ) {
 			return $filtered;
+		}
+
+		// wee-patch-972: the post the person came from (admin bar -> editor).
+		$chosen = \WeeBuilderPro\Admin\TemplateEntry::preview_for( self::$document );
+
+		if ( $chosen instanceof WP_Post ) {
+			return $chosen;
 		}
 
 		$posts = get_posts(

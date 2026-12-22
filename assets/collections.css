@@ -1,0 +1,40 @@
+/* Collections screens: Off Canvas, Icons, Forms, Sliders, Library (patch 980) */
+.wee-col{max-width:1180px}
+.wee-col__nav ul{display:flex;gap:4px;margin:16px 0;padding:0;list-style:none;border-bottom:1px solid #dcdcde;flex-wrap:wrap}
+.wee-col__nav a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 18px;text-decoration:none;color:#50575e;font-size:13px;border-bottom:2px solid transparent}
+.wee-col__nav a.is-active,.wee-col__nav a:hover{color:#2271b1;border-bottom-color:#2271b1}
+.wee-col__box{background:#fff;border:1px solid #dcdcde;border-radius:6px;padding:24px;margin-bottom:20px}
+.wee-col__box h1{margin:0 0 8px;font-size:24px}
+.wee-col__create{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.wee-col__create select,.wee-col__create .wee-col__name{height:40px;min-width:220px;border-radius:5px}
+.wee-col__create .wee-col__name{flex:1 1 280px}
+.wee-col__btn{height:40px;padding:0 22px!important}
+.wee-col__list td,.wee-col__list th{padding:10px 12px}
+.wee-col__type{width:160px}
+.wee-col__upload{display:flex;gap:8px;align-items:center;margin-top:8px}
+@media (max-width:600px){.wee-col__box{padding:16px}.wee-col__create select,.wee-col__create .wee-col__name,.wee-col__btn{width:100%}}
+
+/* patch 982: status pill */
+.wee-col__pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.wee-col__pill--good{background:#d7f0dd;color:#1a6b34}
+.wee-col__pill--warn{background:#fcefc7;color:#8a5a00}
+
+/* 1074 Avada layout */
+.wee-col__box{display:flex;gap:44px;align-items:flex-start;background:#fff;border:0;border-radius:5.6px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.1);padding:44.8px 22.4px;margin:27.2px 0 0}
+.wee-col__intro{flex:1 1 50%;padding-left:4px}
+.wee-col__box h1{margin:0 0 14.4px;padding:0;font-size:28.8px;line-height:1.3;font-weight:600;color:#32373c}
+.wee-col__intro p{margin:0 0 16px;font-size:16px;line-height:1.7;color:#555d66}
+.wee-col__note{display:flex;align-items:center;gap:8px;background:#f8f8f8;border-radius:11.2px;padding:22.4px}
+.wee-col__note p{margin:0;font-size:16px;line-height:1.7;color:#555d66}
+.wee-col__note .dashicons{color:#198fd9;font-size:19px;width:19px;height:19px;flex:0 0 auto}
+.wee-col__create{flex:1 1 50%;display:flex;flex-direction:column;gap:16px;margin:0;padding-right:4px}
+.wee-col__create select,.wee-col__create .wee-col__name{width:100%;min-width:0;height:42px;flex:none;border:1px solid #dfdfdf;border-radius:5.6px;padding:6.4px 12.8px;font-size:16px;background:#fff;box-sizing:border-box}
+.wee-col__btn{width:100%;height:40px;padding:0 22px!important;border-radius:5.6px!important;font-size:16px!important;font-weight:600!important;background:#198fd9!important;border-color:#198fd9!important}
+.wee-col__views{float:none;margin:27.2px 0 0;padding:0;font-size:12.8px}
+.wee-col__list{margin-top:8px}
+.wee-col__list th,.wee-col__list td{font-size:14px;color:#2c3338}
+@media (max-width:900px){.wee-col__box{flex-direction:column;gap:24px;padding:24px 16px}.wee-col__intro,.wee-col__create{flex:none;width:100%;padding:0}}
+
+/* 1075 */
+.wee-col .wee-col__create select,.wee-col .wee-col__create .wee-col__name{height:42px!important;min-height:42px!important;line-height:1.4!important}
+.wee-col .wee-col__btn{height:40px!important;min-height:40px!important;line-height:38px!important}

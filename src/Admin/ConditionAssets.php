@@ -49,6 +49,7 @@ final class ConditionAssets {
 			'types'     => $types,
 			'postTypes' => $post_types,
 			'roles'     => $roles,
+			'demos'     => \WeeBuilderPro\Demos\Scopes::options(),
 			'i18n'      => array(
 				'choose'    => __( 'Choose…', 'wee-builder-pro' ),
 				'search'    => __( 'Search…', 'wee-builder-pro' ),

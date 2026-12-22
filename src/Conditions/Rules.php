@@ -38,6 +38,7 @@ final class Rules {
 			'author_id'  => array( 'label' => __( 'Specific author', 'wee-builder-pro' ), 'value' => 'user', 'weight' => 8 ),
 			'term'       => array( 'label' => __( 'Taxonomy term (taxonomy:id)', 'wee-builder-pro' ), 'value' => 'term', 'weight' => 8 ),
 			'post'       => array( 'label' => __( 'Specific post or page (ID)', 'wee-builder-pro' ), 'value' => 'id', 'weight' => 9 ),
+			'demo'       => array( 'label' => __( 'Demo (own address)', 'wee-builder-pro' ), 'value' => 'demo', 'weight' => 10 ),
 		);
 
 		$types += self::shop_types();
@@ -131,6 +132,7 @@ final class Rules {
 			case 'term':
 				return 1 === preg_match( '/^[a-z0-9_-]{1,32}:[1-9][0-9]{0,9}$/', $value ) ? $value : null;
 			case 'role':
+			case 'demo':
 				$key = sanitize_key( $value );
 
 				return '' !== $key ? $key : null;

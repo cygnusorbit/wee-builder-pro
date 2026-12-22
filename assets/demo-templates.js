@@ -95,7 +95,7 @@
 
 		var modal = e.target.closest( '.wee-tpl-modal' );
 
-		if ( modal && ( e.target === modal || e.target.closest( '.wee-tpl-modal__close' ) ) ) {
+		if ( modal && ( e.target === modal || e.target.closest( '.wee-tpl-modal__close, .wee-tpl-modal__done' ) ) ) {
 			closeModal( modal );
 		}
 	} );
