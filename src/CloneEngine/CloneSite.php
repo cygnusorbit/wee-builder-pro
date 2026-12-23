@@ -581,8 +581,10 @@ final class CloneSite {
 				continue;
 			}
 
-			$vw = 0;
-			$vo = 0;
+			$vw  = 0;
+			$vo  = 0;
+			$led = array(); // 1097: leaves whose width is far off.
+			$gl  = array(); // 1098: gaps that were corrected.
 			$gw = 0;
 			$go = 0;
 			foreach ( $src as $i => $leaf ) {
@@ -591,6 +593,9 @@ final class CloneSite {
 					continue;
 				}
 				++$vw;
+				if ( abs( (float) $real[2] - (float) $cl[ $i ]['w'] ) > 40 && count( $led ) < 12 ) {
+					$led[] = array( 'i' => $i, 'src' => substr( (string) ( $leaf['s'] ?? '' ), 0, 24 ), 'clone' => substr( (string) ( $cl[ $i ]['s'] ?? '' ), 0, 24 ), 'real' => array_map( 'round', array_slice( $real, 0, 4 ) ), 'got' => array( round( (float) $cl[ $i ]['y'] ), round( (float) $cl[ $i ]['w'] ), round( (float) $cl[ $i ]['h'] ) ) );
+				}
 				if ( abs( (float) $real[2] - (float) $cl[ $i ]['w'] ) <= self::TOL ) {
 					++$vo;
 				} elseif ( (float) $real[2] > 0 ) {
@@ -606,12 +611,31 @@ final class CloneSite {
 					continue;
 				}
 				$gr = (float) $real[1] - ( (float) $pr[1] + (float) $pr[3] );
-				$gc = (float) $cl[ $i ]['y'] - ( (float) $cl[ $i - 1 ]['y'] + (float) $cl[ $i - 1 ]['h'] );
+				// 1094: a line-height difference is not a gap: centre the clone box on the source height when only the height differs a little.
+				$cy  = (float) $cl[ $i ]['y'];
+				$ch  = (float) $cl[ $i ]['h'];
+				if ( (float) $real[3] < 40 && abs( $ch - (float) $real[3] ) <= 12 ) {
+					$cy += ( $ch - (float) $real[3] ) / 2;
+				}
+				$py = (float) $cl[ $i - 1 ]['y'];
+				$ph = (float) $cl[ $i - 1 ]['h'];
+				if ( (float) $pr[3] < 40 && abs( $ph - (float) $pr[3] ) <= 12 ) {
+					$py += ( $ph - (float) $pr[3] ) / 2;
+					$ph  = (float) $pr[3];
+				}
+				$gc = $cy - ( $py + $ph );
+				// 1099: boxes of very different heights are not the same thing; their gap says nothing about spacing.
+				if ( abs( (float) $pr[3] - (float) $cl[ $i - 1 ]['h'] ) > 40 || abs( (float) $real[3] - (float) $cl[ $i ]['h'] ) > 40 ) {
+					continue;
+				}
 				if ( $gr < -2 || $gc < -2 || $gr > 160 || $gc > 260 ) {
 					continue;
 				}
 				++$gw;
 				$d = $gr - $gc;
+				if ( abs( $d ) > self::TOL && count( $gl ) < 40 ) {
+					$gl[] = array( 'i' => $i, 'prev' => substr( (string) ( $src[ $i - 1 ]['s'] ?? '' ), 0, 16 ), 'leaf' => substr( (string) ( $leaf['s'] ?? '' ), 0, 16 ), 'src_gap' => round( $gr ), 'clone_gap' => round( $gc ), 'prev_h' => array( round( (float) $pr[3] ), round( (float) $cl[ $i - 1 ]['h'] ) ), 'leaf_h' => array( round( (float) $real[3] ), round( $ch ) ) );
+				}
 				if ( abs( $d ) <= self::TOL ) {
 					++$go;
 					continue;
@@ -646,6 +670,8 @@ final class CloneSite {
 				'boxes'         => $bs['aligned'] ? $bs['ok'] . '/' . $bs['total'] . ' (skipped ' . $bs['skipped'] . ', undone ' . $bs['reverted'] . ')' : 'not aligned',
 				'page_height'   => array( 'source' => (int) round( $ds ), 'clone' => (int) round( $dc ) ),
 				'sections'      => $bs['sections'],
+				'ledger'        => $led,
+				'gap_ledger'    => $gl,
 				'leaves_source' => count( $src ),
 				'leaves_clone'  => count( $cl ),
 			);

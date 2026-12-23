@@ -369,6 +369,7 @@ class LoopGrid extends ThemeElement {
 			. '.wee-loop-grid--equal>.wee-loop-item{display:flex}.wee-loop-grid--equal>.wee-loop-item>.wee-builder{display:flex;flex:1;min-width:0}.wee-loop-grid--equal>.wee-loop-item>.wee-builder>*{flex:1;min-width:0}'
 			. '.wee-loop-grid--lines{border-top:1px solid var(--wee-color-line,#2a2b30);border-left:1px solid var(--wee-color-line,#2a2b30)}'
 			. '.wee-loop-grid--lines>.wee-loop-item{border-right:1px solid var(--wee-color-line,#2a2b30);border-bottom:1px solid var(--wee-color-line,#2a2b30);min-width:0}'
+			. '.wee-loop-grid--lines a.wee-column:hover{transform:none}'
 			. '[data-wee-filter][data-sticky]{position:sticky;top:var(--wee-sticky-top,49px);z-index:5;margin:0;padding:8px 12px;border:1px solid var(--wee-color-line,#2a2b30);border-bottom:0;background:color-mix(in srgb,var(--wee-color-bg,#121316) 70%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}'
 			. '@media(max-width:1024px){.wee-loop-grid{grid-template-columns:repeat(min(var(--wee-cols,3),2),minmax(0,1fr))}.wee-loop-grid--dense{grid-template-columns:repeat(6,80px);justify-content:start}}'
 			. '@media(max-width:640px){.wee-loop-grid{grid-template-columns:minmax(0,1fr)}.wee-loop-grid--dense{grid-template-columns:repeat(4,72px);justify-content:start;gap:12px!important}}</style>';

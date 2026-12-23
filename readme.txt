@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,64 @@ Wee-Builder Pro is part of the WeellooW family: WeellooW (theme), Wee-Builder (b
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.7 =
+* Clone Engine: when the source page's main area clips sideways, the sections taken out of it keep that clip in the same views.
+* Clone Engine: a padded, centred wrapper around a row with negative side margins stays a box of its own, so the row no longer sticks out of the page.
+* Clone Engine: a box that clips its overflow sideways keeps the clip, so decorative rows that stick out of it no longer widen the page.
+* Clone Engine: the nesting budget follows the builder's 14 levels (was 12), so boxes nested 11 or 12 deep keep their layout instead of being flattened.
+* Clone Engine: a small square filled or bordered box that only holds an icon (a step badge) keeps its width and height.
+* Clone Engine: a box whose children are all absolutely positioned (an image slider) keeps its measured height instead of collapsing.
+* Clone Engine: container items of a column that is a flex row (a list of stats) take their content's width instead of the full row.
+* Clone Engine: a styled box one level past the nesting budget whose only content is absolute overlays keeps its background, radius and height instead of being flattened.
+* Clone Engine: a box that held a video, canvas or iframe keeps that element's height, so demo panels no longer collapse to zero.
+* Clone Engine: a section that holds decorative layers sticking out of it clips them (overflow hidden), so the clone no longer scrolls sideways.
+* Clone Engine: an empty absolutely positioned layer (grid, glow, backdrop) is cloned as an absolute layer inside its positioned parent instead of an in-flow box, so it no longer adds its height to the section.
+* Clone Engine: an empty absolutely positioned or fixed layer (backdrop, glow) no longer keeps a height of its own in the capture.
+* Clone Engine: a box hidden or changed at tablet but matching desktop again at mobile now says so for mobile (tablet rules no longer leak down).
+* Clone Engine: the top and bottom margin of a dissolved wrapper box is handed to its first and last element per view, so tablet and mobile spacing matches the source.
+* Clone Engine: a text + icon row rebuilt as a link button keeps its own font size, line height, margin and gap at tablet and mobile.
+* Clone Engine: a one-line row kept on one line at desktop still wraps at tablet and mobile when its own capture wraps there.
+* Clone Engine: a box whose only children are empty boxes keeps its captured height per view (icon-style buttons around a masked logo no longer collapse).
+* Clone Engine: an empty box that gets its size from its own CSS (a masked logo, a fixed-height spacer) keeps that height instead of collapsing to zero.
+* Clone Engine: a desktop element that is missing from the tablet or mobile capture is hidden at that width, and an element that only a tablet or mobile capture has (a separate responsive version of a sidebar or menu) is built and shown at those widths only.
+* Clone Engine: a position, offset or overflow that exists on desktop and is gone at tablet or mobile is reset for that view (an absolutely placed sidebar list no longer collapses its column).
+* Clone Engine: a one-line wrapping row whose rounded column widths add up to more than 100% (six sixths) keeps its items on one line instead of wrapping the last one.
+* Clone Engine: a flex item pushed to the end of its row by `margin-left:auto` keeps `auto` instead of a fixed pixel margin, so the item no longer wraps once the siblings are snapped to columns.
+* Clone Engine keeps the text of list items whose bullet icon is positioned outside the item (pricing feature lists were coming out empty).
+* Clone Engine capture keeps the height of grid cells sized by aspect-ratio (icon grids came out too short).
+* Clone Engine capture ignores a bottom margin that is flush with its parent and takes no space in the source (cards were rebuilt 32 px too tall).
+* Clone Engine capture no longer drops plain text nodes (a stray `if` had split the element-kind chain in the page extractor).
+* Clone Engine keeps one-line labels in icon + text rows on one line (white-space: nowrap).
+* Clone Engine keeps a one-line icon + text row on one line (no flex-wrap), so rebuilt rows do not grow taller than the source.
+* Clone Engine's gutter wrapper check also holds per view and with a full-width cap.
+* Clone Engine keeps the width of a box centred with auto margins (it was filling its parent).
+* Clone Engine keeps an empty illustration column in a flex or grid row as a spacer, so the content beside it stays in its half of the row.
+* Clone Engine drops a gutter wrapper (equal side padding and negative margin) that holds one box, saving nesting levels so deep boxes keep their fill, padding and radius.
+* Clone Engine copies white-space and overflow-wrap of text, so code lines wrap like the source.
+* Clone Engine keeps bordered or filled form fields (an input with an icon): as a box, or past the nesting limit as one styled button with the field's border, fill, size and icon.
+* Clone Engine rebuilds form fields like the source: icon inline, same height and width, and the input's own placeholder text.
+* Clone Engine keeps the margin the browser used between block-level siblings and through block wrappers: collapsed margins are no longer added together in the rebuilt page.
+* Clone Engine page loads wait for the document to be ready and up to 15 seconds of quiet network, then continue, so sites with constant background requests no longer time out.
+* Clone Engine keeps rows of buttons and card rows that fill their row as columns; only centred, wrapping lists of small boxes or text keep their own item widths.
+* Clone Engine turns a short link row with an icon into a link-style button at any nesting depth, not only in deep boxes.
+* Clone Engine capture keeps the icon of a short link that ends in an icon (such as a "More" link with an arrow) as a link-style button with its icon.
+* Clone Engine no longer caps a row that bleeds over its parent's padding at 100% width, so rows with negative side margins keep the source width.
+* Clone Engine keeps a centred, wrapping row of small items (a pill list) as a flex flow with each item's own width, instead of snapping the items to column fractions.
+* Clone Engine capture treats a bordered link with an icon and a label as a button, so pill links keep their border, padding and icon.
+* Clone Engine capture leaves screen-reader-only text out of headings and button labels too, so a heading no longer repeats its hidden label.
+* Clone Engine turns a deeply nested link row (text and icon) into a link-style button with the icon, so the icon stays on the text's line; capture keeps the target of a link box.
+* Clone Engine capture leaves out screen-reader-only text inside a text (for example a hidden "Link to ..." label), so it no longer shows as an extra visible line.
+* Clone Engine keeps the width of a box that sits in a flex row and is much narrower than the row, so it no longer stretches and squeezes the text next to it.
+* Clone Engine keeps a centred block at its captured maximum width instead of shrinking it to its content (width 100% with the maximum width).
+* Cards in a Loop Grid with the lines style no longer lift on hover, so the accent line on the first row is no longer hidden under the heading above it.
+* Clone Engine keeps a row's negative side margins (the bleed over its parent's padding) at tablet and mobile widths, so cards no longer wrap their text more than the source.
+* Clone Engine no longer corrects spacing between text boxes that are very different heights in the clone and the source.
+* Clone Engine runs list the gaps they corrected with the source and clone values.
+* Clone Engine runs list the leaves whose width is far from the source, so a wrongly paired text is easy to see.
+* Clone Engine corrections no longer turn a line-height difference between short text lines into extra spacing.
+* Lattice header: drop-down links use the reference's muted text colour (Drop-down link color setting on all four menus).
+* Clone Engine capture keeps absolutely positioned badges and images inside cards in place, so cards no longer grow taller than the source.
 
 = 1.0.6 =
 * Editing a page's Single template from the admin bar now previews that page, not the newest blog post.

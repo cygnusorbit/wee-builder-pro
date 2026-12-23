@@ -19,7 +19,7 @@ export default async ({ page, context }) => {
 	const out = { url: context.url, views: {} };
 	for (const [name, w] of context.widths) {
 		await page.setViewport({ width: w, height: 900 });
-		await page.goto(context.url, { waitUntil: 'networkidle2', timeout: 45000 });
+		await page.goto(context.url, { waitUntil: 'domcontentloaded', timeout: 45000 }); if (page.waitForNetworkIdle) { await page.waitForNetworkIdle({ idleTime: 500, concurrency: 2, timeout: 15000 }).catch(() => {}); } // 1116
 		await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 50)); } window.scrollTo(0, 0); });
 		await sleep(context.settle);
 		out.views[name] = await page.evaluate(context.extract);
@@ -40,7 +40,7 @@ export default async ({ page, context }) => {
 	const out = {};
 	for (const [name, w] of context.widths) {
 		await page.setViewport({ width: w, height: 900 });
-		await page.goto(context.url, { waitUntil: 'networkidle2', timeout: 45000 });
+		await page.goto(context.url, { waitUntil: 'domcontentloaded', timeout: 45000 }); if (page.waitForNetworkIdle) { await page.waitForNetworkIdle({ idleTime: 500, concurrency: 2, timeout: 15000 }).catch(() => {}); } // 1116
 		await sleep(context.settle);
 		out[name] = await page.evaluate(context.leaves);
 		out[name + ':boxes'] = await page.evaluate(context.boxes);
@@ -87,7 +87,7 @@ export default async ({ page, context }) => {
 		const shots = [];
 		const heights = [];
 		for (const u of [context.src, context.draft]) {
-			await page.goto(u, { waitUntil: 'networkidle2', timeout: 45000 });
+			await page.goto(u, { waitUntil: 'domcontentloaded', timeout: 45000 }); if (page.waitForNetworkIdle) { await page.waitForNetworkIdle({ idleTime: 500, concurrency: 2, timeout: 15000 }).catch(() => {}); } // 1116
 			await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); } window.scrollTo(0, 0); });
 			await sleep(context.settle);
 			await page.keyboard.press('Escape').catch(() => {});

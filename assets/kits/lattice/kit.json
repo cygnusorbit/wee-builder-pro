@@ -50081,6 +50081,7 @@
             "textTransform": "uppercase",
             "lineHeight": "16.5px",
             "color": "var(--wee-color-text)",
+            "weeNavSubColor": "color-mix(in srgb, var(--wee-color-text) 60%, transparent)",
             "height": "48px"
            },
            "tablet": {
@@ -50118,6 +50119,7 @@
             "textTransform": "uppercase",
             "lineHeight": "16.5px",
             "color": "var(--wee-color-text)",
+            "weeNavSubColor": "color-mix(in srgb, var(--wee-color-text) 60%, transparent)",
             "height": "48px"
            },
            "tablet": {
@@ -50154,6 +50156,7 @@
             "textTransform": "uppercase",
             "lineHeight": "16.5px",
             "color": "var(--wee-color-text)",
+            "weeNavSubColor": "color-mix(in srgb, var(--wee-color-text) 60%, transparent)",
             "height": "48px",
             "margin": "0 0 0 13px",
             "flexGrow": "1"
@@ -50187,6 +50190,7 @@
             "textTransform": "uppercase",
             "lineHeight": "16.5px",
             "color": "var(--wee-color-text)",
+            "weeNavSubColor": "color-mix(in srgb, var(--wee-color-text) 60%, transparent)",
             "height": "48px"
            }
           },

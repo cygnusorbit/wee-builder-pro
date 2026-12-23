@@ -31,11 +31,26 @@ final class Recon {
 
 	private const LAYOUT_KEYS = array( 'display', 'flexDirection', 'justifyContent', 'alignItems', 'flexWrap', 'gap' );
 
-	/** A box nested deeper than this is flattened: container + column + element must fit Tree::MAX_DEPTH (12). */
-	private const MAX_BOX_DEPTH = 10;
+	/** A box nested deeper than this is flattened: container + column + element must fit Tree::MAX_DEPTH (14). */
+	private const MAX_BOX_DEPTH = 12;
 
 	/** @var array<string,array<string,array<string,mixed>>> Other views indexed by path id. */
 	private array $alt = array( 'tablet' => array(), 'mobile' => array() );
+
+	/** @var array<string,array<string,bool>> 1142: desktop nodes missing from a view (hidden there), by view and path. */
+	private array $gone = array( 'tablet' => array(), 'mobile' => array() );
+
+	/** @var array<string,array<string,array<string,mixed>>> 1142: nodes only a tablet/mobile capture has, by desktop parent path then own path. */
+	private array $only = array();
+
+	/** @var array<string,mixed> 1143: desktop nodes by path, and path closures (a path and all its ancestors) per capture. */
+	private array $dps = array();
+
+	/** @var array<string,bool> */
+	private array $dcl = array();
+
+	/** @var array<string,array<string,bool>> */
+	private array $acl = array();
 
 	/** @var array<string,int> */
 	private array $count = array();
@@ -99,6 +114,22 @@ final class Recon {
 				$self->doc_h[ 'tablet' === $view ? 'tb' : 'mb' ] = (float) ( $views[ $view ]['root']['r'][3] ?? 0 );
 			}
 		}
+		// 1142: which nodes exist in one view only.
+		$raw = array();
+		foreach ( array( 'tablet', 'mobile' ) as $view ) {
+			if ( isset( $views[ $view ]['root'] ) && is_array( $views[ $view ]['root'] ) ) {
+				$raw[ $view ] = array();
+				$self->raw_index( $views[ $view ]['root'], $raw[ $view ] );
+			}
+		}
+		$dps = array(); // 1143
+		$self->raw_index( $desktop['root'], $dps );
+		$self->dps = $dps;
+		$self->dcl = $self->closure( $dps );
+		foreach ( $raw as $view => $idx ) {
+			$self->acl[ $view ] = $self->closure( $idx );
+		}
+		$self->diff_views( $desktop['root'], $raw );
 
 		$sections = array();
 		$tpl      = array();
@@ -291,6 +322,16 @@ final class Recon {
 				continue;
 			}
 			unset( $n['_src'] );
+			// 1112: a calc(100% + Npx) bleed width is not capped at 100%.
+			if ( isset( $n['style'] ) && is_array( $n['style'] ) ) {
+				$dw = (string) ( $n['style']['desktop']['width'] ?? '' );
+				foreach ( array( 'desktop', 'tablet', 'mobile' ) as $dv ) {
+					$vw = (string) ( $n['style'][ $dv ]['width'] ?? ( 'desktop' === $dv ? '' : $dw ) );
+					if ( 0 === strpos( $vw, 'calc(100% +' ) && '100%' === ( $n['style'][ $dv ]['maxWidth'] ?? '' ) ) {
+						unset( $n['style'][ $dv ]['maxWidth'] );
+					}
+				}
+			}
 			if ( ! empty( $n['children'] ) && is_array( $n['children'] ) ) {
 				$this->strip_src( $n['children'] );
 			}
@@ -436,9 +477,112 @@ final class Recon {
 					$n['c'][ $i ] = $this->normalise( $c );
 				}
 			}
+			$n = $this->collapse_margins( $n ); // 1118, 1119.
 		}
 
 		return $this->field( $n );
+	}
+
+	/**
+	 * 1118, 1119: the browser collapsed vertical margins (the larger counts) between block siblings and through block wrappers with no padding or border; the builder's flex columns never collapse them, so only the larger margin is kept and the others are zeroed.
+	 *
+	 * @param array<string,mixed> $n Node whose children are already normalised.
+	 * @return array<string,mixed>
+	 */
+	private function collapse_margins( array $n ): array { // 1119.
+		$block = in_array( (string) ( $n['d'] ?? '' ), array( 'block', 'flow-root', 'list-item' ), true );
+		if ( ! $block ) {
+			return $n;
+		}
+		foreach ( array( 'top', 'bottom' ) as $side ) { // Parent against its first (top) or last (bottom) child.
+			$kid = $this->through( $n, $side );
+			$own = $this->mval( $n, $side );
+			if ( null === $kid || $own <= 0 ) {
+				continue;
+			}
+			$in = $this->reach( $kid, $side );
+			if ( $in <= 0 ) {
+				continue;
+			}
+			if ( $in > $own ) {
+				$n['s']['margin'][ $side ] = '0px';
+			} else {
+				$i = 'top' === $side ? array_key_first( $n['c'] ) : array_key_last( $n['c'] );
+				$this->clear_reach( $n['c'][ $i ], $side );
+			}
+		}
+		$kids = (array) $n['c'];
+		for ( $i = 1; $i < count( $kids ); $i++ ) { // Block siblings.
+			$a = $kids[ $i - 1 ];
+			$b = $kids[ $i ];
+			if ( ! $this->flow_kid( $a ) || ! $this->flow_kid( $b ) ) {
+				continue;
+			}
+			$mb = $this->reach( $a, 'bottom' );
+			$mt = $this->reach( $b, 'top' );
+			if ( $mb <= 0 || $mt <= 0 ) {
+				continue;
+			}
+			$gap = (float) $b['r'][1] - ( (float) $a['r'][1] + (float) $a['r'][3] );
+			if ( abs( $gap - max( $mb, $mt ) ) > 1.5 || $mb + $mt - $gap < 1.5 ) {
+				continue;
+			}
+			if ( $mt > $mb ) {
+				$this->clear_reach( $kids[ $i - 1 ], 'bottom' );
+			} else {
+				$this->clear_reach( $kids[ $i ], 'top' );
+			}
+		}
+		$n['c'] = $kids;
+
+		return $n;
+	}
+
+	/** A child that takes part in block flow: it has a box, is not inline, not display contents. */
+	private function flow_kid( mixed $k ): bool {
+		$d = is_array( $k ) ? (string) ( $k['d'] ?? '' ) : '';
+
+		return is_array( $k ) && isset( $k['r'][1], $k['r'][3] ) && ! in_array( $d, array( 'contents', 'none', '' ), true ) && 0 !== strpos( $d, 'inline' ) && (float) $k['r'][3] > 0;
+	}
+
+	/** A positive pixel margin of a node, else 0. */
+	private function mval( array $n, string $side ): float {
+		$v = $n['s']['margin'][ $side ] ?? null;
+
+		return is_string( $v ) && preg_match( '/^\d+(\.\d+)?px$/', $v ) ? (float) $v : 0.0;
+	}
+
+	/** The first (top) or last (bottom) child whose margin reached the outside of this block: its edge equals the block's edge. */
+	private function through( array $n, string $side ): ?array {
+		if ( ! in_array( (string) ( $n['d'] ?? '' ), array( 'block', 'list-item' ), true ) || empty( $n['c'] ) || ! is_array( $n['c'] ) || ! isset( $n['r'][1], $n['r'][3] ) ) {
+			return null;
+		}
+		$k = 'top' === $side ? reset( $n['c'] ) : end( $n['c'] );
+		if ( ! $this->flow_kid( $k ) ) {
+			return null;
+		}
+		$en = (float) $n['r'][1] + ( 'top' === $side ? 0.0 : (float) $n['r'][3] );
+		$ek = (float) $k['r'][1] + ( 'top' === $side ? 0.0 : (float) $k['r'][3] );
+
+		return abs( $en - $ek ) <= 1.0 ? $k : null;
+	}
+
+	/** The margin that reaches the outside of a node on one side: its own or the larger one of a child that collapsed through it. */
+	private function reach( array $n, string $side ): float {
+		$kid = $this->through( $n, $side );
+
+		return max( $this->mval( $n, $side ), null === $kid ? 0.0 : $this->reach( $kid, $side ) );
+	}
+
+	/** Zeroes every margin that makes up the one reaching the outside on that side. */
+	private function clear_reach( array &$n, string $side ): void {
+		if ( $this->mval( $n, $side ) > 0 ) {
+			$n['s']['margin'][ $side ] = '0px';
+		}
+		if ( null !== $this->through( $n, $side ) ) {
+			$i = 'top' === $side ? array_key_first( $n['c'] ) : array_key_last( $n['c'] );
+			$this->clear_reach( $n['c'][ $i ], $side );
+		}
 	}
 
 	/**
@@ -491,10 +635,17 @@ final class Recon {
 		$s['flexDirection'] = 'row';
 		$s['alignItems']    = 'center';
 		$s['gap']           = round( $gap ) . 'px';
-		$s['minHeight']     = round( (float) $ir[3] - 2 * $bw ) . 'px';
+		$s['minHeight']     = round( (float) $ir[3] ) . 'px'; // 1122: border-box, the border counts.
+		$s['maxWidth']      = round( (float) $ir[2] ) . 'px';
+		foreach ( $icons as $ik => $ic ) { // 1122: the icon sits inline in the row.
+			foreach ( array( 'position', 'top', 'left', 'right', 'bottom' ) as $pk ) {
+				unset( $icons[ $ik ]['s'][ $pk ] );
+			}
+			$icons[ $ik ]['s']['margin'] = array( 'top' => '0px', 'right' => '0px', 'bottom' => '0px', 'left' => '0px' );
+		}
 		$s['padding']       = array( 'top' => '0px', 'right' => '24px', 'bottom' => '0px', 'left' => max( 0, round( (float) $icons[0]['r'][0] - (float) $ir[0] - $bw ) ) . 'px' );
 		$tx = (float) $ir[0] + $bw + $padl;
-		$ph = array( 'p' => (string) ( $n['p'] ?? '' ) . '.ph', 'tag' => 'span', 'hid' => 0, 'r' => array( $tx, (float) $ir[1] + ( (float) $ir[3] - 22 ) / 2, max( 40.0, (float) $ir[0] + (float) $ir[2] - $tx - 24 ), 22.0 ), 'd' => 'block', 'k' => 'text', 'h' => '<p>Search</p>', 's' => array( 'color' => $bcol, 'fontSize' => '16px', 'lineHeight' => '22px', 'textAlign' => 'left' ) );
+		$ph = array( 'p' => (string) ( $n['p'] ?? '' ) . '.ph', 'tag' => 'span', 'hid' => 0, 'r' => array( $tx, (float) $ir[1] + ( (float) $ir[3] - 22 ) / 2, max( 40.0, (float) $ir[0] + (float) $ir[2] - $tx - 24 ), 22.0 ), 'd' => 'block', 'k' => 'text', 'h' => '<p>' . esc_html( (string) ( $inp['ph'] ?? '' ) ) . '</p>', 's' => array( 'color' => $bcol, 'fontSize' => '16px', 'lineHeight' => '22px', 'textAlign' => 'left', 'margin' => array( 'top' => '0px', 'right' => '0px', 'bottom' => '0px', 'left' => '0px' ) ) ); // 1122.
 		$n['s']   = $s;
 		$n['fld'] = true;
 		$n['c']   = array_merge( $icons, array( $ph ) );
@@ -518,6 +669,36 @@ final class Recon {
 
 				while ( 1 === count( $inner ) && 'box' === ( $inner[0]['k'] ?? '' ) && ! in_array( $inner[0]['tag'] ?? '', array( 'section', 'article', 'nav', 'aside' ), true ) && ! $this->visual( $inner[0] ) ) {
 					$inner = $this->visible( $inner[0] );
+				}
+
+				$clip_views = array(); // 1166: the views in which <main> clips sideways.
+				if ( 'hidden' === ( $c['s']['overflow'] ?? '' ) ) {
+					$clip_views[] = 'desktop';
+				}
+				foreach ( array( 'tablet', 'mobile' ) as $cv ) {
+					if ( 'hidden' === ( $this->alt[ $cv ][ (string) ( $c['p'] ?? '' ) ]['s']['overflow'] ?? '' ) ) {
+						$clip_views[] = $cv;
+					}
+				}
+				if ( array() !== $clip_views ) {
+					$inner = array_map(
+						function ( $m ) use ( $clip_views ) {
+							if ( 'box' !== ( $m['k'] ?? '' ) ) {
+								return $m;
+							}
+							foreach ( $clip_views as $cv ) {
+								if ( 'desktop' === $cv ) {
+									if ( ! isset( $m['s']['overflow'] ) ) {
+										$m['s']['overflow'] = 'hidden';
+									}
+								} elseif ( isset( $this->alt[ $cv ][ (string) ( $m['p'] ?? '' ) ]['s'] ) && ! isset( $this->alt[ $cv ][ (string) $m['p'] ]['s']['overflow'] ) ) {
+									$this->alt[ $cv ][ (string) $m['p'] ]['s']['overflow'] = 'hidden';
+								}
+							}
+							return $m;
+						},
+						$inner
+					);
 				}
 
 				foreach ( $inner as $m ) {
@@ -567,6 +748,137 @@ final class Recon {
 		}
 
 		return false;
+	}
+
+	/**
+	 * 1143: every path and all of its ancestor paths.
+	 *
+	 * @param array<string,array<string,mixed>> $idx Nodes by path.
+	 * @return array<string,bool>
+	 */
+	private function closure( array $idx ): array {
+		$out = array();
+		foreach ( array_keys( $idx ) as $p ) {
+			$q = '';
+			foreach ( explode( '.', (string) $p ) as $i => $seg ) {
+				$q          = 0 === $i ? $seg : $q . '.' . $seg;
+				$out[ $q ] = true;
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * 1143: a desktop node lies on an ancestor path of this one, below its parent (the wrapper is only one level up here).
+	 */
+	private function under_desktop( string $cp, string $parent ): bool {
+		$q = '';
+		foreach ( explode( '.', $cp ) as $i => $seg ) {
+			$q = 0 === $i ? $seg : $q . '.' . $seg;
+			if ( $q !== $cp && strlen( $q ) > strlen( $parent ) && isset( $this->dps[ $q ] ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * 1142: every node of a raw capture by path.
+	 *
+	 * @param array<string,mixed>                $node Node.
+	 * @param array<string,array<string,mixed>> $into Result.
+	 */
+	private function raw_index( array $node, array &$into ): void {
+		if ( isset( $node['p'] ) ) {
+			$into[ (string) $node['p'] ] = $node;
+		}
+		foreach ( (array) ( $node['c'] ?? array() ) as $c ) {
+			if ( is_array( $c ) ) {
+				$this->raw_index( $c, $into );
+			}
+		}
+	}
+
+	/**
+	 * 1142: compare a desktop node's children with the same node in the other captures.
+	 *
+	 * @param array<string,mixed>                            $d   Desktop node.
+	 * @param array<string,array<string,array<string,mixed>>> $raw Raw captures by view and path.
+	 */
+	private function diff_views( array $d, array $raw ): void {
+		$p  = (string) ( $d['p'] ?? '' );
+		$dk = array();
+		foreach ( (array) ( $d['c'] ?? array() ) as $c ) {
+			if ( is_array( $c ) && isset( $c['p'] ) ) {
+				$dk[ (string) $c['p'] ] = $c;
+			}
+		}
+		foreach ( $raw as $view => $idx ) {
+			$a = $idx[ $p ] ?? null;
+			if ( ! is_array( $a ) || ! isset( $a['c'] ) || ! is_array( $a['c'] ) ) {
+				continue;
+			}
+			$ak = array();
+			foreach ( $a['c'] as $c ) {
+				if ( is_array( $c ) && isset( $c['p'] ) ) {
+					$ak[ (string) $c['p'] ] = $c;
+				}
+			}
+			foreach ( $dk as $cp => $c ) {
+				if ( ! isset( $ak[ $cp ] ) && ! isset( $this->acl[ $view ][ $cp ] ) ) {
+					$this->gone[ $view ][ $cp ] = true;
+				}
+			}
+			foreach ( $ak as $cp => $c ) {
+				if ( ! isset( $dk[ $cp ] ) && empty( $c['hid'] ) && ! isset( $this->dcl[ $cp ] ) && ! $this->under_desktop( (string) $cp, $p ) && ! isset( $this->only[ $p ][ $cp ] ) ) {
+					$this->only[ $p ][ $cp ] = $c;
+				}
+			}
+		}
+		foreach ( $dk as $c ) {
+			$this->diff_views( $c, $raw );
+		}
+	}
+
+	/**
+	 * 1142: nodes that only a tablet/mobile capture has, for this desktop parent.
+	 *
+	 * @param array<string,mixed> $n Parent.
+	 * @return array<int,array<string,mixed>>
+	 */
+	private function extras( array $n ): array {
+		$out = array();
+		foreach ( (array) ( $this->only[ (string) ( $n['p'] ?? '' ) ] ?? array() ) as $e ) {
+			$e        = $this->normalise( $e );
+			$e['_dh'] = 1;
+			$out[]    = $e;
+		}
+		return $out;
+	}
+
+	/**
+	 * 1142: put the extras among the children by their index in the DOM.
+	 *
+	 * @param array<int,array<string,mixed>> $kids  Children.
+	 * @param array<int,array<string,mixed>> $extra Extras.
+	 * @return array<int,array<string,mixed>>
+	 */
+	private function merge_extra( array $kids, array $extra ): array {
+		if ( array() === $extra ) {
+			return $kids;
+		}
+		$idx = static fn( array $k ): int => (int) substr( (string) strrchr( '.' . (string) ( $k['p'] ?? '0' ), '.' ), 1 );
+		$out = array();
+		foreach ( $kids as $k ) {
+			foreach ( $extra as $i => $e ) {
+				if ( $idx( $e ) < $idx( $k ) ) {
+					$out[] = $e;
+					unset( $extra[ $i ] );
+				}
+			}
+			$out[] = $k;
+		}
+		return array_merge( $out, array_values( $extra ) );
 	}
 
 	/**
@@ -645,6 +957,44 @@ final class Recon {
 	}
 
 	/**
+	 * A wrapper whose only style is left and right padding p with left and right margin -p, the same on every view.
+	 *
+	 * @param array<string,mixed> $k Box.
+	 */
+	private function neutral_gutter( array $k ): bool { // 1124.
+		$s = (array) ( $k['s'] ?? array() );
+		if ( '100%' === ( $s['maxWidth'] ?? '' ) ) { // 1127: a full-width cap changes nothing.
+			unset( $s['maxWidth'] );
+		}
+		if ( array() !== array_diff( array_keys( $s ), array( 'padding', 'margin' ) ) || ! isset( $s['padding'], $s['margin'] ) ) {
+			return false;
+		}
+		$pd = (array) $s['padding'];
+		$mg = (array) $s['margin'];
+		$pl = (float) ( $pd['left'] ?? 0 );
+		if ( $pl <= 0 || abs( (float) ( $pd['right'] ?? 0 ) - $pl ) > 0.01 || abs( (float) ( $pd['top'] ?? 0 ) ) > 0.01 || abs( (float) ( $pd['bottom'] ?? 0 ) ) > 0.01 ) {
+			return false;
+		}
+		if ( abs( (float) ( $mg['left'] ?? 0 ) + $pl ) > 0.01 || abs( (float) ( $mg['right'] ?? 0 ) + $pl ) > 0.01 || abs( (float) ( $mg['top'] ?? 0 ) ) > 0.01 || abs( (float) ( $mg['bottom'] ?? 0 ) ) > 0.01 ) {
+			return false;
+		}
+		foreach ( array( 'tablet', 'mobile' ) as $v ) {
+			$o = (array) ( $this->alt[ $v ][ (string) ( $k['p'] ?? '' ) ]['s'] ?? array() );
+			$vp = (array) ( $o['padding'] ?? $pd ); // 1128: this view's gutter must cancel as well.
+			$vm = (array) ( $o['margin'] ?? $mg );
+			$vw = (float) ( $vp['left'] ?? 0 );
+			if ( abs( (float) ( $vp['right'] ?? 0 ) - $vw ) > 0.01 || abs( (float) ( $vp['top'] ?? 0 ) ) > 0.01 || abs( (float) ( $vp['bottom'] ?? 0 ) ) > 0.01 || abs( (float) ( $vm['left'] ?? 0 ) + $vw ) > 0.01 || abs( (float) ( $vm['right'] ?? 0 ) + $vw ) > 0.01 || abs( (float) ( $vm['top'] ?? 0 ) ) > 0.01 || abs( (float) ( $vm['bottom'] ?? 0 ) ) > 0.01 ) {
+				return false;
+			}
+			if ( ( isset( $o['maxWidth'] ) && '100%' !== $o['maxWidth'] ) || ( isset( $o['width'] ) && 0 !== strpos( (string) $o['width'], 'calc(100%' ) && '100%' !== $o['width'] ) ) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/**
 	 * Folds a padding / max-width wrapper with one child box into that child.
 	 *
 	 * @param array<string,mixed> $k Box.
@@ -654,11 +1004,23 @@ final class Recon {
 		for ( $i = 0; $i < 3; $i++ ) {
 			$kids = $this->visible( $k );
 			$s    = (array) ( $k['s'] ?? array() );
+			if ( 1 === count( $kids ) && 'box' === ( $kids[0]['k'] ?? '' ) && empty( $kids[0]['hid'] ) && $this->neutral_gutter( $k ) ) { // 1124: a bleed wrapper that changes nothing.
+				$k = $kids[0];
+				continue;
+			}
 			if ( 1 !== count( $kids ) || 'box' !== ( $kids[0]['k'] ?? '' ) || array() !== array_diff( array_keys( $s ), array( 'padding', 'maxWidth' ) ) || array() === $s ) {
 				return $k;
 			}
 			$c  = $kids[0];
 			$cs = (array) ( $c['s'] ?? array() );
+			$bleeds = (float) ( $cs['margin']['left'] ?? 0 ) < 0 || (float) ( $cs['margin']['right'] ?? 0 ) < 0; // 1165: a bleed row needs the wrapper it bleeds over.
+			foreach ( array( 'tablet', 'mobile' ) as $bv ) {
+				$bo = (array) ( $this->alt[ $bv ][ (string) ( $c['p'] ?? '' ) ]['s']['margin'] ?? array() );
+				$bleeds = $bleeds || (float) ( $bo['left'] ?? 0 ) < 0 || (float) ( $bo['right'] ?? 0 ) < 0;
+			}
+			if ( $bleeds ) {
+				return $k;
+			}
 			if ( ( isset( $cs['maxWidth'] ) && isset( $s['maxWidth'] ) ) || ! empty( $c['hid'] ) || in_array( $c['tag'] ?? '', array( 'section', 'header', 'footer', 'main', 'nav', 'aside' ), true ) ) {
 				return $k;
 			}
@@ -701,6 +1063,24 @@ final class Recon {
 	}
 
 	/**
+	 * 1157: a box with visible children that are all absolute overlays (a bar, a badge over a media panel).
+	 *
+	 * @param array<string,mixed> $k Box.
+	 */
+	private function overlay_only( array $k ): bool {
+		$kids = $this->visible( $k );
+		if ( array() === $kids ) {
+			return false;
+		}
+		foreach ( $kids as $c ) {
+			if ( 'absolute' !== ( $c['s']['position'] ?? '' ) ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
 	 * A box with one child box and nothing but display and wrap of its own.
 	 *
 	 * @param array<string,mixed> $k Box.
@@ -740,7 +1120,7 @@ final class Recon {
 	private function container( array $n, bool $section = false, int $depth = 1 ): array {
 		$kids = $this->visible( $n );
 		$grid = 'grid' === ( $n['s']['display'] ?? '' );
-		$row  = ! $grid && empty( $n['fld'] ) && ! ( 'flex' === ( $n['s']['display'] ?? '' ) && in_array( $n['s']['flexDirection'] ?? '', array( 'column', 'column-reverse' ), true ) ) && $this->is_row( $kids );
+		$row  = ! $grid && empty( $n['fld'] ) && ! ( 'flex' === ( $n['s']['display'] ?? '' ) && in_array( $n['s']['flexDirection'] ?? '', array( 'column', 'column-reverse' ), true ) ) && $this->is_row( $kids ) && ! $this->centred_wrap_row( $n, $kids ); // 1110: a centred wrapping list keeps its flow.
 		$cols = array();
 		$grid_style = array();
 
@@ -757,9 +1137,11 @@ final class Recon {
 		$scroll = ! empty( $n['s']['overflow'] ) && 'nowrap' === ( $n['s']['flexWrap'] ?? '' );
 		$fit    = $row && ! $scroll ? $this->fit_row( $kids, $n ) : array();
 		$fit_v  = $row && ! $scroll ? array( 1 => $this->fit_row( $kids, $n, 'tablet' ), 2 => $this->fit_row( $kids, $n, 'mobile' ) ) : array();
+		$extra = $grid ? array() : $this->extras( $n ); // 1142
 		$this->stack[] = $depth . ':' . ( $n['tag'] ?? '' ) . ':' . ( $n['s']['display'] ?? '' ) . ':k' . count( $kids ) . ( $row ? ':row' : '' ) . ( $grid ? ':grid' : '' ) . ':' . implode( '+', array_slice( array_keys( (array) ( $n['s'] ?? array() ) ), 0, 5 ) );
+		$sum0 = 0.0; // 1138
 		if ( $row ) {
-			foreach ( $kids as $k ) {
+			foreach ( $this->merge_extra( $kids, $extra ) as $k ) {
 				$cstyle = $this->style_of( $k, array() );
 				if ( 'button' === ( $k['k'] ?? '' ) ) {
 					foreach ( array( 'borderTop', 'borderRight', 'borderBottom', 'borderLeft', 'borderRadius', 'boxShadow', 'backgroundColor', 'padding' ) as $vis ) {
@@ -770,6 +1152,9 @@ final class Recon {
 					$cstyle['desktop']['flexShrink'] = '0';
 				}
 				$w = $this->widths( $k, $n );
+				if ( ! empty( $k['_dh'] ) ) {
+					$w = array( '1_1', '1_1', '1_1' ); // 1142
+				}
 				if ( isset( $fit[ (string) ( $k['p'] ?? '' ) ] ) ) {
 					$w[0] = $fit[ (string) ( $k['p'] ?? '' ) ];
 				}
@@ -781,9 +1166,10 @@ final class Recon {
 				foreach ( $view_grid as $vg ) {
 					$w[ $vg[0] ] = '1_1';
 				}
+				$sum0 += self::WIDTHS[ $w[0] ] ?? 1.0; // 1138
 				$inner  = 'box' === $k['k'] ? $this->visible( $k ) : array( $k );
 				$spent  = 0;
-				$inner  = $this->absorb( $cstyle, $inner, $spent );
+				$inner  = empty( $k['_dh'] ) ? $this->absorb( $cstyle, $inner, $spent ) : $inner; // 1142
 				$cols[] = $this->column( $w, $cstyle, $this->nodes( $inner, $depth + 2 - 2 * $spent ), $this->src_box( $k ) );
 			}
 		} else {
@@ -796,6 +1182,15 @@ final class Recon {
 					}
 				}
 				$flow['flexDirection'] = $flow['flexDirection'] ?? 'row';
+				// 1104: boxes much narrower than their flex row keep their width.
+				if ( ! in_array( $flow['flexDirection'], array( 'column', 'column-reverse' ), true ) && (float) ( $n['r'][2] ?? 0 ) > 0 ) {
+					$row_w = (float) $n['r'][2] - (float) ( $n['s']['padding']['left'] ?? 0 ) - (float) ( $n['s']['padding']['right'] ?? 0 );
+					foreach ( $kids as $ki => $kv ) {
+						if ( 'box' === ( $kv['k'] ?? '' ) && (float) ( $kv['r'][2] ?? 0 ) > 0 && (float) $kv['r'][2] < 0.5 * $row_w ) {
+							$kids[ $ki ]['_fixw'] = round( (float) $kv['r'][2] );
+						}
+					}
+				}
 			} elseif ( $grid ) {
 				$flow = $this->grid_flow( (array) $n['s'] );
 				foreach ( array( 'tablet', 'mobile' ) as $v ) {
@@ -820,11 +1215,24 @@ final class Recon {
 					$cols[] = $this->column( array( '1_1', '1_1', '1_1' ), $cstyle, $this->nodes( $inner, $depth + 2 ), $this->src_box( $k ) );
 				}
 			} else {
-				$cols[] = $this->column( array( '1_1', '1_1', '1_1' ), array( 'desktop' => $flow ) + $views, $this->nodes( $kids, $depth + 2 ), $this->src_box( $n, 'flex' === ( $n['s']['display'] ?? '' ) && ! in_array( $n['s']['flexDirection'] ?? 'row', array( 'column', 'column-reverse' ), true ) ) );
+				$cols[] = $this->column( array( '1_1', '1_1', '1_1' ), array( 'desktop' => $flow ) + $views, $this->nodes( $this->merge_extra( $kids, $extra ), $depth + 2 ), $this->src_box( $n, 'flex' === ( $n['s']['display'] ?? '' ) && ! in_array( $n['s']['flexDirection'] ?? 'row', array( 'column', 'column-reverse' ), true ) ) );
 			}
 		}
 
 		$style = $this->style_of( $n, $scroll ? array_values( array_diff( self::LAYOUT_KEYS, array( 'flexWrap' ) ) ) : self::LAYOUT_KEYS );
+		if ( $row && $sum0 > 1.0001 && 'wrap' === ( $n['s']['flexWrap'] ?? '' ) && count( $kids ) > 1 ) { // 1138: rounded column widths pass 100%: keep the one-line row on one line.
+			$tops = array_map( static fn( $k ) => (float) ( $k['r'][1] ?? 0 ), $kids );
+			$bots = array_map( static fn( $k ) => (float) ( $k['r'][1] ?? 0 ) + (float) ( $k['r'][3] ?? 0 ), $kids );
+			if ( min( $bots ) - max( $tops ) > 8 ) {
+				$style['desktop']['flexWrap'] = 'nowrap';
+				foreach ( array( 'tablet', 'mobile' ) as $wv ) { // 1146: a view that wraps in its own capture keeps wrapping.
+					$wo = $this->alt[ $wv ][ (string) ( $n['p'] ?? '' ) ] ?? null;
+					if ( is_array( $wo ) && empty( $wo['hid'] ) && 'wrap' === ( $wo['s']['flexWrap'] ?? '' ) && ! isset( $style[ $wv ]['flexWrap'] ) ) {
+						$style[ $wv ]['flexWrap'] = 'wrap';
+					}
+				}
+			}
+		}
 		// overhang: a wide flex box (6+ children, not a row of columns) that leaves the page at the edge keeps its width.
 		if ( ! $row && ! $grid && 'flex' === ( $n['s']['display'] ?? '' ) && count( $kids ) >= 6 && $this->page_w > 0 && ( (float) ( $n['r'][0] ?? 0 ) < -1 || (float) ( $n['r'][0] ?? 0 ) + (float) ( $n['r'][2] ?? 0 ) > $this->page_w + 1 ) ) {
 			$style['desktop']['width']      = round( (float) $n['r'][2] ) . 'px';
@@ -834,12 +1242,21 @@ final class Recon {
 		// centred_width: a block centred with auto margins, narrower than the page, keeps its width.
 		if ( ! $section && empty( $style['desktop']['maxWidth'] ) && 'auto' === ( $n['s']['margin']['left'] ?? '' ) && 'auto' === ( $n['s']['margin']['right'] ?? '' ) && $this->page_w > 0 && (float) ( $n['r'][2] ?? 0 ) > 0 && (float) $n['r'][2] < $this->page_w - 2 ) {
 			$style['desktop']['maxWidth'] = round( (float) $n['r'][2] ) . 'px';
+			$style['desktop']['width']    = $style['desktop']['width'] ?? '100%'; // 1103: not shrunk to content in a flex column.
+		}
+		// 1104: a box in a flex row keeps its captured width.
+		if ( ! $section && isset( $n['_fixw'] ) && ! isset( $style['desktop']['width'] ) ) {
+			$style['desktop']['width']      = $n['_fixw'] . 'px';
+			$style['desktop']['flexShrink'] = '0';
+			$style['desktop']['maxWidth']   = $style['desktop']['maxWidth'] ?? '100%';
 		}
 		// empty_box_height: nothing inside, so the captured height is all it has.
-		if ( ( array() === $kids || $this->hollow( $n ) ) && ! isset( $style['desktop']['minHeight'] ) ) {
+		$empty_kids = array() !== $kids && array() === array_filter( $kids, fn( $c ) => 'box' !== ( $c['k'] ?? '' ) || array() !== $this->visible( $c ) ); // 1145: only empty boxes inside.
+		$truly_empty = array() === $kids || $empty_kids;
+		if ( ( $truly_empty || $this->hollow( $n ) ) && ! isset( $style['desktop']['minHeight'] ) && 'absolute' !== ( $n['s']['position'] ?? '' ) ) { // 1154: a layer has its own height.
 			$hollow_pad = (float) ( $n['s']['padding']['top'] ?? 0 ) + (float) ( $n['s']['padding']['bottom'] ?? 0 );
 			$eh         = max( 0.0, (float) ( $n['r'][3] ?? 0 ) - $hollow_pad );
-			if ( $eh >= ( array() === $kids ? 1 : 8 ) ) {
+			if ( $eh >= ( $truly_empty ? 1 : 8 ) ) {
 				$style['desktop']['minHeight'] = round( $eh ) . 'px';
 				foreach ( array( 'tablet', 'mobile' ) as $v ) {
 					$av = (array) ( $this->alt[ $v ][ (string) ( $n['p'] ?? '' ) ]['s']['padding'] ?? $n['s']['padding'] ?? array() );
@@ -847,7 +1264,7 @@ final class Recon {
 					if ( $ah >= 1 && abs( $ah - $eh ) > 1 ) {
 						$style[ $v ]['minHeight'] = round( $ah ) . 'px';
 					}
-					if ( array() !== $kids && ! isset( $style[ $v ]['minHeight'] ) ) {
+					if ( ! $truly_empty && array() !== $kids && ! isset( $style[ $v ]['minHeight'] ) ) {
 						$style[ $v ]['minHeight'] = '0px';
 					}
 				}
@@ -896,6 +1313,14 @@ final class Recon {
 	private function column( array $w, array $style, array $kids, array $src = array() ): array {
 		$this->count['column'] = ( $this->count['column'] ?? 0 ) + 1;
 
+		if ( 'flex' === ( $style['desktop']['display'] ?? '' ) && 'row' === ( $style['desktop']['flexDirection'] ?? '' ) ) { // 1158: items of a flex-row column size to their content.
+			foreach ( $kids as $ki => $kid ) {
+				if ( 'container' === ( $kid['type'] ?? '' ) && ! isset( $kid['style']['desktop']['width'] ) ) {
+					$kids[ $ki ]['style']['desktop']['width'] = 'auto';
+				}
+			}
+		}
+
 		$out = array(
 			'type'     => 'column',
 			'content'  => array( 'width' => $w[0], 'widthTablet' => $w[1], 'widthMobile' => $w[2], 'verticalAlign' => 'start' ),
@@ -937,9 +1362,23 @@ final class Recon {
 			if ( $row[2] <= 0 ) {
 				continue;
 			}
-			$m = (array) ( $sub[ $row[0] ]['style']['desktop']['margin'] ?? array( 'top' => '0px', 'right' => '0px', 'bottom' => '0px', 'left' => '0px' ) );
+			$m    = (array) ( $sub[ $row[0] ]['style']['desktop']['margin'] ?? array( 'top' => '0px', 'right' => '0px', 'bottom' => '0px', 'left' => '0px' ) );
+			$orig = $m;
 			$m[ $row[1] ] = round( (float) $m[ $row[1] ] + $row[2] ) . 'px';
 			$sub[ $row[0] ]['style']['desktop']['margin'] = $m;
+			foreach ( array( 'tablet', 'mobile' ) as $hv ) { // 1148: the dissolved box's margin in this view.
+				$ak = $this->alt[ $hv ][ (string) ( $k['p'] ?? '' ) ] ?? null;
+				if ( ! is_array( $ak ) || ! empty( $ak['hid'] ) ) {
+					continue;
+				}
+				$vv = $edge( $ak['s']['margin'][ $row[1] ] ?? 0 );
+				if ( abs( $vv - $row[2] ) < 0.5 && ! isset( $sub[ $row[0] ]['style'][ $hv ]['margin'] ) ) {
+					continue;
+				}
+				$mv = (array) ( $sub[ $row[0] ]['style'][ $hv ]['margin'] ?? $orig );
+				$mv[ $row[1] ] = round( (float) ( $mv[ $row[1] ] ?? 0 ) + $vv ) . 'px';
+				$sub[ $row[0] ]['style'][ $hv ]['margin'] = $mv;
+			}
 		}
 	}
 
@@ -961,17 +1400,118 @@ final class Recon {
 	}
 
 	/**
+	 * 1147: per-view type and spacing of a text + icon row rebuilt as one link button.
+	 *
+	 * @param array<string,mixed> $bs Desktop button style.
+	 * @param array<string,mixed> $k  The row.
+	 * @param array<string,mixed> $tx Its text child.
+	 * @return array<string,array<string,mixed>>
+	 */
+	private function link_row_views( array $bs, array $k, array $tx ): array {
+		$out = array( 'desktop' => $bs );
+		foreach ( array( 'tablet', 'mobile' ) as $v ) {
+			$ar = $this->alt[ $v ][ (string) ( $k['p'] ?? '' ) ] ?? null;
+			$at = $this->alt[ $v ][ (string) ( $tx['p'] ?? '' ) ] ?? null;
+			if ( ! is_array( $ar ) || ! is_array( $at ) || ! empty( $ar['hid'] ) || ! empty( $at['hid'] ) ) {
+				continue;
+			}
+			$d = array();
+			foreach ( array( 'color', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'textTransform' ) as $key ) {
+				if ( ! empty( $at['s'][ $key ] ) && is_string( $at['s'][ $key ] ) && ( $bs[ $key ] ?? null ) !== $at['s'][ $key ] ) {
+					$d[ $key ] = $at['s'][ $key ];
+				}
+			}
+			if ( isset( $ar['s']['margin'] ) && ( $bs['margin'] ?? null ) !== $ar['s']['margin'] ) {
+				$d['margin'] = $ar['s']['margin'];
+			}
+			if ( isset( $ar['s']['gap'] ) && ( $bs['gap'] ?? null ) !== $ar['s']['gap'] ) {
+				$d['gap'] = $ar['s']['gap'];
+			}
+			if ( array() !== $d ) {
+				$out[ $v ] = $d;
+			}
+		}
+
+		return $out;
+	}
+
+	/**
 	 * A flex row made only of text leaves (tick + label) as one flex text element, for boxes past the depth budget.
 	 *
 	 * @param array<string,mixed> $k Box node.
 	 * @return array<string,mixed>|null
 	 */
-	private function merge_flex_row( array $k ): ?array {
+	private function merge_flex_row( array $k, bool $link_only = false ): ?array {
 		$kids = $this->visible( $k );
 		if ( 'flex' !== ( $k['s']['display'] ?? '' ) || count( $kids ) < 2 || count( $kids ) > 4 ) {
 			return null;
 		}
 		if ( in_array( $k['s']['flexDirection'] ?? 'row', array( 'column', 'column-reverse' ), true ) ) {
+			return null;
+		}
+
+		// 1107: text + icon link row becomes a link-style button with the icon.
+		if ( 2 === count( $kids ) ) {
+			$ti = null;
+			$ic = null;
+			foreach ( $kids as $ci => $c ) {
+				if ( 'text' === ( $c['k'] ?? '' ) ) {
+					$ti = $ci;
+				} elseif ( 'icon' === ( $c['k'] ?? '' ) && ! empty( $c['ic'] ) ) {
+					$ic = $ci;
+				}
+			}
+			$chrome = '' !== (string) ( $k['s']['borderTop'] ?? '' ) . (string) ( $k['s']['borderBottom'] ?? '' ) . (string) ( $k['s']['borderLeft'] ?? '' ) . (string) ( $k['s']['borderRight'] ?? '' ) . (string) ( $k['s']['boxShadow'] ?? '' ) || ( ! empty( $k['s']['backgroundColor'] ) && ! in_array( $k['s']['backgroundColor'], array( 'transparent', 'rgba(0, 0, 0, 0)' ), true ) );
+			$look   = $link_only ? ( ! empty( $k['fld'] ) || $chrome ) : ( empty( $k['fld'] ) && $chrome ); // 1121: a field at normal depth stays a box; past the budget it becomes a styled button.
+			if ( null !== $ti && null !== $ic && ! $look ) {
+				$tx    = $kids[ $ti ];
+				$text  = trim( (string) preg_replace( '/\s+/', ' ', wp_strip_all_tags( (string) ( $tx['h'] ?? '' ) ) ) );
+				$bs    = array( 'padding' => array( 'top' => '0px', 'right' => '0px', 'bottom' => '0px', 'left' => '0px' ), 'borderRadius' => '0px', 'backgroundColor' => 'transparent' );
+				foreach ( array( 'color', 'fontSize', 'fontWeight', 'lineHeight', 'fontFamily', 'letterSpacing', 'textTransform' ) as $key ) {
+					if ( ! empty( $tx['s'][ $key ] ) && is_string( $tx['s'][ $key ] ) ) {
+						$bs[ $key ] = $tx['s'][ $key ];
+					}
+				}
+				if ( empty( $bs['color'] ) && ! empty( $kids[ $ic ]['col'] ) ) {
+					$bs['color'] = $kids[ $ic ]['col'];
+				}
+				$bs['gap']       = $k['s']['gap'] ?? '8px';
+				$bs['margin']    = $k['s']['margin'] ?? array( 'top' => '0px', 'right' => '0px', 'bottom' => '0px', 'left' => '0px' );
+				$bs['flexDirection'] = $ic > $ti ? 'row-reverse' : 'row';
+				if ( ! empty( $k['fld'] ) ) { // 1121: the field's own look.
+					foreach ( array( 'borderTop', 'borderRight', 'borderBottom', 'borderLeft', 'borderRadius', 'backgroundColor', 'boxShadow' ) as $key ) {
+						if ( isset( $k['s'][ $key ] ) ) {
+							$bs[ $key ] = $k['s'][ $key ];
+						}
+					}
+					$bw = 1 === preg_match( '/^([\d.]+)px/', (string) ( $k['s']['borderTop'] ?? '' ), $bm ) ? (float) $bm[1] : 0.0;
+					if ( isset( $k['s']['padding'] ) ) {
+						$bs['padding'] = $k['s']['padding'];
+					}
+					if ( (float) ( $k['r'][3] ?? 0 ) > 0 ) {
+						$bs['lineHeight'] = round( (float) $k['r'][3] - 2 * $bw ) . 'px';
+					}
+					if ( (float) ( $k['r'][2] ?? 0 ) > 0 ) {
+						$bs['minWidth'] = round( (float) $k['r'][2] ) . 'px';
+					}
+					$bs['maxWidth']       = '100%';
+					$bs['justifyContent'] = 'flex-start';
+					$bs['textAlign']      = 'left';
+					$bs['flexDirection']  = 'row';
+				}
+				if ( '' !== $text ) {
+					$this->count['button'] = ( $this->count['button'] ?? 0 ) + 1;
+
+					return array(
+						'type'    => 'button',
+						'content' => array( 'text' => $text, 'url' => (string) ( '' !== ( $k['href'] ?? '' ) ? $k['href'] : '#' ), 'icon' => $this->icon_slug( (string) $kids[ $ic ]['ic'], (string) ( $kids[ $ic ]['iv'] ?? '' ) ) ),
+						'style'   => $this->link_row_views( $bs, $k, $tx ), // 1147.
+					);
+				}
+			}
+		}
+
+		if ( $link_only ) { // 1114: at normal depth only the link row merges.
 			return null;
 		}
 
@@ -1047,13 +1587,21 @@ final class Recon {
 			$type = array( 'heading' => 'heading', 'text' => 'text', 'button' => 'button', 'image' => 'image', 'icon' => 'icon' )[ $kind ] ?? '';
 
 			if ( '' === $type ) {
-				// A wrapper with no style of its own, or one below the depth budget (Tree::MAX_DEPTH is 12), hands its children to this column.
-				if ( $depth > self::MAX_BOX_DEPTH && ( $merged = $this->merge_flex_row( $k ) ) ) {
+				// A wrapper with no style of its own, or one below the depth budget (Tree::MAX_DEPTH is 14), hands its children to this column.
+				if ( empty( $k['_dh'] ) && ( $merged = $this->merge_flex_row( $k, $depth <= self::MAX_BOX_DEPTH ) ) ) {
 					$out[] = $this->with_gap( $merged );
 					continue;
 				}
 
-				if ( array() === ( $k['s'] ?? array() ) || $this->pass_through( $k ) || $depth > self::MAX_BOX_DEPTH ) {
+				if ( ! empty( $k['_dh'] ) && $depth > self::MAX_BOX_DEPTH ) {
+					continue; // 1142: too deep to keep a view-only box hidden.
+				}
+				if ( empty( $k['_dh'] ) && self::MAX_BOX_DEPTH + 1 === $depth && array() !== ( $k['s'] ?? array() ) && ! $this->pass_through( $k ) && $this->overlay_only( $k ) ) { // 1157: a decorated leaf box fits one level past the budget.
+					$k['c'] = array();
+					$out[]  = $this->container( $k, false, $depth );
+					continue;
+				}
+				if ( empty( $k['_dh'] ) && ( array() === ( $k['s'] ?? array() ) || $this->pass_through( $k ) || $depth > self::MAX_BOX_DEPTH ) ) {
 					if ( $depth > self::MAX_BOX_DEPTH && array() !== ( $k['s'] ?? array() ) && ! $this->pass_through( $k ) ) {
 						$this->hoisted[] = array( 'tag' => $k['tag'] ?? '', 'depth' => $depth, 'display' => $k['s']['display'] ?? '', 'kids' => count( $this->visible( $k ) ), 'keys' => implode( ',', array_slice( array_keys( (array) $k['s'] ), 0, 6 ) ), 'anc' => $this->stack );
 					}
@@ -1068,7 +1616,7 @@ final class Recon {
 					continue;
 				}
 
-				$out[] = $this->container( $this->fold_single( $k ), false, $depth );
+				$out[] = $this->container( empty( $k['_dh'] ) ? $this->fold_single( $k ) : $k, false, $depth );
 				continue;
 			}
 
@@ -1191,11 +1739,21 @@ final class Recon {
 			}
 		}
 
+		// 1142: a view-only node is hidden on desktop and shown where its capture has it.
+		$dh   = ! empty( $n['_dh'] );
+		$show = 'box' === ( $n['k'] ?? '' ) ? ( 'grid' === ( $n['s']['display'] ?? '' ) ? 'grid' : 'flex' ) : ( in_array( (string) ( $n['d'] ?? '' ), array( 'flex', 'grid', 'inline-flex', 'inline-block', 'block' ), true ) ? (string) $n['d'] : 'block' );
+		if ( $dh ) {
+			$base['display'] = 'none';
+		}
+
 		$out = array( 'desktop' => $base );
 
 		foreach ( array( 'tablet', 'mobile' ) as $view ) {
 			$o = $this->alt[ $view ][ (string) ( $n['p'] ?? '' ) ] ?? null;
 			if ( ! is_array( $o ) ) {
+				if ( $dh || isset( $this->gone[ $view ][ (string) ( $n['p'] ?? '' ) ] ) ) {
+					$out[ $view ] = array( 'display' => 'none' );
+				}
 				continue;
 			}
 			if ( ! empty( $o['hid'] ) ) {
@@ -1210,13 +1768,32 @@ final class Recon {
 			}
 			// A desktop value that is gone at this width must be reset, not just left out of the diff.
 			$zero = array( 'top' => '0px', 'right' => '0px', 'bottom' => '0px', 'left' => '0px' );
-			foreach ( array( 'margin' => $zero, 'padding' => $zero, 'maxWidth' => 'none', 'minHeight' => '0px' ) as $key => $reset ) {
+			foreach ( array( 'margin' => $zero, 'padding' => $zero, 'maxWidth' => 'none', 'minHeight' => '0px', 'position' => 'static', 'top' => 'auto', 'right' => 'auto', 'bottom' => 'auto', 'left' => 'auto', 'overflow' => 'visible' ) as $key => $reset ) { // 1139
 				if ( array_key_exists( $key, $base ) && ! array_key_exists( $key, (array) ( $o['s'] ?? array() ) ) && ! array_key_exists( $key, array_flip( $drop ) ) ) {
 					$diff[ $key ] = $reset;
 				}
 			}
 			if ( is_string( $base['width'] ?? null ) && 1 === preg_match( '/^calc\\(100% [-+]/', $base['width'] ) && ! array_key_exists( 'width', (array) ( $o['s'] ?? array() ) ) ) {
-				$diff['width'] = '100%';
+				// 1100: this view's own side margins decide the bleed: negative on both sides widens the box over its parent's padding.
+				$vm = (array) ( ( $o['s']['margin'] ?? $base['margin'] ?? array() ) );
+				$vl = (float) ( $vm['left'] ?? 0 );
+				$vr = (float) ( $vm['right'] ?? 0 );
+				$diff['width'] = ( $vl < 0 && $vr < 0 ) ? 'calc(100% + ' . round( -$vl - $vr ) . 'px)' : '100%';
+			}
+			if ( $dh ) {
+				$diff['display'] = $show;
+			}
+			if ( 'mobile' === $view && isset( $out['tablet'] ) ) { // 1149: tablet rules reach mobile; restate desktop where mobile matches it.
+				foreach ( array_keys( $out['tablet'] ) as $tkey ) {
+					if ( array_key_exists( $tkey, $diff ) ) {
+						continue;
+					}
+					if ( 'display' === $tkey ) {
+						$diff['display'] = (string) ( $base['display'] ?? $o['s']['display'] ?? $o['d'] ?? 'block' );
+					} elseif ( array_key_exists( $tkey, $base ) && array_key_exists( $tkey, (array) ( $o['s'] ?? array() ) ) ) {
+						$diff[ $tkey ] = $base[ $tkey ];
+					}
+				}
 			}
 			if ( array() !== $diff ) {
 				$out[ $view ] = $diff;
@@ -1351,6 +1928,29 @@ final class Recon {
 		}
 
 		return true;
+	}
+
+	/**
+	 * 1110: a flex row that wraps and centres its items, each well under half the row (a list of pills or tags).
+	 *
+	 * @param array<string,mixed>            $n    Row.
+	 * @param array<int,array<string,mixed>> $kids Row children.
+	 */
+	private function centred_wrap_row( array $n, array $kids ): bool {
+		$s = (array) ( $n['s'] ?? array() );
+		if ( 'flex' !== ( $s['display'] ?? '' ) || 'wrap' !== ( $s['flexWrap'] ?? '' ) || 'center' !== ( $s['justifyContent'] ?? '' ) || (float) ( $n['r'][2] ?? 0 ) <= 0 ) {
+			return false;
+		}
+		$used = 0.0;
+		foreach ( $kids as $k ) {
+			if ( ! in_array( $k['k'] ?? '', array( 'box', 'text' ), true ) || (float) ( $k['r'][2] ?? 0 ) >= 0.5 * (float) $n['r'][2] ) { // 1115: no buttons, no wide cards.
+				return false;
+			}
+			$used += (float) $k['r'][2];
+		}
+		$used += max( 0.0, (float) ( $s['gap'] ?? 0 ) ) * ( count( $kids ) - 1 );
+
+		return $used < 0.9 * (float) $n['r'][2]; // 1115: items that fill the row are columns.
 	}
 
 	/**

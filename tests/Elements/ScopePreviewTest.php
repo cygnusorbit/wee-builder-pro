@@ -35,7 +35,8 @@ class ScopePreviewTest extends WP_UnitTestCase {
 	public function test_the_post_in_the_editor_url_is_previewed_for_that_template(): void {
 		self::factory()->post->create( array( 'post_title' => 'Newest blog post' ) );
 		$template = self::factory()->post->create( array( 'post_type' => 'wee_theme_tpl' ) );
-		$item     = self::factory()->post->create( array( 'post_title' => 'SceneLab' ) );
+		// 1168: older than 'Newest blog post', so the newest-post fallback can never pick it.
+		$item     = self::factory()->post->create( array( 'post_title' => 'SceneLab', 'post_date' => '2019-01-01 00:00:00' ) );
 
 		$_GET['page']                         = 'wee-editor';
 		$_GET['post']                         = (string) $template;
