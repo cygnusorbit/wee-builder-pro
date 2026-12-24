@@ -26,6 +26,9 @@ final class Scopes {
 	/** @var array<int,string>|null */
 	private static ?array $owners = null;
 
+	/** @var array<string,array<string,string>>|null Theme Options the active demo's kit sets (wee-patch-1183). */
+	private static ?array $overlay = null;
+
 	/**
 	 * Scopes: slug => kit slug.
 	 *
@@ -51,7 +54,8 @@ final class Scopes {
 	 */
 	public static function save( array $scopes ): void {
 		update_option( self::OPTION, $scopes, false );
-		self::$owners = null;
+		self::$owners  = null;
+		self::$overlay = null;
 		\WeeBuilderPro\Templates\Resolver::flush();
 	}
 
@@ -66,6 +70,10 @@ final class Scopes {
 		$default = (string) get_option( Importer::LIVE, '' );
 
 		foreach ( array_diff( array_values( $after ), array_values( $before ) ) as $kit ) {
+			if ( (string) $kit !== $default ) {
+				Importer::release_globals( (string) $kit ); // wee-patch-1183: its options and colours now apply only inside the demo.
+			}
+
 			$rec = Importer::record( (string) $kit );
 
 			foreach ( (array) ( $rec['live'] ?? array() ) as $id ) {
@@ -183,6 +191,8 @@ final class Scopes {
 		add_filter( 'pre_option_page_on_front', array( self::class, 'pre_front' ) );
 		add_filter( 'pre_option_page_for_posts', array( self::class, 'pre_posts' ) );
 		add_filter( 'option_' . \WeeBuilder\Style\GlobalStyles::OPTION, array( self::class, 'tokens' ) );
+		add_filter( 'option_weelloow_options', array( self::class, 'theme_options' ) ); // wee-patch-1183
+		add_filter( 'wee_builder_local_url', array( self::class, 'local_url' ) ); // wee-patch-1185
 		add_filter( 'body_class', static fn( $c ) => array_merge( (array) $c, array( 'wee-demo', 'wee-demo-' . self::$active ) ) );
 
 		return $continue;
@@ -266,6 +276,104 @@ final class Scopes {
 		}
 
 		return Importer::merge_tokens( $current, $pack['tokens'] );
+	}
+
+	/**
+	 * Pure (wee-patch-1185): a site-root path moved inside a demo. `/about` becomes `/pop/about`; a path already inside the
+	 * demo, a `//host` link, a relative link and WordPress's own paths stay as they are. A site in a subfolder keeps its folder first.
+	 *
+	 * @param string $url       Path (and query, fragment).
+	 * @param string $home_path Path of the site address ('' or '/site').
+	 * @param string $slug      Demo slug ('' = none).
+	 */
+	public static function prefix_path( string $url, string $home_path, string $slug ): string {
+		if ( '' === $slug || '' === $url || '/' !== $url[0] || ( isset( $url[1] ) && '/' === $url[1] ) ) {
+			return $url;
+		}
+
+		$home = rtrim( $home_path, '/' );
+		$rest = '' !== $home && ( $url === $home || 0 === strpos( $url, $home . '/' ) ) ? (string) substr( $url, strlen( $home ) ) : $url;
+
+		if ( '' === $rest || '?' === $rest[0] || '#' === $rest[0] ) {
+			$rest = '/' . $rest;
+		}
+
+		if ( 1 === preg_match( '#^/(wp-admin|wp-json|wp-content|wp-includes|wp-login\.php)#', $rest ) ) {
+			return $url;
+		}
+
+		if ( 1 === preg_match( '#^/' . preg_quote( $slug, '#' ) . '(/|\?|\#|$)#', $rest ) ) {
+			return $url;
+		}
+
+		return $home . '/' . $slug . $rest;
+	}
+
+	/**
+	 * Filter `wee_builder_local_url`: keep a site-root link inside the active demo.
+	 *
+	 * @param mixed $url Link.
+	 * @return mixed
+	 */
+	public static function local_url( $url ) {
+		if ( '' === self::$active || ! is_string( $url ) ) {
+			return $url;
+		}
+
+		return self::prefix_path( $url, (string) wp_parse_url( (string) get_option( 'home' ), PHP_URL_PATH ), self::$active );
+	}
+
+	/**
+	 * wee-patch-1183: Theme Options (options and colours) of the demo's kit over the site's, only inside the demo.
+	 * The default kit is site-wide already, so it adds nothing here.
+	 *
+	 * @param mixed $current Saved Theme Options.
+	 * @return mixed
+	 */
+	public static function theme_options( $current ) {
+		static $busy = false;
+
+		$kit = self::all()[ self::$active ] ?? '';
+
+		if ( $busy || '' === $kit || ! is_array( $current ) || $kit === (string) get_option( Importer::LIVE, '' ) || ! class_exists( '\\WeeCore\\Options\\Registry' ) ) {
+			return $current;
+		}
+
+		if ( null === self::$overlay ) {
+			$busy  = true; // reading the field list must not run this filter again.
+			$pack  = Importer::packs()[ $kit ] ?? array();
+			$known = array();
+
+			foreach ( \WeeCore\Options\Registry::sections() as $sid => $section ) {
+				$known[ $sid ] = isset( $section['fields'] ) && is_array( $section['fields'] ) ? array_fill_keys( array_keys( $section['fields'] ), '' ) : array();
+			}
+
+			self::$overlay = Importer::overlay_values( is_array( $pack ) ? $pack : array(), $known );
+			$busy          = false;
+		}
+
+		return self::merge_options( $current, self::$overlay );
+	}
+
+	/**
+	 * Pure: overlay values over saved Theme Options; only the listed fields change.
+	 *
+	 * @param array<string,mixed>                $current Saved Theme Options.
+	 * @param array<string,array<string,string>> $overlay Values to put over them.
+	 * @return array<string,mixed>
+	 */
+	public static function merge_options( array $current, array $overlay ): array {
+		foreach ( $overlay as $section => $fields ) {
+			if ( ! isset( $current[ $section ] ) || ! is_array( $current[ $section ] ) ) {
+				$current[ $section ] = array();
+			}
+
+			foreach ( $fields as $id => $value ) {
+				$current[ $section ][ $id ] = $value;
+			}
+		}
+
+		return $current;
 	}
 
 	/**

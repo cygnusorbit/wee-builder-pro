@@ -6,7 +6,7 @@
  * - wee-builder/export-kit        this site's builder pages and templates as a stored custom kit
  * - wee-builder/import-kit        one page as a draft (mode page), or a whole kit (mode kit, live)
  * - wee-builder/remove-kit-import remove what a kit imported
- * - wee-builder/switch-kit        make one imported kit the live one (the others are parked, nothing is deleted)
+ * - wee-builder/switch-kit        make one imported kit the default one (the others are parked unless they run as their own demo, nothing is deleted)
  * - wee-builder/delete-kit        forget a stored custom kit (not while imported)
  *
  * Needs `manage_options`, like the Templates screen. Importing a whole kit publishes pages,
@@ -95,7 +95,7 @@ final class KitAbilities {
 					'key'          => array( 'type' => 'string', 'maxLength' => 60 ),
 					'set_front'    => array( 'type' => 'boolean' ),
 					'apply_tokens' => array( 'type' => 'boolean' ),
-					'inactive'     => array( 'type' => 'boolean', 'description' => 'Import the kit but keep the current kit live: the new kit\'s templates are parked as drafts (switch-kit puts them in use).' ),
+					'inactive'     => array( 'type' => 'boolean', 'description' => 'Import the kit but keep the current default kit: the new kit\'s templates are parked as drafts (switch-kit puts them in use).' ),
 					'dry_run'      => array( 'type' => 'boolean' ),
 					'confirm_live' => $live,
 				),
@@ -138,8 +138,8 @@ final class KitAbilities {
 		);
 
 		$defs['wee-builder/switch-kit']        = array(
-			'label'               => __( 'Switch the live kit', 'wee-builder-pro' ),
-			'description'         => __( 'Makes one imported kit the live one: its header, footer and other templates, homepage and posts page are used, and every other imported kit is parked (its templates become drafts, nothing is deleted). Needs confirm_live.', 'wee-builder-pro' ),
+			'label'               => __( 'Switch the default kit', 'wee-builder-pro' ),
+			'description'         => __( 'Makes one imported kit the default kit: its header, footer and other templates, homepage and posts page are used on the main address, and every other imported kit that does not run as its own demo is parked (its templates become drafts, nothing is deleted). Needs confirm_live.', 'wee-builder-pro' ),
 			'input_schema'        => array( 'type' => 'object', 'properties' => array( 'slug' => $slug, 'confirm_live' => $live ), 'required' => array( 'slug' ), 'additionalProperties' => false ),
 			'output_schema'       => $any,
 			'execute_callback'    => array( self::class, 'switch_kit' ),

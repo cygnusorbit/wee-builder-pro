@@ -74,7 +74,7 @@ final class CatalogOrdering extends WooElement {
 		$current = isset( $options[ $current ] ) ? $current : (string) array_key_first( $options );
 		$label   = $this->string( $node, 'label' );
 		$id      = 'wee-orderby-' . substr( md5( wp_json_encode( $node ) ?: '' ), 0, 6 );
-		$action  = preg_replace( '#/page/\d+/?$#', '/', strtok( add_query_arg( array() ), '?' ) );
+		$action  = (string) apply_filters( 'wee_builder_local_url', (string) preg_replace( '#/page/\d+/?$#', '/', (string) strtok( add_query_arg( array() ), '?' ) ) ); // wee-patch-1185
 		$hidden  = '';
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended

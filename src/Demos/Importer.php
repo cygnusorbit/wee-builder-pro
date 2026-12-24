@@ -189,7 +189,9 @@ final class Importer {
 
 		// Theme Options a kit sets (e.g. Options > Header > Sticky header, or Advanced > Post Types > Portfolio); the
 		// previous values come back on removal. Applied before the sample posts: those may need a type the options switch on.
-		if ( ! empty( $pack['options'] ) && is_array( $pack['options'] ) ) {
+		$scoped = Scopes::has_scope( $slug ) && $slug !== (string) get_option( self::LIVE, '' ); // wee-patch-1183: a demo's options and colours apply only inside it.
+
+		if ( ! $scoped && ! empty( $pack['options'] ) && is_array( $pack['options'] ) ) {
 			$rec['prev_options'] = self::apply_kit_options( $pack['options'] );
 			self::refresh_types();
 		}
@@ -202,7 +204,7 @@ final class Importer {
 			update_option( 'page_on_front', $rec['front'] );
 		}
 
-		if ( $apply_tokens && ! empty( $pack['tokens'] ) && is_array( $pack['tokens'] ) ) {
+		if ( $apply_tokens && ! $scoped && ! empty( $pack['tokens'] ) && is_array( $pack['tokens'] ) ) {
 			$rec['prev_tokens'] = GlobalStyles::get();
 			GlobalStyles::save( self::merge_tokens( $rec['prev_tokens'], $pack['tokens'] ) );
 			$rec['prev_colours'] = self::apply_kit_colours( $pack['tokens'] );
@@ -417,14 +419,15 @@ final class Importer {
 	 * @param array<string,mixed> $options Kit options.
 	 * @return array<string,array<string,string>>
 	 */
-	private static function apply_kit_options( array $options ): array {
-		if ( ! class_exists( '\\WeeCore\\Options\\Store' ) ) {
-			return array();
-		}
-
-		$all  = \WeeCore\Options\Store::values();
-		$prev = array();
-		$new  = array();
+	/**
+	 * Pure (wee-patch-1183): the Theme Options a kit sets, [ section => [ field => value ] ], limited to fields that exist in $all.
+	 *
+	 * @param array<string,mixed>                $options Kit options.
+	 * @param array<string,array<string,mixed>> $all     Fields that exist (section => field => anything).
+	 * @return array<string,array<string,string>>
+	 */
+	public static function option_values( array $options, array $all ): array {
+		$new = array();
 
 		foreach ( $options as $section => $fields ) {
 			if ( ! is_string( $section ) || ! is_array( $fields ) || ! isset( $all[ $section ] ) || ! is_array( $all[ $section ] ) ) {
@@ -436,8 +439,81 @@ final class Importer {
 					continue;
 				}
 
+				$new[ $section ][ $id ] = (string) $value;
+			}
+		}
+
+		return $new;
+	}
+
+	/**
+	 * Pure (wee-patch-1183): the Options > Colors values a kit's light palette sets (and its dark colour when the options have a
+	 * dark slot), id => value, limited to colours that exist in $all['colors'].
+	 *
+	 * @param array<string,mixed>                $tokens Kit tokens.
+	 * @param array<string,array<string,mixed>> $all    Fields that exist.
+	 * @return array<string,string>
+	 */
+	public static function colour_values( array $tokens, array $all ): array {
+		if ( empty( $tokens['colors'] ) || ! is_array( $tokens['colors'] ) ) {
+			return array();
+		}
+
+		$map = array( 'bg' => 'background', 'surface' => 'surface', 'text' => 'text', 'muted' => 'muted', 'line' => 'line', 'primary' => 'primary', 'secondary' => 'secondary', 'accent' => 'accent', 'light' => 'light' );
+		$new = array();
+
+		foreach ( $tokens['colors'] as $item ) {
+			if ( ! is_array( $item ) || ! isset( $item['slug'], $item['value'], $map[ $item['slug'] ] ) ) {
+				continue;
+			}
+
+			$id = $map[ $item['slug'] ];
+
+			if ( ! isset( $all['colors'][ $id ] ) || ! preg_match( '/^#[0-9a-fA-F]{3,8}$/', (string) $item['value'] ) ) {
+				continue;
+			}
+
+			$new[ $id ] = (string) $item['value'];
+
+			// wee-patch-469: the kit's dark colour, when the options have a dark slot for this colour.
+			if ( isset( $item['dark'], $all['colors'][ 'dark_' . $id ] ) && preg_match( '/^#[0-9a-fA-F]{3,8}$/', (string) $item['dark'] ) ) {
+				$new[ 'dark_' . $id ]         = (string) $item['dark'];
+				$new[ 'dark_' . $id . '_on' ] = '1';
+			}
+		}
+
+		return $new;
+	}
+
+	/**
+	 * Pure (wee-patch-1183): everything a kit sets in Theme Options, options and colours together, in the Store's shape.
+	 *
+	 * @param array<string,mixed>                $pack Kit pack.
+	 * @param array<string,array<string,mixed>> $all  Fields that exist.
+	 * @return array<string,array<string,string>>
+	 */
+	public static function overlay_values( array $pack, array $all ): array {
+		$out = self::option_values( isset( $pack['options'] ) && is_array( $pack['options'] ) ? $pack['options'] : array(), $all );
+
+		foreach ( self::colour_values( isset( $pack['tokens'] ) && is_array( $pack['tokens'] ) ? $pack['tokens'] : array(), $all ) as $id => $value ) {
+			$out['colors'][ $id ] = $value;
+		}
+
+		return $out;
+	}
+
+	private static function apply_kit_options( array $options ): array {
+		if ( ! class_exists( '\\WeeCore\\Options\\Store' ) ) {
+			return array();
+		}
+
+		$all  = \WeeCore\Options\Store::values();
+		$new  = self::option_values( $options, $all );
+		$prev = array();
+
+		foreach ( $new as $section => $fields ) {
+			foreach ( array_keys( $fields ) as $id ) {
 				$prev[ $section ][ $id ] = (string) $all[ $section ][ $id ];
-				$new[ $section ][ $id ]  = (string) $value;
 			}
 		}
 
@@ -453,29 +529,12 @@ final class Importer {
 			return array();
 		}
 
-		$map  = array( 'bg' => 'background', 'surface' => 'surface', 'text' => 'text', 'muted' => 'muted', 'line' => 'line', 'primary' => 'primary', 'secondary' => 'secondary', 'accent' => 'accent', 'light' => 'light' );
-		$prev = array();
-		$new  = array();
 		$all  = \WeeCore\Options\Store::values();
+		$new  = self::colour_values( $tokens, $all );
+		$prev = array();
 
-		foreach ( $tokens['colors'] as $item ) {
-			if ( ! is_array( $item ) || ! isset( $item['slug'], $item['value'], $map[ $item['slug'] ] ) ) {
-				continue;
-			}
-			$id = $map[ $item['slug'] ];
-			if ( ! isset( $all['colors'][ $id ] ) || ! preg_match( '/^#[0-9a-fA-F]{3,8}$/', (string) $item['value'] ) ) {
-				continue;
-			}
-			$prev[ $id ] = (string) $all['colors'][ $id ];
-			$new[ $id ]  = (string) $item['value'];
-
-			// wee-patch-469: the kit's dark colour, when the options have a dark slot for this colour.
-			if ( isset( $item['dark'], $all['colors'][ 'dark_' . $id ] ) && preg_match( '/^#[0-9a-fA-F]{3,8}$/', (string) $item['dark'] ) ) {
-				$prev[ 'dark_' . $id ]       = (string) $all['colors'][ 'dark_' . $id ];
-				$new[ 'dark_' . $id ]        = (string) $item['dark'];
-				$prev[ 'dark_' . $id . '_on' ] = (string) ( $all['colors'][ 'dark_' . $id . '_on' ] ?? '' );
-				$new[ 'dark_' . $id . '_on' ]  = '1';
-			}
+		foreach ( array_keys( $new ) as $id ) {
+			$prev[ $id ] = (string) ( $all['colors'][ $id ] ?? '' );
 		}
 
 		if ( array() !== $new ) {
@@ -483,6 +542,60 @@ final class Importer {
 		}
 
 		return $prev;
+	}
+
+	/**
+	 * wee-patch-1183: a kit that has just become its own demo stops styling the whole site. Takes back what its import wrote
+	 * site-wide (options, colours, tokens), but only fields that still hold the kit's value, so a change made later is kept.
+	 * Inside the demo the same values come from the overlay (Scopes::options). Returns how many fields were put back.
+	 *
+	 * @param string $slug Kit slug.
+	 */
+	public static function release_globals( string $slug ): int {
+		$rec  = self::record( $slug );
+		$pack = self::packs()[ $slug ] ?? null;
+
+		if ( null === $rec || ! is_array( $pack ) || ! class_exists( '\\WeeCore\\Options\\Store' ) ) {
+			return 0;
+		}
+
+		$now  = \WeeCore\Options\Store::values();
+		$kit  = self::overlay_values( $pack, $now );
+		$prev = isset( $rec['prev_options'] ) && is_array( $rec['prev_options'] ) ? $rec['prev_options'] : array();
+
+		foreach ( isset( $rec['prev_colours'] ) && is_array( $rec['prev_colours'] ) ? $rec['prev_colours'] : array() as $id => $value ) {
+			$prev['colors'][ $id ] = $value;
+		}
+
+		$back = array();
+		$n    = 0;
+
+		foreach ( $prev as $section => $fields ) {
+			foreach ( (array) $fields as $id => $value ) {
+				if ( isset( $kit[ $section ][ $id ], $now[ $section ][ $id ] ) && (string) $kit[ $section ][ $id ] === (string) $now[ $section ][ $id ] ) {
+					$back[ $section ][ $id ] = (string) $value;
+					++$n;
+				}
+			}
+		}
+
+		if ( array() !== $back ) {
+			\WeeCore\Options\Store::save_all( $back );
+		}
+
+		if ( isset( $rec['prev_tokens'] ) && is_array( $rec['prev_tokens'] ) && ! empty( $pack['tokens'] ) && is_array( $pack['tokens'] )
+			&& GlobalStyles::get() == self::merge_tokens( $rec['prev_tokens'], $pack['tokens'] ) ) { // phpcs:ignore Universal.Operators.StrictComparisons -- same tokens, order irrelevant.
+			GlobalStyles::save( $rec['prev_tokens'] );
+		}
+
+		$all = get_option( self::OPTION, array() );
+
+		if ( is_array( $all ) && isset( $all[ $slug ] ) && is_array( $all[ $slug ] ) ) {
+			unset( $all[ $slug ]['prev_options'], $all[ $slug ]['prev_colours'], $all[ $slug ]['prev_tokens'] ); // removing the kit must not put them back a second time.
+			update_option( self::OPTION, $all, false );
+		}
+
+		return $n;
 	}
 
 	/**

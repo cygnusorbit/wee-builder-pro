@@ -1628,6 +1628,9 @@ final class Recon {
 				}
 			} elseif ( 'text' === $type ) {
 				$content = array( 'html' => (string) ( $k['h'] ?? '' ) );
+				if ( ! empty( $k['lc'] ) ) { // 1170: the links inside the text keep their colour (Text setting linkColor).
+					$content['linkColor'] = (string) $k['lc'];
+				}
 			} elseif ( 'button' === $type ) {
 				$content = array( 'text' => (string) ( $k['t'] ?? '' ), 'url' => (string) ( $k['href'] ?? '#' ) );
 				if ( ! empty( $k['ic'] ) ) {

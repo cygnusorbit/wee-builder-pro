@@ -316,7 +316,7 @@ final class Page {
 		}
 
 		$notice = isset( $_GET['wee_notice'] ) ? sanitize_key( wp_unslash( (string) $_GET['wee_notice'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-		$texts  = array( 'imported' => __( 'Template imported.', 'wee-builder-pro' ), 'removed' => __( 'Template removed.', 'wee-builder-pro' ), 'live' => __( 'Live kit changed. Its header, footer, templates and homepage are in use; the other kits are parked, not deleted.', 'wee-builder-pro' ), 'page' => __( 'Page imported as a draft. Find it under Pages.', 'wee-builder-pro' ), 'kit_added' => __( 'Kit added. It is listed below.', 'wee-builder-pro' ), 'kit_deleted' => __( 'Kit file deleted.', 'wee-builder-pro' ) );
+		$texts  = array( 'imported' => __( 'Template imported.', 'wee-builder-pro' ), 'removed' => __( 'Template removed.', 'wee-builder-pro' ), 'live' => __( 'Default kit changed. Its header, footer, templates and homepage are in use on the main address; kits that run as their own demo stay published and the other kits are parked, not deleted.', 'wee-builder-pro' ), 'page' => __( 'Page imported as a draft. Find it under Pages.', 'wee-builder-pro' ), 'kit_added' => __( 'Kit added. It is listed below.', 'wee-builder-pro' ), 'kit_deleted' => __( 'Kit file deleted.', 'wee-builder-pro' ) );
 		$packs  = Importer::packs();
 		$post   = esc_url( admin_url( 'admin-post.php' ) );
 		$groups = array();
@@ -382,7 +382,7 @@ final class Page {
 
 			echo '<div class="wee-tpl-item" data-tags="' . esc_attr( $tag ) . '" data-title="' . esc_attr( strtolower( $title . ' ' . ( $pack['category'] ?? '' ) ) ) . '" data-imported="' . ( $done ? '1' : '0' ) . '"><div class="wee-tpl-theme"><div class="wee-tpl-box">';
 			echo $thumb; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_* in thumb_html.
-			echo ( $done ? '<span class="wee-tpl-badge">' . ( Importer::live() === $slug ? esc_html__( 'Live', 'wee-builder-pro' ) : esc_html__( 'Imported', 'wee-builder-pro' ) ) . '</span>' : '' ) . '<h3 class="wee-tpl-name">' . esc_html( $title ) . '</h3>';
+			echo ( $done ? '<span class="wee-tpl-badge">' . ( Importer::live() === $slug ? esc_html__( 'Default', 'wee-builder-pro' ) : esc_html__( 'Imported', 'wee-builder-pro' ) ) . '</span>' : '' ) . '<h3 class="wee-tpl-name">' . esc_html( $title ) . '</h3>';
 			echo '<div class="wee-tpl-actions"><button type="button" class="wee-tpl-btn wee-tpl-btn--primary" data-wee-tpl-open="' . esc_attr( $modal ) . '" aria-haspopup="dialog">' . ( $done ? esc_html__( 'Manage', 'wee-builder-pro' ) : esc_html__( 'Import', 'wee-builder-pro' ) ) . '</button>';
 			echo '' !== $prev ? '<a class="wee-tpl-btn wee-tpl-btn--primary" href="' . esc_url( $prev ) . '" target="_blank" rel="noopener">' . esc_html__( 'Preview', 'wee-builder-pro' ) . '</a>' : '<button type="button" class="wee-tpl-btn wee-tpl-btn--primary" data-wee-tpl-open="' . esc_attr( $modal ) . '" aria-haspopup="dialog">' . esc_html__( 'Preview', 'wee-builder-pro' ) . '</button>'; // wee-patch-973
 			echo '</div></div></div></div>';
@@ -428,7 +428,7 @@ final class Page {
 			echo '<div class="wee-tpl-cols"><div class="wee-tpl-col wee-tpl-col--import"><h4 class="wee-tpl-col__h">' . esc_html__( 'Import Content', 'wee-builder-pro' ) . '</h4>';
 
 			if ( $done ) {
-				echo '<div class="wee-switch-row"><button type="button" class="wee-switch" role="switch" aria-checked="' . ( $is_live ? 'true' : 'false' ) . '"' . ( $is_live ? ' aria-disabled="true" disabled' : '' ) . ' aria-label="' . esc_attr__( 'Live kit', 'wee-builder-pro' ) . '" data-wee-live-form="live-' . esc_attr( $slug ) . '"><span class="wee-switch__thumb"></span></button> <span>' . ( $is_live ? esc_html__( 'Live kit', 'wee-builder-pro' ) : esc_html__( 'Make this the live kit', 'wee-builder-pro' ) ) . '</span></div>';
+				echo '<div class="wee-switch-row"><button type="button" class="wee-switch" role="switch" aria-checked="' . ( $is_live ? 'true' : 'false' ) . '"' . ( $is_live ? ' aria-disabled="true" disabled' : '' ) . ' aria-label="' . esc_attr__( 'Default kit', 'wee-builder-pro' ) . '" data-wee-live-form="live-' . esc_attr( $slug ) . '"><span class="wee-switch__thumb"></span></button> <span>' . ( $is_live ? esc_html__( 'Default kit', 'wee-builder-pro' ) : esc_html__( 'Make this the default kit', 'wee-builder-pro' ) ) . '</span></div>';
 				echo '</div><div class="wee-tpl-col wee-tpl-col--remove"><h4 class="wee-tpl-col__h">' . esc_html__( 'Remove Content', 'wee-builder-pro' ) . '</h4><p>' . esc_html__( 'Removes the pages and templates this kit added. Your own content is never changed.', 'wee-builder-pro' ) . '</p></div></div>';
 				wp_nonce_field( 'wee_demo_remove' );
 				echo '<input type="hidden" name="action" value="wee_demo_remove"><input type="hidden" name="pack" value="' . esc_attr( $slug ) . '">';

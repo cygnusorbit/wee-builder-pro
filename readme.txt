@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,12 @@ Wee-Builder Pro is part of the WeellooW family: WeellooW (theme), Wee-Builder (b
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.8 =
+* The Templates screen and the kit abilities call the kit used on the main address the "Default kit" (was "Live kit"), the same word as the Demos screen. Only the wording changed.
+* Demo scopes: links to a page of the site (`/about`), the page links of Posts Grid and the Shop sorting form keep the demo prefix inside a demo (`/pop/about`).
+* Clone Engine keeps the colour and bold weight of links inside a text (Text setting "Link colour" and a <strong> wrapper), so inline links no longer fall back to the theme link style.
+* Demo scopes: a demo's kit sets its Theme Options and colours only inside that demo. Making a kit a demo takes back what its import had written site-wide (only fields still at the kit's value), and importing a kit that is already a demo no longer writes them site-wide.
 
 = 1.0.7 =
 * Clone Engine: when the source page's main area clips sideways, the sections taken out of it keep that clip in the same views.
