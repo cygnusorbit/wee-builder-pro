@@ -188,7 +188,10 @@ final class Page {
 
 		$result = Exchange::import( (string) file_get_contents( $tmp ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 
-		self::back( is_wp_error( $result ) ? 'error' : 'kit_added' );
+		// wee-patch-1205: one step, the site then looks like the export.
+		$done = is_wp_error( $result ) ? $result : Importer::import( $result, true, true );
+
+		self::back( is_wp_error( $done ) ? 'error' : 'imported' );
 	}
 
 	public static function handle_kit_delete(): void {
@@ -472,10 +475,10 @@ final class Page {
 
 		// Share a design.
 		echo '<div class="wee-tpl-share"><h2>' . esc_html__( 'Share a design', 'wee-builder-pro' ) . '</h2><div class="wee-tpl-share__grid">';
-		echo '<section class="wee-tpl-card"><h3>' . esc_html__( 'Export this site as a kit', 'wee-builder-pro' ) . '</h3><p>' . esc_html__( 'Downloads your Wee-Builder pages, header and footer templates and colours and fonts as one JSON file.', 'wee-builder-pro' ) . '</p><form method="post" action="' . $post . '">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+		echo '<section class="wee-tpl-card"><h3>' . esc_html__( 'Export this site as a kit', 'wee-builder-pro' ) . '</h3><p>' . esc_html__( 'Downloads your Wee-Builder pages, header and footer with their display rules, menus, pictures, theme options, colours and fonts as one JSON file.', 'wee-builder-pro' ) . '</p><form method="post" action="' . $post . '">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 		wp_nonce_field( 'wee_kit_export' );
 		echo '<input type="hidden" name="action" value="wee_kit_export"><p><label>' . esc_html__( 'Kit name', 'wee-builder-pro' ) . '<br><input type="text" class="regular-text" name="kit_title" value="' . esc_attr( (string) get_bloginfo( 'name' ) ) . '"></label></p><button class="button button-primary">' . esc_html__( 'Download kit file', 'wee-builder-pro' ) . '</button></form></section>';
-		echo '<section class="wee-tpl-card"><h3>' . esc_html__( 'Import a kit file', 'wee-builder-pro' ) . '</h3><p>' . esc_html__( 'Add a kit exported from another site. It appears above like the built-in templates; nothing is changed until you import it.', 'wee-builder-pro' ) . '</p><form method="post" enctype="multipart/form-data" action="' . $post . '">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+		echo '<section class="wee-tpl-card"><h3>' . esc_html__( 'Import a kit file', 'wee-builder-pro' ) . '</h3><p>' . esc_html__( 'Imports a kit file in one step: pages, header and footer, menus, pictures, theme options and homepage. You can remove it from the list above.', 'wee-builder-pro' ) . '</p><form method="post" enctype="multipart/form-data" action="' . $post . '">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 		wp_nonce_field( 'wee_kit_import' );
 		echo '<input type="hidden" name="action" value="wee_kit_import"><p><input type="file" name="kit" accept=".json,application/json" required></p><button class="button button-primary">' . esc_html__( 'Add kit', 'wee-builder-pro' ) . '</button></form></section></div></div>';
 

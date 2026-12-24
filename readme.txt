@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,9 @@ Wee-Builder Pro is part of the WeellooW family: WeellooW (theme), Wee-Builder (b
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.9 =
+* Kit files carry pictures, menus, display rules, priority, status, page addresses and theme options, and Import applies the file in one step (patch 1205).
 
 = 1.0.8 =
 * The Templates screen and the kit abilities call the kit used on the main address the "Default kit" (was "Live kit"), the same word as the Demos screen. Only the wording changed.

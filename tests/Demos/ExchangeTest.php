@@ -57,6 +57,59 @@ class ExchangeTest extends WP_UnitTestCase {
 		$this->assertArrayNotHasKey( 'round-trip', Importer::packs() );
 	}
 
+	public function test_a_kit_file_brings_menus_rules_priority_and_pictures(): void {
+		$png    = base64_decode( 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhWpkjwAAAABJRU5ErkJggg==' ); // phpcs:ignore
+		$upload = wp_upload_bits( 'kit-pic.png', null, $png );
+		$page   = self::factory()->post->create( array( 'post_type' => 'page', 'post_title' => 'Pricing', 'post_name' => 'pricing' ) );
+		Document::save( $page, array( 'version' => 1, 'root' => array( array( 'type' => 'container', 'children' => array( array( 'type' => 'column', 'children' => array( array( 'type' => 'image', 'content' => array( 'image' => array( 'id' => 999, 'url' => $upload['url'], 'alt' => 'x' ) ) ) ) ) ) ) ) ) );
+		$inpage = wp_create_nav_menu( 'Side' );
+		$tree   = Document::load( $page );
+		$tree['root'][0]['children'][0]['children'][] = array( 'type' => 'nav-menu', 'content' => array( 'menu' => (string) $inpage ) );
+		Document::save( $page, $tree );
+		update_option( 'page_on_front', $page );
+		update_option( 'show_on_front', 'page' );
+
+		$menu = wp_create_nav_menu( 'Main' );
+		wp_update_nav_menu_item( $menu, 0, array( 'menu-item-type' => 'post_type', 'menu-item-object' => 'page', 'menu-item-object-id' => $page, 'menu-item-title' => 'Pricing', 'menu-item-status' => 'publish' ) );
+		$head = PostType::create( 'Head', 'header' );
+		Document::save( $head, array( 'version' => 1, 'root' => array( array( 'type' => 'container', 'children' => array( array( 'type' => 'column', 'children' => array( array( 'type' => 'nav-menu', 'content' => array( 'menu' => (string) $menu ) ) ) ) ) ) ) ) );
+		wp_update_post( array( 'ID' => $head, 'post_status' => 'publish' ) );
+		update_post_meta( $head, PostType::META_PRIORITY, 5 );
+		update_post_meta( $head, PostType::META_CONDITIONS, wp_slash( wp_json_encode( array( array( 'mode' => 'include', 'type' => 'logged_in', 'value' => '' ) ) ) ) );
+
+		$file = (string) wp_json_encode( Exchange::export( 'Full' ) );
+		$this->assertStringContainsString( '{{wee_home}}', $file );
+
+		wp_delete_post( $page, true );
+		wp_delete_post( $head, true );
+		wp_delete_nav_menu( $menu );
+		wp_delete_nav_menu( $inpage );
+		wp_delete_file( $upload['file'] );
+		update_option( 'page_on_front', 0 );
+
+		$slug = Exchange::import( $file );
+		$this->assertIsString( $slug );
+		$this->assertIsArray( Importer::import( $slug, true, true ) );
+
+		$front = (int) get_option( 'page_on_front' );
+		$this->assertSame( 'pricing', get_post_field( 'post_name', $front ) );
+		$image = Document::load( $front )['root'][0]['children'][0]['children'][0]['content']['image'];
+		$this->assertGreaterThan( 0, $image['id'] );
+		$this->assertFileExists( get_attached_file( $image['id'] ) );
+
+		$side = (int) Document::load( $front )['root'][0]['children'][0]['children'][1]['content']['menu'];
+		$this->assertSame( 'Side', (string) wp_get_nav_menu_object( $side )->name );
+
+		$heads = get_posts( array( 'post_type' => PostType::NAME, 'post_status' => 'publish', 'fields' => 'ids' ) );
+		$this->assertCount( 1, $heads );
+		$this->assertSame( 5, PostType::priority_of( $heads[0] ) );
+		$this->assertSame( 'logged_in', PostType::rules_of( $heads[0] )[0]['type'] );
+		$new   = (int) Document::load( $heads[0] )['root'][0]['children'][0]['children'][0]['content']['menu'];
+		$items = wp_get_nav_menu_items( $new );
+		$this->assertSame( array( 'Pricing' ), array_values( wp_list_pluck( $items, 'title' ) ) );
+		$this->assertSame( $front, (int) $items[0]->object_id );
+	}
+
 	public function test_import_rejects_bad_files(): void {
 		foreach ( array( '', 'not json', '[]', '{"title":"x"}', '{"pages":[{"title":"No tree"}]}', '{"format":99,"pages":[]}' ) as $text ) {
 			$this->assertWPError( Exchange::import( $text ), $text );

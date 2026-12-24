@@ -139,10 +139,19 @@ final class Importer {
 		}
 
 		// wee_pro_kit_menu: a menu of the kit's pages, used by the kit's Nav Menu elements.
-		$rec['menu'] = self::create_menu( (string) ( $pack['title'] ?? $slug ), $rec['pages'] );
+		$rec['menu'] = empty( $pack['menus'] ) ? self::create_menu( (string) ( $pack['title'] ?? $slug ), $rec['pages'] ) : 0; // wee-patch-1205
 
 		// Named menus a kit defines (items, optional sub-items); a Nav Menu names one as "kit:<key>".
 		$named = self::create_named_menus( (array) ( $pack['menus'] ?? array() ), $keymap, $rec );
+
+		foreach ( (array) ( $pack['pages'] ?? array() ) as $page ) { // wee-patch-1205: a Nav Menu inside a page.
+			if ( array() !== $named && ! empty( $page['key'] ) && isset( $keymap[ (string) $page['key'] ] ) ) {
+				$id = $keymap[ (string) $page['key'] ];
+				if ( false !== strpos( (string) wp_json_encode( $page['tree'] ?? array() ), '"menu":"kit:' ) ) {
+					Document::save( $id, self::with_menu( self::with_media( self::with_loops( $page['tree'], $loops ), $rec ), 0, $named ) );
+				}
+			}
+		}
 
 		foreach ( (array) ( $pack['templates'] ?? array() ) as $tpl ) {
 			if ( 'loop_item' === ( $tpl['type'] ?? '' ) ) {
@@ -167,7 +176,16 @@ final class Importer {
 			}
 
 			Document::save( (int) $id, self::with_media( self::with_loops( self::with_menu( $tpl['tree'] ?? array(), (int) $rec['menu'], $named ), $loops ), $rec ) );
-			wp_update_post( array( 'ID' => $id, 'post_status' => 'publish' ) );
+			wp_update_post( array( 'ID' => $id, 'post_status' => 'draft' === ( $tpl['status'] ?? '' ) ? 'draft' : 'publish' ) );
+
+			if ( isset( $tpl['priority'] ) ) { // wee-patch-1205
+				update_post_meta( $id, PostType::META_PRIORITY, (int) $tpl['priority'] );
+				\WeeBuilderPro\Templates\Resolver::flush();
+			}
+
+			if ( 'draft' === ( $tpl['status'] ?? '' ) ) {
+				continue; // A draft takes nothing over.
+			}
 
 			// wee-patch-717: a template with the same type and conditions as another active one must win by priority, not by id.
 			// wee-patch-718: the kit's own alternatives (two headers for everywhere) stay as drafts, so the first one listed is the live one.
@@ -807,12 +825,12 @@ final class Importer {
 			return $node;
 		}
 
-		if ( ( $node['type'] ?? '' ) === 'nav-menu' ) {
+		if ( in_array( $node['type'] ?? '', array( 'nav-menu', 'off-canvas' ), true ) ) { // wee-patch-1205
 			$current = $node['content']['menu'] ?? '';
 
 			if ( is_string( $current ) && isset( $named[ $current ] ) ) {
 				$node['content']['menu'] = (string) $named[ $current ];
-			} elseif ( $menu > 0 && empty( $current ) ) {
+			} elseif ( $menu > 0 && empty( $current ) && 'nav-menu' === $node['type'] ) {
 				$node['content']         = is_array( $node['content'] ?? null ) ? $node['content'] : array();
 				$node['content']['menu'] = (string) $menu;
 			}

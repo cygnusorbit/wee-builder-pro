@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 final class Exchange {
 
 	public const OPTION    = 'wee_pro_custom_kits';
-	public const MAX_BYTES = 2097152;
+	public const MAX_BYTES = 67108864; // wee-patch-1205: the file carries its pictures.
 	public const MAX_ITEMS = 60;
 	public const FORMAT    = 1;
 
@@ -45,6 +45,7 @@ final class Exchange {
 		$front = (int) get_option( 'page_on_front' );
 		$pages = array();
 		$used  = array();
+		$keys  = array(); // wee-patch-1205
 
 		foreach ( get_posts( array( 'post_type' => 'page', 'post_status' => $statuses, 'numberposts' => self::MAX_ITEMS, 'orderby' => 'menu_order title', 'order' => 'ASC' ) ) as $post ) {
 			if ( ! Document::is_enabled( (int) $post->ID ) ) {
@@ -55,7 +56,8 @@ final class Exchange {
 			$key = '' !== $key && ! isset( $used[ $key ] ) ? $key : 'page-' . $post->ID;
 
 			$used[ $key ] = true;
-			$pages[]      = array( 'key' => $key, 'title' => $post->post_title, 'front' => (int) $post->ID === $front, 'tree' => Document::load( (int) $post->ID ) );
+			$keys[ (int) $post->ID ] = $key;
+			$pages[]      = array( 'key' => $key, 'slug' => $post->post_name, 'title' => $post->post_title, 'front' => (int) $post->ID === $front, 'tree' => Document::load( (int) $post->ID ) );
 		}
 
 		$templates = array();
@@ -67,10 +69,10 @@ final class Exchange {
 				continue;
 			}
 
-			$templates[] = array( 'title' => $post->post_title, 'type' => $type, 'tree' => Document::load( (int) $post->ID ) );
+			$templates[] = array( 'title' => $post->post_title, 'type' => $type, 'conditions' => PostType::rules_of( (int) $post->ID ), 'priority' => PostType::priority_of( (int) $post->ID ), 'status' => $post->post_status, 'tree' => Document::load( (int) $post->ID ) );
 		}
 
-		return array(
+		$kit = array(
 			'format'      => self::FORMAT,
 			'slug'        => self::slug_from( $title ),
 			'title'       => $title,
@@ -81,6 +83,8 @@ final class Exchange {
 			'templates'   => $templates,
 			'sections'    => array(),
 		);
+
+		return Bundle::pack( $kit, $keys ); // wee-patch-1205
 	}
 
 	/**
@@ -118,6 +122,7 @@ final class Exchange {
 			return new \WP_Error( 'wee_pro_kit_format', __( 'This is not a Wee-Builder kit file.', 'wee-builder-pro' ) );
 		}
 
+		$data  = Bundle::unpack( $data ); // wee-patch-1205
 		$title = isset( $data['title'] ) && is_string( $data['title'] ) ? trim( sanitize_text_field( $data['title'] ) ) : '';
 		$title = '' !== $title ? $title : __( 'Imported kit', 'wee-builder-pro' );
 		$kit   = array(
@@ -129,8 +134,33 @@ final class Exchange {
 			'pages'       => array(),
 			'templates'   => array(),
 			'sections'    => array(),
+			'menus'       => isset( $data['menus'] ) && is_array( $data['menus'] ) ? array_values( $data['menus'] ) : array(),
+			'options'     => isset( $data['options'] ) && is_array( $data['options'] ) ? $data['options'] : array(),
 		);
 		$keys  = array();
+
+		$kit_values = static function ( $schema, $type ) use ( $kit, $data ) { // wee-patch-1205
+			foreach ( is_array( $schema ) ? $schema : array() as $i => $field ) {
+				if ( 'menu' === ( $field['key'] ?? '' ) ) {
+					foreach ( $kit['menus'] as $menu ) {
+						if ( is_array( $menu ) && ! empty( $menu['key'] ) ) {
+							$schema[ $i ]['options'][ 'kit:' . $menu['key'] ] = (string) ( $menu['title'] ?? $menu['key'] );
+						}
+					}
+				}
+
+				if ( 'template' === ( $field['key'] ?? '' ) && in_array( $type, array( 'loop-grid', 'product-loop' ), true ) ) {
+					foreach ( is_array( $data['templates'] ?? null ) ? $data['templates'] : array() as $tpl ) {
+						if ( is_array( $tpl ) && 'loop_item' === ( $tpl['type'] ?? '' ) && is_string( $tpl['title'] ?? null ) ) {
+							$schema[ $i ]['options'][ 'kit:' . sanitize_text_field( $tpl['title'] ) ] = sanitize_text_field( $tpl['title'] );
+						}
+					}
+				}
+			}
+
+			return $schema;
+		};
+		add_filter( 'wee_builder_element_schema', $kit_values, 10, 2 );
 
 		foreach ( array_slice( isset( $data['pages'] ) && is_array( $data['pages'] ) ? array_values( $data['pages'] ) : array(), 0, self::MAX_ITEMS ) as $i => $page ) {
 			if ( ! is_array( $page ) || ! isset( $page['tree'] ) ) {
@@ -142,6 +172,7 @@ final class Exchange {
 			$keys[ $key ] = true;
 			$kit['pages'][] = array(
 				'key'   => $key,
+				'slug'  => isset( $page['slug'] ) && is_string( $page['slug'] ) ? sanitize_title( $page['slug'] ) : '',
 				'title' => isset( $page['title'] ) && is_string( $page['title'] ) ? sanitize_text_field( $page['title'] ) : $key,
 				'front' => ! empty( $page['front'] ),
 				'tree'  => ( new Tree() )->seed( 'k' . $key )->normalize( $page['tree'] ),
@@ -158,6 +189,9 @@ final class Exchange {
 			$kit['templates'][] = array(
 				'title' => isset( $tpl['title'] ) && is_string( $tpl['title'] ) ? sanitize_text_field( $tpl['title'] ) : $types[ $tpl['type'] ],
 				'type'  => $tpl['type'],
+				'conditions' => isset( $tpl['conditions'] ) && is_array( $tpl['conditions'] ) ? $tpl['conditions'] : array(),
+				'priority'   => isset( $tpl['priority'] ) ? max( 0, min( 1000, (int) $tpl['priority'] ) ) : PostType::DEFAULT_PRIORITY,
+				'status'     => ( $tpl['status'] ?? '' ) === 'draft' ? 'draft' : 'publish',
 				'tree'  => ( new Tree() )->seed( 'kt' . $t )->normalize( $tpl['tree'] ),
 			);
 		}
@@ -171,6 +205,8 @@ final class Exchange {
 				);
 			}
 		}
+
+		remove_filter( 'wee_builder_element_schema', $kit_values ); // wee-patch-1205
 
 		if ( array() === $kit['pages'] && array() === $kit['templates'] ) {
 			return new \WP_Error( 'wee_pro_kit_empty', __( 'The kit has no pages or templates.', 'wee-builder-pro' ) );
