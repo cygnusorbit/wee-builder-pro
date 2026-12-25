@@ -30,9 +30,9 @@ final class Collections {
 				'cpt'   => 'wee_off_canvas',
 				'title' => __( 'Off Canvas', 'wee-builder-pro' ),
 				'icon'  => 'dashicons-align-pull-right',
-				'intro' => __( 'The Off Canvas builder lets you create a wide range of popups and sliding bars. Here, you can create Off Canvas items and manage existing ones.', 'wee-builder-pro' ),
-				'ph'    => __( 'Enter Off Canvas name', 'wee-builder-pro' ),
-				'btn'   => __( 'Create Off Canvas', 'wee-builder-pro' ),
+				'intro' => __( 'The Off Canvas Builder allows you to create a wide range of popups and sliding bars. Here, you can create Off Canvas items and manage existing ones.', 'wee-builder-pro' ),
+				'ph'    => __( 'Enter Off Canvas Name', 'wee-builder-pro' ),
+				'btn'   => __( 'Create New Off Canvas', 'wee-builder-pro' ),
 				'empty' => __( 'No Off Canvas have been created yet.', 'wee-builder-pro' ),
 				'order' => '32',
 			),
@@ -40,10 +40,11 @@ final class Collections {
 				'slug'  => 'wee-icons',
 				'cpt'   => 'wee_icon_set',
 				'title' => __( 'Icons', 'wee-builder-pro' ),
+				'heading' => __( 'Custom Icons', 'wee-builder-pro' ),
 				'icon'  => 'dashicons-star-filled',
-				'intro' => __( 'Add a name for your Custom Icon Set, then upload your Icomoon selection.json file to add the icons to the builder.', 'wee-builder-pro' ),
-				'ph'    => __( 'Enter Icon Set name', 'wee-builder-pro' ),
-				'btn'   => __( 'Create Icon Set', 'wee-builder-pro' ),
+				'intro' => __( 'Add a name for your Custom Icon Set. You will be redirected to the Edit Icon Set Page, where you can upload your custom Icomoon icon set.', 'wee-builder-pro' ),
+				'ph'    => __( 'Enter Icon Set Name', 'wee-builder-pro' ),
+				'btn'   => __( 'Create New Icon Set', 'wee-builder-pro' ),
 				'empty' => __( 'No icon sets have been created yet.', 'wee-builder-pro' ),
 				'order' => '34',
 			),
@@ -74,8 +75,11 @@ final class Collections {
 				'slug'  => 'wee-library',
 				'cpt'   => 'wee_library_item',
 				'title' => __( 'Library', 'wee-builder-pro' ),
+				/* translators: %s: product name. */
+				'heading' => sprintf( __( '%s Library', 'wee-builder-pro' ), \WeeBuilderPro\Sliders\Sliders::brand() ),
 				'icon'  => 'dashicons-book',
-				'intro' => __( 'The Library contains your saved page templates, containers, columns, elements and post cards. Here, you can create and manage your library content.', 'wee-builder-pro' ),
+				/* translators: %s: product name. */
+				'intro' => sprintf( __( 'The %s Library contains your saved Page Templates, Containers, Columns, Elements and Post Cards. Here, you can create and manage your library content.', 'wee-builder-pro' ), \WeeBuilderPro\Sliders\Sliders::brand() ),
 				'ph'    => __( 'Enter Element Name', 'wee-builder-pro' ),
 				'btn'   => __( 'Create Library Element', 'wee-builder-pro' ),
 				'empty' => __( 'The Library is empty.', 'wee-builder-pro' ),
@@ -107,12 +111,17 @@ final class Collections {
 
 		add_action( 'init', array( self::class, 'register' ) );
 		add_filter( 'wee_builder_supports_post', array( self::class, 'supports_post' ), 10, 2 );
+		add_filter( 'wee_builder_exit_url', array( self::class, 'exit_url' ), 10, 2 ); // wee-patch-1232
 		add_filter( 'wee_builder_admin_pages', array( self::class, 'shell_pages' ) );
 		add_action( 'admin_post_wee_col_create', array( self::class, 'handle_create' ) );
 		add_action( 'admin_post_wee_col_trash', array( self::class, 'handle_trash' ) );
 		add_action( 'admin_post_wee_col_clone', array( self::class, 'handle_clone' ) );
 		add_action( 'admin_post_wee_col_icons', array( self::class, 'handle_icons' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
+		OffCanvasList::hooks(); // wee-patch-1218
+		LibraryList::hooks(); // wee-patch-1241
+		IconSets::hooks(); // wee-patch-1230
+		\WeeBuilderPro\Sliders\Sliders::hooks(); // wee-patch-1235
 	}
 
 	public static function register(): void {
@@ -162,6 +171,9 @@ final class Collections {
 	 */
 	public static function supports_post( mixed $supports, mixed $post = null ): bool {
 		if ( $post instanceof \WP_Post && 'trash' !== $post->post_status && 'wee_icon_set' !== $post->post_type ) {
+			if ( LibraryList::TEMPLATE === $post->post_type ) {
+				return true; // wee-patch-1241
+			}
 			foreach ( self::screens() as $s ) {
 				if ( $s['cpt'] === $post->post_type ) {
 					return true;
@@ -170,6 +182,27 @@ final class Collections {
 		}
 
 		return (bool) $supports;
+	}
+
+	/**
+	 * "Exit" in the editor returns to the item's own screen.
+	 *
+	 * @param mixed $url  Default URL.
+	 * @param mixed $post Post.
+	 */
+	public static function exit_url( mixed $url, mixed $post = null ): string {
+		if ( $post instanceof \WP_Post ) {
+			if ( LibraryList::TEMPLATE === $post->post_type ) {
+				return admin_url( 'admin.php?page=' . LibraryList::SLUG ); // wee-patch-1241
+			}
+			foreach ( self::screens() as $s ) {
+				if ( $s['cpt'] === $post->post_type ) {
+					return admin_url( 'admin.php?page=' . $s['slug'] );
+				}
+			}
+		}
+
+		return (string) $url;
 	}
 
 	/**
@@ -278,9 +311,21 @@ final class Collections {
 			return;
 		}
 
+		$type = $s['cpt'];
+		$kind = '';
+
+		if ( LibraryList::ITEM === $s['cpt'] ) {
+			$kind = isset( $_POST['kind'] ) ? sanitize_key( wp_unslash( (string) $_POST['kind'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification -- checked.
+			if ( ! array_key_exists( $kind, self::library_kinds() ) ) {
+				self::back( $s, 'kind' );
+				return;
+			}
+			$type = LibraryList::post_type_for( $kind );
+		}
+
 		$id = wp_insert_post(
 			array(
-				'post_type'   => $s['cpt'],
+				'post_type'   => $type,
 				'post_status' => 'publish',
 				'post_title'  => $name,
 			),
@@ -292,12 +337,19 @@ final class Collections {
 			return;
 		}
 
-		if ( 'wee_library_item' === $s['cpt'] ) {
-			$kind = isset( $_POST['kind'] ) ? sanitize_key( wp_unslash( (string) $_POST['kind'] ) ) : 'element'; // phpcs:ignore WordPress.Security.NonceVerification -- checked.
-			update_post_meta( (int) $id, self::META_KIND, array_key_exists( $kind, self::library_kinds() ) ? $kind : 'element' );
+		if ( '' !== $kind ) {
+			LibraryList::set_kind( (int) $id, $kind );
 		}
 
-		// Icon sets stay on their screen (upload next); the rest open the editor.
+		if ( IconSets::CPT === $s['cpt'] ) {
+			wp_safe_redirect( IconSets::edit_url( (int) $id ) ); // wee-patch-1230: upload there.
+			if ( ! defined( 'WEE_BUILDER_PRO_TESTING' ) ) {
+				exit;
+			}
+			return;
+		}
+
+		// The rest open the editor.
 		if ( 'wee_icon_set' === $s['cpt'] || ! class_exists( '\WeeBuilder\Admin\EditorPage' ) ) {
 			self::back( $s, 'created' );
 			return;
@@ -313,7 +365,12 @@ final class Collections {
 	private static function owned( int $id ): ?array {
 		$post = get_post( $id );
 
-		return $post instanceof \WP_Post ? self::by_cpt( $post->post_type ) : null;
+		if ( ! $post instanceof \WP_Post ) {
+			return null;
+		}
+
+		// Saved templates belong to the Library screen.
+		return self::by_cpt( LibraryList::TEMPLATE === $post->post_type ? LibraryList::ITEM : $post->post_type );
 	}
 
 	public static function handle_trash(): void {
@@ -460,6 +517,9 @@ final class Collections {
 			'cloned'   => array( 'success', __( 'Cloned.', 'wee-builder-pro' ) ),
 			'uploaded' => array( 'success', __( 'Icons added.', 'wee-builder-pro' ) ),
 			'name'     => array( 'error', __( 'Please enter a name.', 'wee-builder-pro' ) ),
+			'kind'     => array( 'error', __( 'Select a library element type.', 'wee-builder-pro' ) ),
+			'restored' => array( 'success', __( 'Restored.', 'wee-builder-pro' ) ),
+			'deleted'  => array( 'success', __( 'Deleted permanently.', 'wee-builder-pro' ) ),
 			'upload'   => array( 'error', __( 'Choose a selection.json file (2 MB at most).', 'wee-builder-pro' ) ),
 			'icons'    => array( 'error', __( 'No icons found in that file. Use the selection.json from Icomoon.', 'wee-builder-pro' ) ),
 			'error'    => array( 'error', __( 'Something went wrong. Please try again.', 'wee-builder-pro' ) ),
@@ -469,7 +529,7 @@ final class Collections {
 			return '';
 		}
 
-		return '<div class="notice notice-' . esc_attr( $map[ $code ][0] ) . ' is-dismissible"><p>' . esc_html( $map[ $code ][1] ) . '</p></div>';
+		return '<div class="notice notice-' . esc_attr( $map[ $code ][0] ) . ' is-dismissible inline"><p>' . esc_html( $map[ $code ][1] ) . '</p></div>';
 	}
 
 	public static function render(): void {
@@ -480,9 +540,14 @@ final class Collections {
 			return;
 		}
 
+		if ( 'wee_slider_doc' === $s['cpt'] ) {
+			\WeeBuilderPro\Sliders\SliderScreen::render(); // wee-patch-1235
+			return;
+		}
+
 		$code = isset( $_GET['wee_notice'] ) ? sanitize_key( wp_unslash( (string) $_GET['wee_notice'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
-		echo '<div class="wrap wee-col">';
+		echo '<div class="wrap wee-col wee-tb">'; // wee-patch-1218: as wide as the header.
 		echo self::notice( $code ); // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts.
 
 		$note = 'wee_form_doc' === $s['cpt'] && class_exists( '\WeeBuilderPro\Admin\Entries' )
@@ -499,7 +564,7 @@ final class Collections {
 		echo '<input type="hidden" name="action" value="wee_col_create"><input type="hidden" name="cpt" value="' . esc_attr( $s['cpt'] ) . '">';
 
 		if ( 'wee_library_item' === $s['cpt'] ) {
-			echo '<label class="screen-reader-text" for="wee-col-kind">' . esc_html__( 'Library element type', 'wee-builder-pro' ) . '</label><select id="wee-col-kind" name="kind">';
+			echo '<label class="screen-reader-text" for="wee-col-kind">' . esc_html__( 'Library element type', 'wee-builder-pro' ) . '</label><select id="wee-col-kind" name="kind" required><option value="" disabled selected>' . esc_html__( 'Select Library Element Type', 'wee-builder-pro' ) . '</option>';
 			foreach ( self::library_kinds() as $key => $label ) {
 				echo '<option value="' . esc_attr( $key ) . '">' . esc_html( $label ) . '</option>';
 			}
@@ -515,6 +580,19 @@ final class Collections {
 	}
 
 	private static function render_list( array $s ): void {
+		if ( OffCanvasList::CPT === $s['cpt'] ) {
+			OffCanvasList::render( $s ); // wee-patch-1218
+			return;
+		}
+		if ( IconSets::CPT === $s['cpt'] ) {
+			IconSets::render( $s ); // wee-patch-1230
+			return;
+		}
+		if ( LibraryList::ITEM === $s['cpt'] ) {
+			LibraryList::render( $s ); // wee-patch-1241
+			return;
+		}
+
 		$items = get_posts(
 			array(
 				'post_type'      => $s['cpt'],

@@ -131,6 +131,29 @@
 	} );
 }() );
 
+/* wee-patch-1208: fit each page preview to its card. */
+( function () {
+	var shots = document.querySelectorAll( '.wee-tpl-shot' );
+
+	function fit( shot ) {
+		var frame = shot.querySelector( '.wee-tpl-frame' );
+
+		if ( frame && shot.clientWidth ) {
+			frame.style.transform = 'scale(' + Math.max( shot.clientWidth / 1280, shot.clientHeight / 960 ) + ')';
+		}
+	}
+
+	Array.prototype.forEach.call( shots, function ( shot ) {
+		fit( shot );
+
+		if ( window.ResizeObserver ) {
+			new window.ResizeObserver( function () {
+				fit( shot );
+			} ).observe( shot );
+		}
+	} );
+}() );
+
 /* wee-patch-926: the Live kit switch posts its own form when it is switched on. */
 ( function () {
 	document.addEventListener( 'click', function ( e ) {

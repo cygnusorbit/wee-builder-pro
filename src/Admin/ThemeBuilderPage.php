@@ -49,11 +49,11 @@ final class ThemeBuilderPage {
 		}
 
 		add_theme_page(
-			__( 'Theme Builder', 'wee-builder-pro' ),
-			__( 'Theme Builder', 'wee-builder-pro' ),
+			__( 'Layouts', 'wee-builder-pro' ),
+			__( 'Layouts', 'wee-builder-pro' ),
 			'edit_theme_options',
 			self::PAGE,
-			array( self::class, 'render' )
+			array( LayoutsPage::class, 'render_layouts' )
 		);
 	}
 
@@ -69,9 +69,9 @@ final class ThemeBuilderPage {
 		}
 
 		$pages[ self::PAGE ] = array(
-			'title'         => __( 'Theme Builder', 'wee-builder-pro' ),
+			'title'         => __( 'Layouts', 'wee-builder-pro' ), // wee-patch-1209
 			'capability'    => 'edit_theme_options',
-			'callback'      => array( self::class, 'render' ),
+			'callback'      => array( LayoutsPage::class, 'render_layouts' ),
 			'group'         => 'secondary',
 			'order'         => 30,
 			'icon'          => 'dashicons-layout',
@@ -94,7 +94,7 @@ final class ThemeBuilderPage {
 	 * @param mixed $hook Hook suffix.
 	 */
 	public static function assets( mixed $hook ): void {
-		if ( ! is_string( $hook ) || ! str_ends_with( $hook, '_page_' . self::PAGE ) ) {
+		if ( ! is_string( $hook ) || ( ! str_ends_with( $hook, '_page_' . self::PAGE ) && ! str_ends_with( $hook, '_page_wee-layout-sections' ) ) ) { // wee-patch-1209
 			return;
 		}
 
@@ -126,7 +126,8 @@ final class ThemeBuilderPage {
 			$args['tab'] = $tab;
 		}
 
-		wp_safe_redirect( add_query_arg( $args, self::url() ) );
+		$from = (string) wp_get_referer(); // wee-patch-1209: go back to the list the change was made in.
+		wp_safe_redirect( add_query_arg( $args, str_contains( $from, LayoutsPage::SECTIONS ) ? remove_query_arg( 'wee_notice', $from ) : self::url() ) );
 
 		if ( ! defined( 'WEE_BUILDER_PRO_TESTING' ) ) {
 			exit;
@@ -314,7 +315,7 @@ final class ThemeBuilderPage {
 	 * @param string  $post_url admin-post address.
 	 * @param string  $tab      Category tab to return to.
 	 */
-	private static function render_card( WP_Post $post, string $post_url, string $tab = '' ): void {
+	public static function render_card( WP_Post $post, string $post_url, string $tab = '' ): void { // wee-patch-1209
 		$id     = (int) $post->ID;
 		$rules  = PostType::rules_of( $id );
 		$active = 'publish' === $post->post_status;

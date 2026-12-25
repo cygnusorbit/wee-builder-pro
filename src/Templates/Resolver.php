@@ -122,6 +122,13 @@ final class Resolver {
 			}
 		}
 
+		// wee-patch-1209: a layout's section wins over a template's own conditions.
+		$placed = Layouts::pick( $type, $ctx );
+
+		if ( $placed > 0 ) {
+			return $placed;
+		}
+
 		if ( array() === $active ) {
 			return 0;
 		}

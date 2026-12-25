@@ -144,8 +144,10 @@ final class Wizards {
 			echo '<button type="submit" class="button button-primary wee-col__btn">' . esc_html__( 'Save and continue', 'wee-builder-pro' ) . '</button></form>';
 		} elseif ( 2 === $step ) {
 			echo '<p>' . esc_html__( 'Import a ready-made template. Your own content is never changed.', 'wee-builder-pro' ) . '</p><p><a class="button button-primary wee-col__btn" href="' . esc_url( admin_url( 'admin.php?page=wee-demo-import' ) ) . '">' . esc_html__( 'Open Templates', 'wee-builder-pro' ) . '</a> <a class="button" href="' . esc_url( add_query_arg( 'step', 3, $base ) ) . '">' . esc_html__( 'Skip', 'wee-builder-pro' ) . '</a></p>';
-		} else {
+		} elseif ( 'weelloow' === get_template() ) {
 			echo '<p>' . esc_html__( 'Fine tune colours, fonts and layout in the Options, then check speed with the Performance Wizard.', 'wee-builder-pro' ) . '</p><p><a class="button button-primary wee-col__btn" href="' . esc_url( admin_url( 'admin.php?page=weelloow-options' ) ) . '">' . esc_html__( 'Open Options', 'wee-builder-pro' ) . '</a> <a class="button" href="' . esc_url( admin_url( 'admin.php?page=' . self::PERF ) ) . '">' . esc_html__( 'Performance Wizard', 'wee-builder-pro' ) . '</a></p>';
+		} else {
+			echo '<p>' . esc_html__( 'Check speed with the Performance Wizard.', 'wee-builder-pro' ) . '</p><p><a class="button button-primary wee-col__btn" href="' . esc_url( admin_url( 'admin.php?page=' . self::PERF ) ) . '">' . esc_html__( 'Performance Wizard', 'wee-builder-pro' ) . '</a></p>';
 		}
 
 		echo '</section></div>';

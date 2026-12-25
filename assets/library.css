@@ -1,0 +1,19 @@
+/* Library list: type badge, filters and date, measured on the reference. */
+.wee-col .wee-lib__views{display:flex;flex-wrap:wrap;gap:6px;font-size:12.8px}
+.wee-lib__views li{margin:0}
+.wee-lib__views a.current{color:#000;font-weight:600}
+.wee-lib__sep{color:#c3c4c7}
+.wee-col .wee-lib__badge{display:inline-flex;align-items:center;gap:6px;padding:.5em .7em;border-radius:.43em;background:#0e7abd;color:#fff;font-size:13px;line-height:20px;text-decoration:none;white-space:nowrap}
+.wee-lib__badge .dashicons{font-size:13px;width:13px;height:13px}
+.wee-lib .wee-oc__table th a .dashicons{font-size:14px;width:14px;height:14px;vertical-align:middle;color:#8c8f94}
+.wee-col .wee-lib .wee-lib__date{width:154px;font-size:13px}
+.wee-lib__pages{display:inline-flex;align-items:center;gap:6px;margin-left:12px;font-size:13px}
+.wee-col .wee-lib__views~.wee-lib .wee-oc__table{margin-top:8px}
+
+@media (max-width:782px){
+.wee-col .wee-lib .wee-oc__table tr>*:nth-child(n+3){display:none!important}
+.wee-col .wee-lib .wee-oc__table tbody tr.no-items>td{display:table-cell!important}
+.wee-col .wee-lib .wee-oc__table tr.is-open .wee-oc__more{display:block;margin:8px -34px 0 0}
+.wee-lib .wee-oc__more>div{display:flex;align-items:center;gap:12px;padding:4px 0}
+.wee-lib .wee-oc__more b{flex:0 0 33%;font-weight:400}
+}

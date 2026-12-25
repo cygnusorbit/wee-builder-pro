@@ -38,3 +38,8 @@
 /* 1075 */
 .wee-col .wee-col__create select,.wee-col .wee-col__create .wee-col__name{height:42px!important;min-height:42px!important;line-height:1.4!important}
 .wee-col .wee-col__btn{height:40px!important;min-height:40px!important;line-height:38px!important}
+
+/* wee-patch-1221: WordPress caps selects at 25rem. */
+.wee-col .wee-col__create select{max-width:none}
+/* wee-patch-1242 */
+.wee-col .row-actions a.submitdelete{color:#b32d2e}

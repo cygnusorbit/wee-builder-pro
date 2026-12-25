@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.9
+Stable tag: 1.0.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,31 @@ Wee-Builder Pro is part of the WeellooW family: WeellooW (theme), Wee-Builder (b
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.10 =
+* Sliders screens: boxed table, full-size fields, slider search, item count and bulk actions under the tables (patch 1244).
+* Sliders screen: the Add Slider form opens from a + button (patch 1248).
+* Sliders show on the site with the [wee_slider name="slug"] shortcode: image and video slides, arrows, pagination, autoplay, fade or slide; the Sliders list has a Copy button (patch 1249).
+* Sliders screens: stacked sort arrows, size arrows and a full-size Add New Slide button (patches 1245, 1246).
+* Importing a website also adds its sections, header, footer and body templates to the Library, and removing it removes them. Clone drafts are no longer listed on the Templates page (patch 1243).
+* The Trash link in list screens is red (patch 1242).
+* Library screen: type filters, bulk actions, Title and Date sorting, type badges and a Trash view. Templates and Containers are the editor's saved templates, so what you save in the editor is listed there (patch 1241).
+* Setup Wizard shows no Open Options button without the WeellooW theme (patch 1500).
+* Layouts and Layout Sections screens with a Global Layout, layout cards, section slots, conditions and drag order; new Page Title Bar section (patch 1209).
+* Layout Sections list has row selection and bulk Move to Trash; layout names are readable (patch 1210).
+* Exit in the editor returns to Off Canvas, Forms, Sliders, Library or Layout Sections (patch 1232).
+* Sliders screen with sliders, slider settings, Slides list and Slide Options. (patch 1235).
+* Export / Import Sliders: zip with sliders, slides and their media (patch 1239).
+* Layout Sections row switches stay on when clicked (patch 1211).
+* Layout card height and notice position (patch 1212).
+* Save Layout Order button size (patch 1213).
+* Layout Section Builder has its own icon in the header drop down (patch 1215).
+* The three steps card on the Layouts screens can no longer be closed (patch 1217).
+* Off Canvas list has row selection, bulk Move to Trash, title sorting, a Conditions column and actions on hover; the collection screens are as wide as the header (patches 1218-1226).
+* The Off Canvas and Layout Sections lists select rows with checkboxes (patches 1227-1229).
+* Custom Icons list with CSS Prefix column, and an Edit Icon Set screen that takes an Icomoon zip (patches 1230, 1231).
+* Templates: the kit file button reads Import (patch 1207).
+* Templates: each card shows the real design, as a picture or as the page itself for your own kits (patch 1208).
 
 = 1.0.9 =
 * Kit files carry pictures, menus, display rules, priority, status, page addresses and theme options, and Import applies the file in one step (patch 1205).

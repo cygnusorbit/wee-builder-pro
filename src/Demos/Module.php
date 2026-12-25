@@ -18,8 +18,11 @@ final class Module {
 		// Items: a general content type that kits can fill with sample records.
 		Items::hooks();
 
+		Preview::hooks(); // wee-patch-1208
+
 		if ( is_admin() ) {
 			Page::hooks();
+			LibraryParts::hooks(); // wee-patch-1243
 			\WeeBuilderPro\Studio\Studio::hooks();
 		}
 	}

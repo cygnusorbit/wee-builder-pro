@@ -105,6 +105,7 @@ final class ClassicParts {
 <?php
 		wp_body_open();
 		echo '<header class="wee-theme-part wee-theme-header">' . Frontend::embed( $id ) . '</header>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by the renderer.
+		echo ThemeParts::title_bar(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wee-patch-1209.
 
 		remove_all_actions( 'wp_head' );
 		self::swallow( 'header', $name );

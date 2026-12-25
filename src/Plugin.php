@@ -27,10 +27,12 @@ final class Plugin {
 
 		Templates\PostType::hooks();
 		Templates\Resolver::hooks();
+		Templates\Layouts::hooks(); // wee-patch-1209
 		Frontend\ThemeParts::hooks();
 		Frontend\PageTemplates::hooks();
 		Frontend\ClassicParts::hooks();
 		Admin\ThemeBuilderPage::hooks();
+		Admin\LayoutsPage::hooks(); // wee-patch-1209
 		Admin\TemplateEntry::hooks(); // wee-patch-865
 		Admin\TemplatePreview::hooks(); // wee-patch-867
 		Admin\Collections::hooks(); // wee-patch-980

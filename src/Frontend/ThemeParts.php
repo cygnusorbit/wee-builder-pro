@@ -56,6 +56,14 @@ final class ThemeParts {
 	 * @param mixed $block   Parsed block.
 	 * @return mixed
 	 */
+	/** wee-patch-1209: the Page Title Bar section follows the header. */
+	public static function title_bar(): string {
+		$id   = Resolver::pick( 'title_bar' );
+		$html = $id > 0 ? Frontend::embed( $id ) : '';
+
+		return '' === $html ? '' : '<div class="wee-theme-part wee-theme-title-bar">' . $html . '</div>';
+	}
+
 	public static function filter( mixed $content, mixed $block = null ): mixed {
 		if ( ! is_array( $block ) || is_admin() || wp_is_serving_rest_request() || is_feed() ) {
 			return $content;
@@ -67,7 +75,8 @@ final class ThemeParts {
 			return $content;
 		}
 
-		$id = Resolver::pick( $type );
+		$id    = Resolver::pick( $type );
+		$after = 'header' === $type && is_string( $content ) ? self::title_bar() : '';
 
 		/**
 		 * Filters whether a theme template replaces the theme's part.
@@ -77,17 +86,17 @@ final class ThemeParts {
 		 * @param int    $id      The matching theme template (0 when none).
 		 */
 		if ( 0 === $id || ! apply_filters( 'wee_builder_pro_replace_part', true, $type, $id ) ) {
-			return $content;
+			return '' === $after ? $content : $content . $after;
 		}
 
 		$html = Frontend::embed( $id );
 
 		if ( '' === $html ) {
-			return $content;
+			return '' === $after ? $content : $content . $after;
 		}
 
 		$tag = 'header' === $type ? 'header' : 'footer';
 
-		return '<' . $tag . ' class="wp-block-template-part wee-theme-part wee-theme-' . $type . '">' . $html . '</' . $tag . '>';
+		return '<' . $tag . ' class="wp-block-template-part wee-theme-part wee-theme-' . $type . '">' . $html . '</' . $tag . '>' . $after;
 	}
 }

@@ -62,6 +62,10 @@
 .wee-tpl-mock__cards{display:-webkit-box;display:-webkit-flex;display:flex;gap:4%;height:24%;padding:4% 6%;background:var(--m-bg)}
 .wee-tpl-mock__cards i{display:block;-webkit-box-flex:1;-webkit-flex:1;flex:1;border-radius:4px;border:1px solid var(--m-line);background:var(--m-surface);border-top:3px solid var(--m-accent)}
 
+/* wee-patch-1208: a kit without a picture file shows its own page. */
+.wee-tpl-shot>.wee-tpl-frame{position:absolute;top:0;left:0;width:1280px;height:960px;border:0;background:#fff;pointer-events:none;-webkit-transform-origin:0 0;transform-origin:0 0;-webkit-transform:scale(.25);transform:scale(.25)}
+.wee-tpl-box:hover .wee-tpl-shot>.wee-tpl-frame,.wee-tpl-box:focus-within .wee-tpl-shot>.wee-tpl-frame{opacity:.2}
+
 /* Share a design */
 .wee-tpl-share{margin:54.4px 0 0}
 .wee-tpl-share>h2{font-size:22.4px;font-weight:600;line-height:29.12px;color:#32373c;margin:0 0 11.2px}

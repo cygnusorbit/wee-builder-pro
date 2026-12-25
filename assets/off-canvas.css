@@ -1,0 +1,53 @@
+/* Off Canvas list, measured on the reference. */
+.wee-oc__nav{display:flex;align-items:center;gap:6px;margin:6px 0 4px}
+.wee-oc__count{margin-left:auto;font-size:13px;color:#646970}
+.wee-oc__table{margin-top:27.2px;border:0;border-radius:5.6px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.1)}
+.wee-col .wee-oc__table .wee-oc__cb{width:34px;padding:8px 0 8px 10px;vertical-align:middle}
+.wee-oc__table thead td,.wee-oc__table thead th,.wee-oc__table tfoot td,.wee-oc__table tfoot th{height:37px;padding:0 10px;font-size:14px;vertical-align:middle}
+.wee-oc__table tbody td{padding:8px 10px;vertical-align:middle}
+.wee-oc__title a .dashicons{font-size:14px;width:14px;height:14px;vertical-align:middle}
+.wee-col .wee-oc__table .wee-oc__cond{box-sizing:border-box;display:flex;justify-content:center;width:100%;padding:7.8px 10.4px;border:1px solid #e5e5e5;border-radius:4.55px;background:#fff;font-size:13px;color:#3e3e3e}
+/* wee-patch-1219: the shell's table padding made the rows too tall. */
+.wee-col .wee-oc__table thead tr>*,.wee-col .wee-oc__table tfoot tr>*{box-sizing:border-box;height:37px;padding:0 10px!important;line-height:20px}
+.wee-col .wee-oc__table tbody tr>td{box-sizing:border-box;height:56px;padding:8px 10px!important}
+.wee-col .wee-oc__table .wee-oc__cb{width:50px}
+.wee-oc__table .row-actions{padding:0}
+
+/* wee-patch-1222: WordPress stacks list table cells on phones. */
+@media (max-width:782px){
+.wee-col .wee-oc__table thead{display:table-header-group!important}
+.wee-col .wee-oc__table tfoot{display:table-footer-group!important}
+.wee-col .wee-oc__table tr{display:table-row!important}
+.wee-col .wee-oc__table tr>*{display:table-cell!important;width:auto}
+.wee-col .wee-oc__table tr>.wee-oc__cb{width:50px}
+.wee-oc__table .wee-oc__title{overflow-wrap:anywhere}
+.wee-col .wee-oc__table .wee-oc__cond{text-align:center;padding:7.8px 4px}
+}
+
+/* wee-patch-1225: no hover on phones. */
+@media (max-width:782px){.wee-col .wee-oc__table .row-actions{position:static;left:auto;visibility:visible;opacity:1}}
+
+/* wee-patch-1226: narrow screens. */
+.wee-oc__expand,.wee-oc__more{display:none}
+@media (max-width:782px){
+.wee-oc .wee-oc__nav{display:none}
+.wee-col .wee-oc__table thead tr>*:nth-child(3),.wee-col .wee-oc__table tfoot tr>*:nth-child(3),.wee-col .wee-oc__table tbody tr:not(.no-items)>td:nth-child(3){display:none!important}
+.wee-col .wee-oc__table tbody tr>.wee-oc__title{position:relative;padding-right:44px!important}
+.wee-oc__expand{display:block;position:absolute;top:4px;right:6px;width:32px;height:32px;padding:0;border:0;background:none;color:#50575e;cursor:pointer}
+.wee-oc__expand::before{content:"\25BE";font-size:18px}
+.wee-oc__expand[aria-expanded="true"]::before{content:"\25B4"}
+.wee-col .wee-oc__table .row-actions{display:none}
+.wee-col .wee-oc__table tr.is-open .row-actions{display:block}
+.wee-col .wee-oc__table tr.is-open .wee-oc__more{display:flex;align-items:center;gap:12px;margin:8px -34px 0 -50px;font-size:14px}
+.wee-oc__more>b{flex:0 0 33%;font-weight:400}
+.wee-col .wee-oc__table .wee-oc__more .wee-oc__cond{flex:1}
+}
+
+/* wee-patch-1227 */
+.wee-oc__table .wee-oc__cb input{display:block;margin:0}
+
+/* wee-patch-1229: table lines measured on the reference. */
+.wee-col .wee-oc__table{border:0!important}
+.wee-col .wee-oc__table thead tr>*{border-top:0!important;border-bottom:1px solid #dfdfdf!important}
+.wee-col .wee-oc__table tbody tr>*{border-top:0!important;border-bottom:0!important}
+.wee-col .wee-oc__table tfoot tr>*{border-top:1px solid #dfdfdf!important;border-bottom:0!important}

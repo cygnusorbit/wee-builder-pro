@@ -55,6 +55,13 @@ final class Importer {
 	}
 
 	/**
+	 * A kit tree with its menus, loop items and pictures filled in. wee-patch-1243.
+	 */
+	public static function resolve_tree( mixed $tree, array &$rec, array $loops, int $menu, array $named ): mixed {
+		return self::with_media( self::with_loops( self::with_menu( $tree, $menu, $named ), $loops ), $rec );
+	}
+
+	/**
 	 * What a pack imported before, as post ids.
 	 *
 	 * @return array{pages:int[],templates:int[],posts?:int[],front:int,prev_front:array{show:string,id:int}|null}|null
@@ -1113,7 +1120,7 @@ final class Importer {
 			}
 		}
 
-		foreach ( array_merge( (array) $rec['pages'], (array) $rec['templates'], (array) ( $rec['posts'] ?? array() ) ) as $id ) {
+		foreach ( array_merge( (array) $rec['pages'], (array) $rec['templates'], (array) ( $rec['posts'] ?? array() ), (array) ( $rec['library'] ?? array() ) ) as $id ) {
 			if ( '' !== (string) get_post_meta( (int) $id, self::META, true ) ) {
 				wp_delete_post( (int) $id, true );
 			}

@@ -247,6 +247,10 @@ final class Page {
 			return '<div class="wee-tpl-shot"><img src="' . esc_url( $url ) . '" alt="" loading="lazy" decoding="async"></div>';
 		}
 
+		if ( array() !== Preview::parts( $pack ) ) { // wee-patch-1208: no picture file (a kit of your own): the real page, scaled down.
+			return '<div class="wee-tpl-shot"><iframe class="wee-tpl-frame" src="' . esc_url( Preview::url( $slug ) ) . '" loading="lazy" tabindex="-1" aria-hidden="true" title="" sandbox="allow-same-origin allow-scripts"></iframe></div>';
+		}
+
 		$vars = array( 'bg' => '#ffffff', 'surface' => '#f5f6f8', 'text' => '#1d2327', 'muted' => '#646970', 'line' => '#e2e4e7', 'primary' => '#198fd9', 'secondary' => '#0b5c8e', 'accent' => '#f0b429' );
 
 		foreach ( (array) ( $pack['tokens']['colors'] ?? array() ) as $color ) {
@@ -320,7 +324,8 @@ final class Page {
 
 		$notice = isset( $_GET['wee_notice'] ) ? sanitize_key( wp_unslash( (string) $_GET['wee_notice'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 		$texts  = array( 'imported' => __( 'Template imported.', 'wee-builder-pro' ), 'removed' => __( 'Template removed.', 'wee-builder-pro' ), 'live' => __( 'Default kit changed. Its header, footer, templates and homepage are in use on the main address; kits that run as their own demo stay published and the other kits are parked, not deleted.', 'wee-builder-pro' ), 'page' => __( 'Page imported as a draft. Find it under Pages.', 'wee-builder-pro' ), 'kit_added' => __( 'Kit added. It is listed below.', 'wee-builder-pro' ), 'kit_deleted' => __( 'Kit file deleted.', 'wee-builder-pro' ) );
-		$packs  = Importer::packs();
+		// Only websites are listed: a clone draft is not one until it is imported. wee-patch-1243.
+		$packs  = array_filter( Importer::packs(), static fn( $pack, $slug ): bool => 'recon' !== self::group( (array) $pack )[0] || null !== Importer::record( (string) $slug ), ARRAY_FILTER_USE_BOTH );
 		$post   = esc_url( admin_url( 'admin-post.php' ) );
 		$groups = array();
 		$done_n = 0;
@@ -480,7 +485,7 @@ final class Page {
 		echo '<input type="hidden" name="action" value="wee_kit_export"><p><label>' . esc_html__( 'Kit name', 'wee-builder-pro' ) . '<br><input type="text" class="regular-text" name="kit_title" value="' . esc_attr( (string) get_bloginfo( 'name' ) ) . '"></label></p><button class="button button-primary">' . esc_html__( 'Download kit file', 'wee-builder-pro' ) . '</button></form></section>';
 		echo '<section class="wee-tpl-card"><h3>' . esc_html__( 'Import a kit file', 'wee-builder-pro' ) . '</h3><p>' . esc_html__( 'Imports a kit file in one step: pages, header and footer, menus, pictures, theme options and homepage. You can remove it from the list above.', 'wee-builder-pro' ) . '</p><form method="post" enctype="multipart/form-data" action="' . $post . '">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 		wp_nonce_field( 'wee_kit_import' );
-		echo '<input type="hidden" name="action" value="wee_kit_import"><p><input type="file" name="kit" accept=".json,application/json" required></p><button class="button button-primary">' . esc_html__( 'Add kit', 'wee-builder-pro' ) . '</button></form></section></div></div>';
+		echo '<input type="hidden" name="action" value="wee_kit_import"><p><input type="file" name="kit" accept=".json,application/json" required></p><button class="button button-primary">' . esc_html__( 'Import', 'wee-builder-pro' ) . '</button></form></section></div></div>';
 
 		echo $modals; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_* above.
 		echo '</div>';
