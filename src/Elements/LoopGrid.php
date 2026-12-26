@@ -10,6 +10,7 @@ namespace WeeBuilderPro\Elements;
 
 use WeeBuilder\Document;
 use WeeBuilder\Frontend;
+use WeeBuilder\Render\Renderer;
 use WeeBuilderPro\Dynamic\Tags;
 use WeeBuilderPro\Templates\PostType;
 use WP_Query;
@@ -291,6 +292,7 @@ class LoopGrid extends ThemeElement {
 			$ftax   = sanitize_key( $this->string( $node, 'filterTaxonomy' ) );
 			$ftax   = '' !== $ftax && taxonomy_exists( $ftax ) ? $ftax : '';
 			$fterms = array();
+			$skinned = false;
 
 			foreach ( $found['posts'] as $post ) {
 				++$index;
@@ -307,6 +309,11 @@ class LoopGrid extends ThemeElement {
 					$style .= '' !== $color ? '--wee-accent:' . $color . ';' : '';
 				}
 
+				// wee-patch-1307: Page Options > Loop Grid of this post. Empty fields keep the card design.
+				$skin    = self::item_skin( (int) $post->ID );
+				$style  .= $skin['style'];
+				$skinned = $skinned || '' !== $skin['classes'];
+
 				$terms_attr = '';
 
 				if ( '' !== $ftax ) {
@@ -322,14 +329,14 @@ class LoopGrid extends ThemeElement {
 					$terms_attr = ' data-wee-terms="' . esc_attr( implode( ' ', $slugs ) ) . '"';
 				}
 
-				$cards .= '<article class="wee-loop-item" data-wee-index="' . $index . '" style="' . esc_attr( $style ) . '"' . $terms_attr . '>' . $inner . '</article>';
+				$cards .= '<article class="wee-loop-item' . $skin['classes'] . '" data-wee-index="' . $index . '" style="' . esc_attr( $style ) . '"' . $terms_attr . '>' . $inner . '</article>';
 			}
 		} finally {
 			--self::$depth;
 		}
 
 		$lines = true === $this->content( $node, 'lines' );
-		$html  = self::filter_bar( $fterms, true === $this->content( $node, 'stickyFilter' ) ) . self::grid_css() . '<div class="wee-loop-grid' . ( $lines ? ' wee-loop-grid--lines' : '' ) . ( true === $this->content( $node, 'equalHeight' ) ? ' wee-loop-grid--equal' : '' ) . ( $columns >= 6 ? ' wee-loop-grid--dense' : '' ) . '" style="--wee-cols:' . $columns . ';gap:' . $gap . 'px">' . $cards . '</div>';
+		$html  = ( $skinned ? self::skin_css( $template ) : '' ) . self::filter_bar( $fterms, true === $this->content( $node, 'stickyFilter' ) ) . self::grid_css() . '<div class="wee-loop-grid' . ( $lines ? ' wee-loop-grid--lines' : '' ) . ( true === $this->content( $node, 'equalHeight' ) ? ' wee-loop-grid--equal' : '' ) . ( $columns >= 6 ? ' wee-loop-grid--dense' : '' ) . '" style="--wee-cols:' . $columns . ';gap:' . $gap . 'px">' . $cards . '</div>';
 
 		if ( true === $this->content( $node, 'paginate' ) && 'current' === $this->string( $node, 'source' ) && $found['pages'] > 1 && ! Scope::is_preview() ) {
 			$links = paginate_links(
@@ -346,6 +353,101 @@ class LoopGrid extends ThemeElement {
 		}
 
 		return $html;
+	}
+
+	/**
+	 * wee-patch-1307: what a post's "Loop Grid" Page Options add to its card.
+	 *
+	 * @return array{style:string,classes:string}
+	 */
+	private static function item_skin( int $post_id ): array {
+		$options = get_post_meta( $post_id, 'weelloow_page_options', true );
+		$options = is_array( $options ) ? $options : array();
+		$color   = self::safe_color( $options['lg_color'] ?? '' );
+		$style   = '' !== $color ? '--wee-accent:' . $color . ';' : '';
+		$classes = '';
+
+		foreach ( array( 'logo', 'bg' ) as $part ) {
+			$url = esc_url_raw( (string) ( $options[ 'lg_' . $part ] ?? '' ) );
+
+			if ( '' !== $url ) {
+				$style   .= '--wee-loop-' . $part . ':url("' . str_replace( array( '"', '\\' ), array( '%22', '%5C' ), $url ) . '");';
+				$classes .= ' wee-loop-item--' . $part;
+			}
+		}
+
+		return array(
+			'style'   => $style,
+			'classes' => $classes,
+		);
+	}
+
+	/**
+	 * wee-patch-1307: where the logo and background go in a card design. The containers holding the
+	 * "first letter of the title" tag are used: the first is the picture area, the last the logo tile.
+	 */
+	private static function skin_css( int $template ): string {
+		static $printed = array();
+
+		if ( $template <= 0 || isset( $printed[ $template ] ) ) {
+			return '';
+		}
+
+		$printed[ $template ] = true;
+		$document             = Document::load( $template );
+		$root                 = is_array( $document['root'] ?? null ) ? $document['root'] : array();
+		$spots                = array();
+		self::initial_spots( $root, '', $spots );
+
+		$pick = static fn( string $id ): string => '.' . Renderer::NODE_CLASS_PREFIX . preg_replace( '/[^A-Za-z0-9_-]/', '', $id );
+		$area = $spots ? $spots[0]['container'] : (string) ( $root[0]['id'] ?? '' );
+		$css  = '';
+
+		if ( '' !== $area ) {
+			$css .= '.wee-loop-item--bg ' . $pick( $area ) . '{background-image:var(--wee-loop-bg)!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}';
+		}
+
+		if ( $spots ) {
+			$tile = $spots[ count( $spots ) - 1 ];
+			$css .= '.wee-loop-item--logo ' . $pick( $tile['container'] ) . '{background:var(--wee-loop-logo) center/contain no-repeat!important}';
+			$css .= '.wee-loop-item--logo ' . $pick( $tile['node'] ) . '{visibility:hidden}';
+
+			if ( count( $spots ) > 1 ) {
+				$css .= '.wee-loop-item--bg ' . $pick( $spots[0]['node'] ) . '{visibility:hidden}';
+			}
+		}
+
+		return '' !== $css ? '<style>' . $css . '</style>' : '';
+	}
+
+	/**
+	 * @param array<int,mixed>                              $nodes     Nodes.
+	 * @param string                                        $container Nearest container id.
+	 * @param array<int,array{container:string,node:string}> $spots     Found, in page order.
+	 */
+	private static function initial_spots( array $nodes, string $container, array &$spots ): void {
+		foreach ( $nodes as $node ) {
+			if ( ! is_array( $node ) ) {
+				continue;
+			}
+
+			$inside   = 'container' === ( $node['type'] ?? '' ) ? (string) ( $node['id'] ?? '' ) : $container;
+			$bindings = is_array( $node['advanced']['dynamic'] ?? null ) ? $node['advanced']['dynamic'] : array();
+
+			foreach ( $bindings as $binding ) {
+				if ( is_array( $binding ) && 'title_initial' === ( $binding['tag'] ?? '' ) && '' !== $inside ) {
+					$spots[] = array(
+						'container' => $inside,
+						'node'      => (string) ( $node['id'] ?? '' ),
+					);
+					break;
+				}
+			}
+
+			if ( is_array( $node['children'] ?? null ) ) {
+				self::initial_spots( $node['children'], $inside, $spots );
+			}
+		}
 	}
 
 	/**

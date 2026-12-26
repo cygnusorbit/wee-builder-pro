@@ -127,7 +127,8 @@ final class PageTemplates {
 			return $template;
 		}
 
-		if ( wp_is_block_theme() ) {
+		// wee-patch-1290: a classic theme may run its block markup through the template canvas too.
+		if ( wp_is_block_theme() || 'template-canvas.php' === basename( $template ) ) {
 			if ( 'template-canvas.php' !== basename( $template ) ) {
 				return $template;
 			}

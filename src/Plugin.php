@@ -36,6 +36,7 @@ final class Plugin {
 		Admin\TemplateEntry::hooks(); // wee-patch-865
 		Admin\TemplatePreview::hooks(); // wee-patch-867
 		Admin\Collections::hooks(); // wee-patch-980
+		Frontend\CustomIcons::hooks(); // wee-patch-1318
 		Admin\Entries::hooks(); // wee-patch-982
 		Admin\Wizards::hooks(); // wee-patch-982
 		Dynamic\Binder::hooks();

@@ -53,6 +53,15 @@ final class FeaturedImage extends ThemeElement {
 	public function render( array $node, string $children_html ): string {
 		$post = Scope::post();
 
+		// wee-patch-1351: extra images show as a slideshow on the item's own page, never in a grid card.
+		if ( null !== $post && ! Scope::is_preview() && 0 === Scope::index() && is_singular() && get_queried_object_id() === $post->ID && true !== $this->content( $node, 'link' ) ) {
+			$slides = (string) apply_filters( 'wee_builder_pro_featured_slideshow', '', $post->ID );
+
+			if ( '' !== $slides ) {
+				return '<figure class="wee-featured-image weelloow-featured weelloow-featured--slideshow">' . $slides . '</figure>';
+			}
+		}
+
 		if ( null === $post || ! has_post_thumbnail( $post ) ) {
 			return '';
 		}

@@ -56,7 +56,7 @@ final class TemplateEntry {
 	 * @return mixed
 	 */
 	public static function entry_url( mixed $url, mixed $post = null ): mixed {
-		if ( ! $post instanceof \WP_Post || Document::is_enabled( (int) $post->ID ) ) {
+		if ( ! $post instanceof \WP_Post || Document::is_enabled( (int) $post->ID ) || self::is_new( $post ) ) {
 			return $url;
 		}
 
@@ -82,6 +82,15 @@ final class TemplateEntry {
 		$id = Resolver::pick( 'single', $ctx );
 
 		return $id > 0 && current_user_can( 'edit_post', $id ) ? self::editor_url( $id, (int) $post->ID ) : $url;
+	}
+
+	/**
+	 * Not written yet: never saved, or a draft with no content (wee-patch-1341).
+	 *
+	 * @param \WP_Post $post Post.
+	 */
+	public static function is_new( \WP_Post $post ): bool {
+		return 'auto-draft' === $post->post_status || ( 'draft' === $post->post_status && '' === trim( (string) $post->post_content ) );
 	}
 
 	/**
@@ -129,7 +138,7 @@ final class TemplateEntry {
 		$id   = (int) get_user_meta( get_current_user_id(), self::META_PREFIX . $template, true );
 		$post = $id > 0 ? get_post( $id ) : null;
 
-		return $post instanceof \WP_Post && 'trash' !== $post->post_status && current_user_can( 'read_post', $post->ID ) ? $post : null;
+		return $post instanceof \WP_Post && ! in_array( $post->post_status, array( 'trash', 'auto-draft' ), true ) /* wee-patch-1346 */ && current_user_can( 'read_post', $post->ID ) ? $post : null;
 	}
 
 	/**
@@ -152,7 +161,9 @@ final class TemplateEntry {
 		$own = (int) get_queried_object_id();
 		// wee-patch-972: the editor previews this post.
 
-		if ( $own > 0 && ! Document::is_enabled( $own ) ) {
+		$mine = $own > 0 ? get_post( $own ) : null;
+
+		if ( $mine instanceof \WP_Post && ! Document::is_enabled( $own ) && ! self::is_new( $mine ) ) { // wee-patch-1341
 			$bar->remove_node( \WeeBuilder\Admin\Entry::NODE_ID );
 
 			$bar->add_node(

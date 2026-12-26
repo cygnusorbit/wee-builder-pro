@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.10
+Stable tag: 1.0.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,17 @@ Wee-Builder Pro is part of the WeellooW family: WeellooW (theme), Wee-Builder (b
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.11 =
+* Extra featured images show as a slideshow in the Featured Image element on a single post, page or project; grid cards keep the main image.
+* "View" in a shared template opens the item you came from; a new or empty draft is edited as itself.
+* A never-saved item is no longer remembered as a template preview.
+* The WeellooW dashboard shows a registration card under the Hello box: status, masked licence key, Unregister or Register, and How To.
+* The registration card says "No key needed on this site" when licensing is off.
+* Registration card: one box around the key in day mode.
+* Custom icon sets can be picked in the builder ("More Icon" tabs) and show on the page.
+* Loop Grid cards use the item's Page Options > Loop Grid color, logo and background image when set.
+* Layout sections keep the block template's header and footer on classic themes that use the template canvas (patch 1290).
 
 = 1.0.10 =
 * Sliders screens: boxed table, full-size fields, slider search, item count and bulk actions under the tables (patch 1244).

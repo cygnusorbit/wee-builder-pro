@@ -41,6 +41,17 @@ final class TemplatePreview {
 
 		switch ( $type ) {
 			case 'single':
+				// wee-patch-1341: first the item the person came from.
+				$from = TemplateEntry::preview_for( (int) $post->ID );
+
+				if ( null !== $from ) {
+					$link = 'publish' === $from->post_status ? get_permalink( $from ) : get_preview_post_link( $from );
+
+					if ( is_string( $link ) && '' !== $link ) {
+						return $link;
+					}
+				}
+
 				$found = get_posts(
 					array(
 						'post_type'        => self::single_type( (int) $post->ID ),
