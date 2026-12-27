@@ -213,4 +213,9 @@ final class PostMeta extends ThemeElement {
 
 		return false === strpos( $label, '%s' ) ? $label . ' ' . $date : str_replace( '%s', $date, $label );
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'avatarSize' );
+	}
 }

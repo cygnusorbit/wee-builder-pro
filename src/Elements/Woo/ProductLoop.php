@@ -269,4 +269,9 @@ class ProductLoop extends LoopGrid {
 			. '<div class="wee-product-card__price price">' . wp_kses_post( $product->get_price_html() ) . '</div>'
 			. '<div class="wee-product-card__cart">' . $cart . '</div></div>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'gap' );
+	}
 }

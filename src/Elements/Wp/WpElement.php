@@ -110,4 +110,9 @@ abstract class WpElement extends WidgetBase {
 	protected function ids( string $raw ): string {
 		return implode( ',', array_filter( array_map( 'absint', explode( ',', $raw ) ) ) );
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'listStyle', 'gap' );
+	}
 }

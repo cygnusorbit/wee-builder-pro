@@ -536,4 +536,9 @@ class LoopGrid extends ThemeElement {
 			. $thumb
 			. '<span class="wee-loop-card__title">' . esc_html( get_the_title( $post ) ) . '</span></a>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'gap' );
+	}
 }

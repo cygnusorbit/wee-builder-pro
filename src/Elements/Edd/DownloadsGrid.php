@@ -88,4 +88,9 @@ final class DownloadsGrid extends EddElement {
 	public function placeholder( array $node ): string {
 		return __( 'Downloads Grid', 'wee-builder-pro' );
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'gap' );
+	}
 }

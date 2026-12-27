@@ -179,4 +179,9 @@ final class PostContent extends ThemeElement {
 	public function placeholder( array $node ): string {
 		return __( 'Post Content', 'wee-builder-pro' );
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'fontSize', 'lineHeight', 'fontWeight', 'blockGap', 'h2Size', 'h3Size' );
+	}
 }

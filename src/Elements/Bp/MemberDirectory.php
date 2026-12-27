@@ -78,4 +78,9 @@ final class MemberDirectory extends BpElement {
 	public function placeholder( array $node ): string {
 		return __( 'Member Directory', 'wee-builder-pro' );
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'gap' );
+	}
 }
