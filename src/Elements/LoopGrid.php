@@ -26,6 +26,11 @@ class LoopGrid extends ThemeElement {
 	 */
 	protected static int $depth = 0;
 
+	/**
+	 * Whether the edited card has its place. wee-patch-1395.
+	 */
+	private static bool $card_placed = false;
+
 	public function type(): string {
 		return 'loop-grid';
 	}
@@ -272,12 +277,27 @@ class LoopGrid extends ThemeElement {
 
 		$found = $this->posts( $node );
 
+		// wee-patch-1395: the card being edited is shown once, in its first grid.
+		$card   = (int) $this->string( $node, 'template' );
+		$edited = $card > 0 && ! self::$card_placed && class_exists( '\WeeBuilder\Canvas\PagePreview' ) && \WeeBuilder\Canvas\PagePreview::is_target( $card );
+
+		if ( $edited ) {
+			$shown = \WeeBuilderPro\Frontend\CanvasHost::post( $card );
+
+			if ( $shown ) {
+				$found['posts']    = array( $shown );
+				self::$card_placed = true;
+			} else {
+				$edited = false;
+			}
+		}
+
 		if ( array() === $found['posts'] ) {
 			return '<div class="wee-loop-grid wee-loop-grid--empty">' . esc_html( $this->string( $node, 'empty' ) ) . '</div>';
 		}
 
 		$template = (int) $this->string( $node, 'template' );
-		$template = $template > 0 && PostType::NAME === get_post_type( $template ) && 'publish' === get_post_status( $template ) && Document::is_enabled( $template ) ? $template : 0;
+		$template = $edited || ( $template > 0 && PostType::NAME === get_post_type( $template ) && 'publish' === get_post_status( $template ) && Document::is_enabled( $template ) ) ? $template : 0;
 		$columns  = $this->content( $node, 'columns' );
 		$columns  = is_numeric( $columns ) ? max( 1, min( 12, (int) $columns ) ) : 3;
 		$gap      = $this->content( $node, 'gap' );

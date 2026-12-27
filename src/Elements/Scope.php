@@ -87,6 +87,11 @@ final class Scope {
 	 * Position of the running loop item, 1-based; 0 outside a loop.
 	 */
 	public static function index(): int {
+		// wee-patch-1398: the card being edited is the first of its grid.
+		if ( 0 === self::$loop_index && self::$document > 0 && self::is_preview() && 'loop_item' === \WeeBuilderPro\Templates\PostType::type_of( self::$document ) ) {
+			return 1;
+		}
+
 		return self::$loop_index;
 	}
 
@@ -125,6 +130,13 @@ final class Scope {
 
 		if ( $filtered instanceof WP_Post ) {
 			return $filtered;
+		}
+
+		// wee-patch-1394: the post of the page the layout is edited in.
+		$hosted = \WeeBuilderPro\Frontend\CanvasHost::post( self::$document );
+
+		if ( $hosted instanceof WP_Post ) {
+			return $hosted;
 		}
 
 		// wee-patch-972: the post the person came from (admin bar -> editor).

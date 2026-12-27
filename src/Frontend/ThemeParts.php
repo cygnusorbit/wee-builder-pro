@@ -27,6 +27,17 @@ final class ThemeParts {
 	public static function hooks(): void {
 		if ( false === has_filter( 'render_block_core/template-part', array( self::class, 'filter' ) ) ) {
 			add_filter( 'render_block_core/template-part', array( self::class, 'filter' ), 10, 2 );
+			// wee-patch-1386: the editor offers "Edit Header" / "Edit Footer" on these.
+			add_filter(
+				'wee_builder_part_area',
+				static function ( $area, $id ) {
+					$type = \WeeBuilderPro\Templates\PostType::type_of( (int) $id );
+
+					return in_array( $type, array( 'header', 'footer' ), true ) ? $type : $area;
+				},
+				10,
+				2
+			);
 		}
 	}
 

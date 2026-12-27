@@ -105,7 +105,7 @@ abstract class WooElement extends ThemeElement {
 		$GLOBALS['product'] = $product;
 
 		try {
-			return Scope::in_loop(
+			$markup = Scope::in_loop(
 				$post,
 				static function () use ( $callback ): string {
 					ob_start();
@@ -119,10 +119,42 @@ abstract class WooElement extends ThemeElement {
 					return $out;
 				}
 			);
+
+			return self::as_on_page( $markup );
 		} finally {
 			// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 			$GLOBALS['product'] = $previous;
 		}
+	}
+
+	/**
+	 * wee-patch-1393: a WooCommerce screen drawn inside the editor, with the
+	 * editor's own cart and account; the note stands in when it prints nothing.
+	 *
+	 * @param callable $markup Returns the markup.
+	 * @param string   $note   Shown when there is nothing to draw.
+	 */
+	protected static function in_editor( callable $markup, string $note ): string {
+		try {
+			if ( function_exists( 'WC' ) ) {
+				WC()->frontend_includes();
+				self::cart();
+			}
+
+			$html = (string) $markup();
+		} catch ( \Throwable $error ) {
+			$html = '';
+		}
+
+		return '' === trim( wp_strip_all_tags( $html ) ) ? self::note( $note ) : self::as_on_page( $html );
+	}
+
+	/**
+	 * Shop markup drawn for the editor gets what the theme adds to the finished
+	 * page, such as its button class. wee-patch-1403.
+	 */
+	private static function as_on_page( string $html ): string {
+		return Scope::is_preview() ? (string) apply_filters( 'wee_builder_pro_shop_markup', $html ) : $html;
 	}
 
 	/**

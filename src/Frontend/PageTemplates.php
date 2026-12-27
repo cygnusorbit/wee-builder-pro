@@ -95,7 +95,8 @@ final class PageTemplates {
 			$id = (int) apply_filters( 'wee_builder_pro_fallback_template', 0, $kind );
 		}
 
-		if ( $id < 1 || ! Document::is_enabled( $id ) ) {
+		// wee-patch-1387: a template being edited may not be saved as a layout yet.
+		if ( $id < 1 || ( ! Document::is_enabled( $id ) && ! ( class_exists( '\\WeeBuilder\\Canvas\\PagePreview' ) && \WeeBuilder\Canvas\PagePreview::is_target( $id ) ) ) ) {
 			return 0;
 		}
 

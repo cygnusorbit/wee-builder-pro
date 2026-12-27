@@ -30,9 +30,21 @@ final class AccountPage extends WooElement {
 
 	public function render( array $node, string $children_html ): string {
 		if ( \WeeBuilderPro\Elements\Scope::is_preview() ) {
-			return self::note( __( 'My Account: WooCommerce shows it here on the live page.', 'wee-builder-pro' ) );
+			return self::in_editor(
+				fn (): string => $this->markup( $node ),
+				__( 'My Account: WooCommerce shows it here on the live page.', 'wee-builder-pro' )
+			);
 		}
 
+		return $this->markup( $node );
+	}
+
+	/**
+	 * The WooCommerce screen.
+	 *
+	 * @param array<string,mixed> $node Node.
+	 */
+	private function markup( array $node ): string {
 		self::style();
 
 		return '<div class="wee-shop-my-account">' . do_shortcode( '[woocommerce_my_account]' ) . '</div>';

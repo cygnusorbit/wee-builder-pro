@@ -32,9 +32,21 @@ final class CartPage extends WooElement {
 
 	public function render( array $node, string $children_html ): string {
 		if ( \WeeBuilderPro\Elements\Scope::is_preview() ) {
-			return self::note( __( 'Cart: WooCommerce shows it here on the live page.', 'wee-builder-pro' ) );
+			return self::in_editor(
+				fn (): string => $this->markup( $node ),
+				__( 'Cart: WooCommerce shows it here on the live page.', 'wee-builder-pro' )
+			);
 		}
 
+		return $this->markup( $node );
+	}
+
+	/**
+	 * The WooCommerce screen.
+	 *
+	 * @param array<string,mixed> $node Node.
+	 */
+	private function markup( array $node ): string {
 		self::style();
 
 		$html = true === $this->content( $node, 'useBlocks' ) ? WooBlocks::render( 'cart' ) : '';

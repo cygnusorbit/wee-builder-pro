@@ -55,7 +55,8 @@ final class Binder {
 			$value  = $markup ? RichText::kses( $value ) : self::coerce( $value, $type );
 
 			if ( null === $value ) {
-				if ( true === $editor_mode ) {
+				// wee-patch-1400: a picture has no text label; it stays empty, as live.
+				if ( true === $editor_mode && 'image' !== $type ) {
 					$label = Tags::all()[ $binding['tag'] ]['label'] ?? $binding['tag'];
 					$value = self::coerce( '{' . $label . '}', $type );
 				}

@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.12
+Stable tag: 1.0.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,15 @@ Wee-Builder Pro is part of the WeellooW family: WeellooW (theme), Wee-Builder (b
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.13 =
+* Editor: "Add to cart" in shop layouts and cards is styled as a button, as on the shop page.
+* Editor: a dynamic image with no picture (for example a post without a featured image) now takes no space, as on the live page.
+* Editor: a card (loop item) layout now opens inside the page whose Loop Grid shows it, as one card at its real width with that grid's content.
+* Editor: Cart, Checkout and My Account show the real screens.
+* Editor: Add to Cart shows the real quantity field and button.
+* Editor: each theme layout opens inside a page that uses it.
+* Editor: the header and footer layouts around a page can be opened from the page's editor.
 
 = 1.0.12 =
 * Look settings of the Pro elements are on the Style tab.

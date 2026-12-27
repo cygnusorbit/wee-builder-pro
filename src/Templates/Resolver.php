@@ -112,6 +112,22 @@ final class Resolver {
 	 * @param array<string,mixed>|null $ctx  Context (the current request when null).
 	 */
 	public static function pick( string $type, ?array $ctx = null ): int {
+		// wee-patch-1387: the template open in the editor is the one its host page shows.
+		$editing = null === $ctx && class_exists( '\\WeeBuilder\\Canvas\\PagePreview' ) && method_exists( '\\WeeBuilder\\Canvas\\PagePreview', 'target' ) ? \WeeBuilder\Canvas\PagePreview::target() : 0;
+
+		// wee-patch-1390: the shop page counts as an archive; a page layout being edited fills either.
+		$kind = $editing > 0 ? PostType::type_of( $editing ) : '';
+
+		// wee-patch-1397: a card is edited inside the layout that holds its grid.
+		if ( 'loop_item' === $kind ) {
+			$editing = \WeeBuilderPro\Frontend\CanvasHost::owner( $editing );
+			$kind    = $editing > 0 ? PostType::type_of( $editing ) : '';
+		}
+
+		if ( $editing > 0 && ( $kind === $type || ( in_array( $kind, PostType::PAGE_TYPES, true ) && in_array( $type, PostType::PAGE_TYPES, true ) ) ) ) {
+			return $editing;
+		}
+
 		$active = \WeeBuilderPro\Demos\Scopes::narrow( self::active( $type ) ); // wee-patch-983
 
 		if ( null === $ctx && in_array( $type, array( 'header', 'footer' ), true ) ) {

@@ -31,6 +31,7 @@ final class Plugin {
 		Frontend\ThemeParts::hooks();
 		Frontend\PageTemplates::hooks();
 		Frontend\ClassicParts::hooks();
+		Frontend\CanvasHost::hooks(); // wee-patch-1387
 		Admin\ThemeBuilderPage::hooks();
 		Admin\LayoutsPage::hooks(); // wee-patch-1209
 		Admin\TemplateEntry::hooks(); // wee-patch-865

@@ -59,18 +59,23 @@ final class AddToCart extends WooElement {
 		$loop = 'loop' === $this->string( $node, 'context' );
 		$out  = '';
 
-		if ( ! Scope::is_preview() ) {
-			$out = self::capture(
-				$product,
-				static function () use ( $loop ): void {
-					if ( $loop ) {
-						woocommerce_template_loop_add_to_cart();
-					} else {
-						woocommerce_template_single_add_to_cart();
-					}
+		// wee-patch-1391: the editor shows the same control as the page.
+		if ( Scope::is_preview() ) {
+			self::cart();
+		}
+
+		$out = self::capture(
+			$product,
+			static function () use ( $loop ): void {
+				if ( $loop ) {
+					woocommerce_template_loop_add_to_cart();
+				} else {
+					woocommerce_template_single_add_to_cart();
 				}
-			);
-		} else {
+			}
+		);
+
+		if ( '' === trim( $out ) && Scope::is_preview() ) {
 			$out = '<span class="button wee-shop-fake-button">' . esc_html( $product->single_add_to_cart_text() ) . '</span>';
 		}
 
