@@ -19,7 +19,37 @@ final class WpPages extends WpElement {
 		return __( 'Pages', 'wee-builder-pro' );
 	}
 
+	/** wee-patch-1465: compact panel groups, short labels and choices. */
 	public function schema(): array {
+		if ( ! method_exists( $this, 'panel_apply' ) ) {
+			return $this->raw_schema();
+		}
+
+		return self::panel_apply(
+			$this->raw_schema(),
+			array(
+				__( 'Pages', 'wee-builder-pro' ) => array(
+					'title' => array( 1, '' ),
+					'titleTag' => array( 1, '' ),
+					'sortBy' => array( 1, '' ),
+					'depth' => array( 1, __( 'Depth', 'wee-builder-pro' ) ),
+					'exclude' => array( 1, __( 'Exclude IDs', 'wee-builder-pro' ) ),
+				),
+				__( 'List', 'wee-builder-pro' ) => array(
+					'listStyle' => array( 1, '' ),
+					'gap' => array( 1, __( 'Spacing', 'wee-builder-pro' ) ),
+					'linkColor' => array( 1, '' ),
+				),
+			),
+			array(
+				'depth' => __( '0 = all levels.', 'wee-builder-pro' ),
+				'exclude' => __( 'Comma separated.', 'wee-builder-pro' ),
+			),
+			array(),
+		);
+	}
+
+	protected function raw_schema(): array {
 		return array_merge(
 			$this->head_fields(),
 			array(

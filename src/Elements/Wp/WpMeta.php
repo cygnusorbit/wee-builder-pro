@@ -19,7 +19,38 @@ final class WpMeta extends WpElement {
 		return __( 'Meta', 'wee-builder-pro' );
 	}
 
+	/** wee-patch-1465: compact panel groups, short labels and choices. wee-patch-1467: help rows full width. */
 	public function schema(): array {
+		if ( ! method_exists( $this, 'panel_apply' ) ) {
+			return $this->raw_schema();
+		}
+
+		return self::panel_apply(
+			$this->raw_schema(),
+			array(
+				__( 'Title', 'wee-builder-pro' ) => array(
+					'title' => array( 1, '' ),
+					'titleTag' => array( 1, '' ),
+				),
+				__( 'Links', 'wee-builder-pro' ) => array(
+					'showRegister' => array( 2, __( 'Register', 'wee-builder-pro' ) ),
+					'showLogin' => array( 2, __( 'Log in/out', 'wee-builder-pro' ) ),
+					'showEntriesFeed' => array( 2, __( 'Posts feed', 'wee-builder-pro' ) ),
+					'showCommentsFeed' => array( 2, __( 'Comments', 'wee-builder-pro' ) ),
+					'showWpOrg' => array( 2, __( 'WP.org', 'wee-builder-pro' ) ),
+				),
+				__( 'List', 'wee-builder-pro' ) => array(
+					'listStyle' => array( 1, '' ),
+					'gap' => array( 1, __( 'Spacing', 'wee-builder-pro' ) ),
+					'linkColor' => array( 1, '' ),
+				),
+			),
+			array(),
+			array(),
+		);
+	}
+
+	protected function raw_schema(): array {
 		return array_merge(
 			$this->head_fields(),
 			array(

@@ -155,6 +155,19 @@ final class Tags {
 
 					$title = get_the_title( $p );
 
+					// wee-patch-1450: Page Options > Loop Grid > Highlighted Words of this post.
+					$options = get_post_meta( $p->ID, 'weelloow_page_options', true );
+					$words   = is_array( $options ) ? trim( (string) ( $options['lg_hl'] ?? '' ) ) : '';
+
+					if ( '' !== $words ) {
+						$plain = html_entity_decode( $title, ENT_QUOTES, 'UTF-8' );
+						$at    = mb_strrpos( $plain, $words );
+
+						if ( false !== $at ) {
+							return esc_html( mb_substr( $plain, 0, $at ) ) . '<span class="wee-heading__hl">' . esc_html( $words ) . '</span>' . esc_html( mb_substr( $plain, $at + mb_strlen( $words ) ) );
+						}
+					}
+
 					if ( 1 === preg_match( '/\A(.+?)([A-Z][a-z0-9]+)\z/u', $title, $m ) ) {
 						return esc_html( $m[1] ) . '<span class="wee-heading__hl">' . esc_html( $m[2] ) . '</span>';
 					}

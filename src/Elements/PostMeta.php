@@ -21,52 +21,53 @@ final class PostMeta extends ThemeElement {
 	}
 
 	public function schema(): array {
-		return array(
+		$fields = array(
 			array(
 				'key'     => 'author',
-				'label'   => __( 'Show author', 'wee-builder-pro' ),
+				'label'   => __( 'Author', 'wee-builder-pro' ),
 				'type'    => 'toggle',
 				'default' => true,
 			),
 			array(
 				'key'     => 'date',
-				'label'   => __( 'Show date', 'wee-builder-pro' ),
+				'label'   => __( 'Date', 'wee-builder-pro' ),
 				'type'    => 'toggle',
 				'default' => true,
 			),
 			array(
 				'key'     => 'modified',
-				'label'   => __( 'Show last update', 'wee-builder-pro' ),
+				'label'   => __( 'Last update', 'wee-builder-pro' ),
 				'type'    => 'toggle',
 				'default' => false,
 			),
 			array(
 				'key'     => 'categories',
-				'label'   => __( 'Show categories', 'wee-builder-pro' ),
+				'label'   => __( 'Categories', 'wee-builder-pro' ),
 				'type'    => 'toggle',
 				'default' => false,
 			),
 			array(
 				'key'     => 'comments',
-				'label'   => __( 'Show comment count', 'wee-builder-pro' ),
+				'label'   => __( 'Comments', 'wee-builder-pro' ),
 				'type'    => 'toggle',
 				'default' => false,
 			),
 			array(
 				'key'     => 'avatar',
-				'label'   => __( 'Show author avatar', 'wee-builder-pro' ),
+				'label'   => __( 'Avatar', 'wee-builder-pro' ),
 				'type'    => 'toggle',
 				'default' => false,
 			),
 			array(
 				'key'     => 'avatarSize',
-				'label'   => __( 'Avatar size (px)', 'wee-builder-pro' ),
+				'label'   => __( 'Avatar size', 'wee-builder-pro' ),
 				'type'    => 'number',
+				'unit'    => 'px',
 				'default' => 60,
 			),
 			array(
 				'key'     => 'readingTime',
-				'label'   => __( 'Show reading time', 'wee-builder-pro' ),
+				'label'   => __( 'Reading time', 'wee-builder-pro' ),
 				'type'    => 'toggle',
 				'default' => false,
 			),
@@ -76,7 +77,7 @@ final class PostMeta extends ThemeElement {
 				'type'    => 'select',
 				'options' => array(
 					'inline'  => __( 'One line', 'wee-builder-pro' ),
-					'stacked' => __( 'Stacked (avatar on top, last update below)', 'wee-builder-pro' ),
+					'stacked' => __( 'Stacked', 'wee-builder-pro' ),
 				),
 				'default' => 'inline',
 			),
@@ -85,18 +86,18 @@ final class PostMeta extends ThemeElement {
 				'label'   => __( 'Last update label', 'wee-builder-pro' ),
 				'type'    => 'text',
 				'default' => 'Updated %s',
-				'help'    => __( 'Use %s where the date goes, for example Last Updated: %s.', 'wee-builder-pro' ),
+				'help'    => __( '%s is the date.', 'wee-builder-pro' ),
 			),
 			array(
 				'key'     => 'dateLabel',
 				'label'   => __( 'Date label', 'wee-builder-pro' ),
 				'type'    => 'text',
 				'default' => '%s',
-				'help'    => __( 'Use %s where the date goes, for example Published: %s.', 'wee-builder-pro' ),
+				'help'    => __( '%s is the date.', 'wee-builder-pro' ),
 			),
 			array(
 				'key'     => 'tags',
-				'label'   => __( 'Show tags', 'wee-builder-pro' ),
+				'label'   => __( 'Tags', 'wee-builder-pro' ),
 				'type'    => 'toggle',
 				'default' => false,
 			),
@@ -105,7 +106,7 @@ final class PostMeta extends ThemeElement {
 				'label'   => __( 'Date format', 'wee-builder-pro' ),
 				'type'    => 'text',
 				'default' => '',
-				'help'    => __( 'PHP date format, for example F j, Y. Empty uses the site setting.', 'wee-builder-pro' ),
+				'help'    => __( 'PHP format, e.g. F j, Y. Empty = site setting.', 'wee-builder-pro' ),
 			),
 			array(
 				'key'     => 'separator',
@@ -113,6 +114,45 @@ final class PostMeta extends ThemeElement {
 				'type'    => 'text',
 				'default' => '·',
 			),
+		);
+
+		// wee-patch-1457: panel groups.
+		if ( ! method_exists( self::class, 'panel_layout' ) ) {
+			return $fields;
+		}
+
+		foreach ( $fields as $i => $field ) {
+			if ( 'layout' === $field['key'] ) {
+				$fields[ $i ]['help'] = __( 'Stacked: avatar on top, last update below.', 'wee-builder-pro' );
+			}
+		}
+
+		return self::panel_layout(
+			$fields,
+			array(
+				__( 'Meta elements', 'wee-builder-pro' ) => array(
+					'author' => array( 2, '' ),
+					'date' => array( 2, '' ),
+					'modified' => array( 2, '' ),
+					'categories' => array( 2, '' ),
+					'tags' => array( 2, '' ),
+					'comments' => array( 2, '' ),
+					'readingTime' => array( 2, '' ),
+					'avatar' => array( 2, '' ),
+				),
+				__( 'Layout', 'wee-builder-pro' ) => array(
+					'layout' => array( 1, '' ),
+					'separator' => array( 1, '' ),
+				),
+				__( 'Labels and date', 'wee-builder-pro' ) => array(
+					'dateLabel' => array( 2, '' ),
+					'modifiedLabel' => array( 2, '' ),
+					'dateFormat' => array( 1, '' ),
+				),
+				__( 'Avatar', 'wee-builder-pro' ) => array(
+					'avatarSize' => array( 1, '' ),
+				),
+			)
 		);
 	}
 

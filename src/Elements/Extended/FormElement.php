@@ -35,7 +35,36 @@ final class FormElement extends ThemeElement {
 		return array( 'spacing', 'typography', 'color', 'background', 'border' );
 	}
 
+	/** wee-patch-1465: compact panel groups, short labels and choices. */
 	public function schema(): array {
+		if ( ! method_exists( $this, 'panel_apply' ) ) {
+			return $this->raw_schema();
+		}
+
+		return self::panel_apply(
+			$this->raw_schema(),
+			array(
+				__( 'Fields', 'wee-builder-pro' ) => array(
+					'fields' => array( 1, '' ),
+				),
+				__( 'Button', 'wee-builder-pro' ) => array(
+					'button' => array( 1, '' ),
+				),
+				__( 'Email', 'wee-builder-pro' ) => array(
+					'to' => array( 1, __( 'Send to', 'wee-builder-pro' ) ),
+					'subject' => array( 1, __( 'Subject', 'wee-builder-pro' ) ),
+					'success' => array( 1, __( 'Thank you', 'wee-builder-pro' ) ),
+				),
+			),
+			array(
+				'to' => __( 'Empty: site admin email.', 'wee-builder-pro' ),
+				'success' => __( 'Shown after sending.', 'wee-builder-pro' ),
+			),
+			array(),
+		);
+	}
+
+	protected function raw_schema(): array {
 		return array(
 			array(
 				'key'         => 'fields',

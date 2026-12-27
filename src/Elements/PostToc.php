@@ -23,7 +23,39 @@ final class PostToc extends ThemeElement {
 		return array( 'spacing', 'align' );
 	}
 
+	/** wee-patch-1465: compact panel groups, short labels and choices. */
 	public function schema(): array {
+		if ( ! method_exists( $this, 'panel_apply' ) ) {
+			return $this->raw_schema();
+		}
+
+		return self::panel_apply(
+			$this->raw_schema(),
+			array(
+				__( 'Headings', 'wee-builder-pro' ) => array(
+					'levels' => array( 1, __( 'Levels', 'wee-builder-pro' ) ),
+				),
+				__( 'Text', 'wee-builder-pro' ) => array(
+					'fontSize' => array( 2, __( 'Size', 'wee-builder-pro' ) ),
+					'lineHeight' => array( 2, __( 'Line height', 'wee-builder-pro' ) ),
+					'fontWeight' => array( 2, __( 'Weight', 'wee-builder-pro' ) ),
+					'subWeight' => array( 2, __( 'H3 weight', 'wee-builder-pro' ) ),
+					'gap' => array( 2, __( 'Spacing', 'wee-builder-pro' ) ),
+					'indent' => array( 2, __( 'H3 indent', 'wee-builder-pro' ) ),
+					'color' => array( 1, '' ),
+				),
+			),
+			array(),
+			array(
+				'levels' => array(
+					'h2' => __( 'H2 only', 'wee-builder-pro' ),
+					'h2h3' => __( 'H2 and H3', 'wee-builder-pro' ),
+				),
+			),
+		);
+	}
+
+	protected function raw_schema(): array {
 		return array(
 			array(
 				'key'     => 'levels',
@@ -104,6 +136,6 @@ final class PostToc extends ThemeElement {
 
 	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
 	public function look_fields(): array {
-		return array( 'fontSize', 'fontWeight', 'lineHeight', 'gap' );
+		return array( 'fontSize', 'fontWeight', 'lineHeight', 'gap', 'subWeight', 'indent' );
 	}
 }

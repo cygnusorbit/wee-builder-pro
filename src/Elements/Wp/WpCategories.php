@@ -19,7 +19,38 @@ final class WpCategories extends WpElement {
 		return __( 'Categories', 'wee-builder-pro' );
 	}
 
+	/** wee-patch-1465: compact panel groups, short labels and choices. */
 	public function schema(): array {
+		if ( ! method_exists( $this, 'panel_apply' ) ) {
+			return $this->raw_schema();
+		}
+
+		return self::panel_apply(
+			$this->raw_schema(),
+			array(
+				__( 'Source', 'wee-builder-pro' ) => array( // wee-patch-1466
+					'title' => array( 1, '' ),
+					'titleTag' => array( 1, '' ),
+					'taxonomy' => array( 1, __( 'Show', 'wee-builder-pro' ) ),
+					'orderby' => array( 1, '' ),
+				),
+				__( 'Options', 'wee-builder-pro' ) => array(
+					'showCount' => array( 1, __( 'Post count', 'wee-builder-pro' ) ),
+					'hierarchical' => array( 1, __( 'Hierarchy', 'wee-builder-pro' ) ),
+					'hideEmpty' => array( 1, '' ),
+				),
+				__( 'List', 'wee-builder-pro' ) => array(
+					'listStyle' => array( 1, '' ),
+					'gap' => array( 1, __( 'Spacing', 'wee-builder-pro' ) ),
+					'linkColor' => array( 1, '' ),
+				),
+			),
+			array(),
+			array(),
+		);
+	}
+
+	protected function raw_schema(): array {
 		return array_merge(
 			$this->head_fields(),
 			array(

@@ -19,7 +19,38 @@ final class WpRss extends WpElement {
 		return __( 'RSS', 'wee-builder-pro' );
 	}
 
+	/** wee-patch-1465: compact panel groups, short labels and choices. */
 	public function schema(): array {
+		if ( ! method_exists( $this, 'panel_apply' ) ) {
+			return $this->raw_schema();
+		}
+
+		return self::panel_apply(
+			$this->raw_schema(),
+			array(
+				__( 'Feed', 'wee-builder-pro' ) => array(
+					'title' => array( 1, '' ),
+					'titleTag' => array( 1, '' ),
+					'url' => array( 1, '' ),
+					'items' => array( 1, __( 'Items', 'wee-builder-pro' ) ),
+				),
+				__( 'Show', 'wee-builder-pro' ) => array(
+					'showSummary' => array( 2, __( 'Summary', 'wee-builder-pro' ) ),
+					'showAuthor' => array( 2, __( 'Author', 'wee-builder-pro' ) ),
+					'showDate' => array( 2, __( 'Date', 'wee-builder-pro' ) ),
+				),
+				__( 'List', 'wee-builder-pro' ) => array(
+					'listStyle' => array( 1, '' ),
+					'gap' => array( 1, __( 'Spacing', 'wee-builder-pro' ) ),
+					'linkColor' => array( 1, '' ),
+				),
+			),
+			array(),
+			array(),
+		);
+	}
+
+	protected function raw_schema(): array {
 		return array_merge(
 			$this->head_fields(),
 			array(

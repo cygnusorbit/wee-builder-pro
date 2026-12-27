@@ -35,7 +35,33 @@ final class Slider extends ThemeElement {
 		return array( 'spacing', 'color', 'border' );
 	}
 
+	/** wee-patch-1465: compact panel groups, short labels and choices. */
 	public function schema(): array {
+		if ( ! method_exists( $this, 'panel_apply' ) ) {
+			return $this->raw_schema();
+		}
+
+		return self::panel_apply(
+			$this->raw_schema(),
+			array(
+				__( 'Slides', 'wee-builder-pro' ) => array(
+					'slides' => array( 1, '' ),
+				),
+				__( 'Playback', 'wee-builder-pro' ) => array(
+					'autoplay' => array( 1, '' ),
+					'interval' => array( 1, __( 'Seconds', 'wee-builder-pro' ) ),
+					'arrows' => array( 2, __( 'Arrows', 'wee-builder-pro' ) ),
+					'dots' => array( 2, __( 'Dots', 'wee-builder-pro' ) ),
+				),
+			),
+			array(
+				'interval' => __( 'Seconds per slide.', 'wee-builder-pro' ),
+			),
+			array(),
+		);
+	}
+
+	protected function raw_schema(): array {
 		return array(
 			array(
 				'key'         => 'slides',

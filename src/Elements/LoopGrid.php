@@ -89,7 +89,7 @@ class LoopGrid extends ThemeElement {
 	}
 
 	public function schema(): array {
-		return array(
+		$panel = array(
 			array(
 				'key'     => 'source',
 				'label'   => __( 'Posts from', 'wee-builder-pro' ),
@@ -218,6 +218,59 @@ class LoopGrid extends ThemeElement {
 				'type'    => 'text',
 				'default' => __( 'Nothing found.', 'wee-builder-pro' ),
 			),
+		);
+
+		// wee-patch-1454: panel groups. Subclasses (Product Loop) lay out their own.
+		if ( self::class !== get_class( $this ) || ! method_exists( self::class, 'panel_layout' ) ) {
+			return $panel;
+		}
+
+		$help = array(
+			'source' => __( 'Current page follows the archive, search or blog being viewed.', 'wee-builder-pro' ),
+			'paginate' => __( 'Current page only.', 'wee-builder-pro' ),
+			'accentField' => __( 'Custom field holding each accent colour.', 'wee-builder-pro' ),
+			'filterTaxonomy' => __( 'Slug, e.g. category. Empty = no tabs.', 'wee-builder-pro' ),
+		);
+		foreach ( $panel as $i => $field ) {
+			if ( isset( $help[ $field['key'] ] ) ) {
+				$panel[ $i ]['help'] = $help[ $field['key'] ];
+			}
+			if ( 'source' === $field['key'] ) {
+				$panel[ $i ]['options'] = array( 'current' => __( 'Current page', 'wee-builder-pro' ), 'custom' => __( 'Custom query', 'wee-builder-pro' ) );
+			}
+			if ( 'template' === $field['key'] ) {
+				$panel[ $i ]['options']['0'] = __( 'Default', 'wee-builder-pro' );
+			}
+		}
+
+		return self::panel_layout(
+			$panel,
+			array(
+				__( 'Posts', 'wee-builder-pro' ) => array(
+					'source' => array( 1, '' ),
+					'template' => array( 1, __( 'Item template', 'wee-builder-pro' ) ),
+					'postType' => array( 1, '' ),
+					'number' => array( 2, __( 'How many', 'wee-builder-pro' ) ),
+					'offset' => array( 2, __( 'Skip first', 'wee-builder-pro' ) ),
+					'orderby' => array( 1, '' ),
+					'order' => array( 1, '' ),
+				),
+				__( 'Layout and paging', 'wee-builder-pro' ) => array(
+					'columns' => array( 1, '' ),
+					'paginate' => array( 1, __( 'Pagination', 'wee-builder-pro' ) ),
+					'empty' => array( 1, __( 'Empty text', 'wee-builder-pro' ) ),
+					'accentField' => array( 1, __( 'Accent field', 'wee-builder-pro' ) ),
+				),
+				__( 'Filter tabs', 'wee-builder-pro' ) => array(
+					'filterTaxonomy' => array( 1, __( 'Taxonomy', 'wee-builder-pro' ) ),
+					'stickyFilter' => array( 1, __( 'Stick while scrolling', 'wee-builder-pro' ) ),
+				),
+				__( 'Design', 'wee-builder-pro' ) => array(
+					'gap' => array( 1, '' ),
+					'equalHeight' => array( 1, '' ),
+					'lines' => array( 1, __( 'Lines between items', 'wee-builder-pro' ) ),
+				),
+			)
 		);
 	}
 
@@ -387,6 +440,10 @@ class LoopGrid extends ThemeElement {
 		$style   = '' !== $color ? '--wee-accent:' . $color . ';' : '';
 		$classes = '';
 
+		// wee-patch-1450: the title highlight has its own color; empty keeps the Card Color.
+		$highlight = self::safe_color( $options['lg_hl_color'] ?? '' );
+		$style    .= '' !== $highlight ? '--wee-hl:' . $highlight . ';' : '';
+
 		foreach ( array( 'logo', 'bg' ) as $part ) {
 			$url = esc_url_raw( (string) ( $options[ 'lg_' . $part ] ?? '' ) );
 
@@ -423,7 +480,8 @@ class LoopGrid extends ThemeElement {
 		$area = $spots ? $spots[0]['container'] : (string) ( $root[0]['id'] ?? '' );
 		$css  = '';
 
-		if ( '' !== $area ) {
+		// wee-patch-1433: a one-tile card paints its column instead, so no square layer shows behind rounded corners.
+		if ( '' !== $area && 1 !== count( $spots ) ) {
 			$css .= '.wee-loop-item--bg ' . $pick( $area ) . '{background-image:var(--wee-loop-bg)!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}';
 		}
 
@@ -431,6 +489,10 @@ class LoopGrid extends ThemeElement {
 			$tile = $spots[ count( $spots ) - 1 ];
 			// wee-patch-1409: the logo goes over the tile; a column colour inside the container hid a container background.
 			$box  = '.wee-loop-item--logo ' . $pick( $tile['container'] );
+			// wee-patch-1433: the logo takes the corners of whichever box is rounded: the container or its column.
+			if ( ! self::has_radius( $root, $tile['container'] ) ) {
+				$box .= ' > .wee-column';
+			}
 			$css .= $box . '{position:relative!important}';
 			$css .= $box . '::after{content:"";position:absolute;inset:0;background:var(--wee-loop-logo) center/contain no-repeat;border-radius:inherit;pointer-events:none}';
 
@@ -447,6 +509,29 @@ class LoopGrid extends ThemeElement {
 		}
 
 		return '' !== $css ? '<style>' . $css . '</style>' : '';
+	}
+
+	/**
+	 * wee-patch-1433: whether the node with this id sets its own corner radius.
+	 *
+	 * @param array<int,mixed> $nodes Nodes.
+	 */
+	private static function has_radius( array $nodes, string $id ): bool {
+		foreach ( $nodes as $node ) {
+			if ( ! is_array( $node ) ) {
+				continue;
+			}
+
+			if ( ( $node['id'] ?? '' ) === $id ) {
+				return ! empty( $node['style']['desktop']['borderRadius'] );
+			}
+
+			if ( is_array( $node['children'] ?? null ) && self::has_radius( $node['children'], $id ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**
@@ -568,6 +653,6 @@ class LoopGrid extends ThemeElement {
 
 	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
 	public function look_fields(): array {
-		return array( 'gap' );
+		return array( 'gap', 'equalHeight', 'lines' );
 	}
 }

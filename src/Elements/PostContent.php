@@ -33,7 +33,39 @@ final class PostContent extends ThemeElement {
 		return array( 'spacing', 'typography', 'color', 'align' );
 	}
 
+	/** wee-patch-1465: compact panel groups, short labels and choices. */
 	public function schema(): array {
+		if ( ! method_exists( $this, 'panel_apply' ) ) {
+			return $this->raw_schema();
+		}
+
+		return self::panel_apply(
+			$this->raw_schema(),
+			array(
+				__( 'Text', 'wee-builder-pro' ) => array(
+					'fontSize' => array( 2, __( 'Size', 'wee-builder-pro' ) ),
+					'lineHeight' => array( 2, __( 'Line height', 'wee-builder-pro' ) ),
+					'fontWeight' => array( 2, __( 'Weight', 'wee-builder-pro' ) ),
+					'blockGap' => array( 2, __( 'Paragraphs', 'wee-builder-pro' ) ),
+				),
+				__( 'Headings', 'wee-builder-pro' ) => array(
+					'h2Size' => array( 2, __( 'H2 size', 'wee-builder-pro' ) ),
+					'h3Size' => array( 2, __( 'H3 size', 'wee-builder-pro' ) ),
+					'headingWeight' => array( 2, __( 'Weight', 'wee-builder-pro' ) ),
+					'headingSpace' => array( 2, __( 'Space above', 'wee-builder-pro' ) ),
+				),
+				__( 'Colours', 'wee-builder-pro' ) => array(
+					'textColor' => array( 1, __( 'Text', 'wee-builder-pro' ) ),
+					'linkColor' => array( 1, __( 'Links', 'wee-builder-pro' ) ),
+					'headingColor' => array( 1, __( 'Headings', 'wee-builder-pro' ) ),
+				),
+			),
+			array(),
+			array(),
+		);
+	}
+
+	protected function raw_schema(): array {
 		return array(
 			$this->css_number_field( 'fontSize', __( 'Text size', 'wee-builder-pro' ), 0, 0, 80, 1, 'px' ),
 			$this->css_number_field( 'lineHeight', __( 'Line height', 'wee-builder-pro' ), 0, 0, 4, 0.1, '' ),
@@ -182,6 +214,6 @@ final class PostContent extends ThemeElement {
 
 	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
 	public function look_fields(): array {
-		return array( 'fontSize', 'lineHeight', 'fontWeight', 'blockGap', 'h2Size', 'h3Size' );
+		return array( 'fontSize', 'lineHeight', 'fontWeight', 'blockGap', 'h2Size', 'h3Size', 'headingWeight', 'headingSpace' );
 	}
 }

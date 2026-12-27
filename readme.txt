@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.14
+Stable tag: 1.0.15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,12 @@ Wee-Builder Pro is part of the WeellooW family: WeellooW (theme), Wee-Builder (b
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.15 =
+* Loop Grid: the title follows the item's Highlighted Words and Highlight Color.
+* Loop Grid: the Logo Image and Background Image now follow the rounded corners of the card tile.
+* Editor: the settings of Product Loop, Loop Grid, Popup, Post Meta, Post Content, Table of Contents, Form, Slider, Categories, Meta, RSS, Pages and Archives are arranged in groups, with shorter labels and short help lines.
+* Editor: the look settings of Post Content and Table of Contents are on the Style tab.
 
 = 1.0.14 =
 * Off Canvas: page output is held back only when an Off Canvas item is published.

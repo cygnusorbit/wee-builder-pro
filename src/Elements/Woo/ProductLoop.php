@@ -23,12 +23,12 @@ class ProductLoop extends LoopGrid {
 	 */
 	public static function orderings(): array {
 		return array(
-			'menu_order' => __( 'Default (menu order)', 'wee-builder-pro' ),
+			'menu_order' => __( 'Menu order', 'wee-builder-pro' ),
 			'date'       => __( 'Newest', 'wee-builder-pro' ),
-			'popularity' => __( 'Popularity (sales)', 'wee-builder-pro' ),
-			'rating'     => __( 'Average rating', 'wee-builder-pro' ),
-			'price'      => __( 'Price: low to high', 'wee-builder-pro' ),
-			'price-desc' => __( 'Price: high to low', 'wee-builder-pro' ),
+			'popularity' => __( 'Popularity', 'wee-builder-pro' ),
+			'rating'     => __( 'Rating', 'wee-builder-pro' ),
+			'price'      => __( 'Price: low', 'wee-builder-pro' ),
+			'price-desc' => __( 'Price: high', 'wee-builder-pro' ),
 			'title'      => __( 'Title', 'wee-builder-pro' ),
 			'rand'       => __( 'Random', 'wee-builder-pro' ),
 		);
@@ -75,8 +75,8 @@ class ProductLoop extends LoopGrid {
 			if ( 'source' === $field['key'] ) {
 				$field['label']   = __( 'Products from', 'wee-builder-pro' );
 				$field['options'] = array(
-					'current' => __( 'The current page (shop, category, search)', 'wee-builder-pro' ),
-					'custom'  => __( 'A custom query', 'wee-builder-pro' ),
+					'current' => __( 'Current page', 'wee-builder-pro' ),
+					'custom'  => __( 'Custom query', 'wee-builder-pro' ),
 				);
 			}
 
@@ -120,7 +120,61 @@ class ProductLoop extends LoopGrid {
 
 		$out[] = WooElement::preset_field();
 
-		return $out;
+		// wee-patch-1451: panel groups (needs a Wee-Builder that has panel_layout).
+		$help = array(
+			'source' => __( 'Current page follows the shop, category or search being viewed.', 'wee-builder-pro' ),
+			'paginate' => __( 'Current page only.', 'wee-builder-pro' ),
+			'accentField' => __( 'Custom field holding each accent colour.', 'wee-builder-pro' ),
+			'filterTaxonomy' => __( 'Slug, e.g. product_cat. Empty = no tabs.', 'wee-builder-pro' ),
+		);
+		foreach ( $out as $i => $field ) {
+			if ( isset( $help[ $field['key'] ] ) ) {
+				$out[ $i ]['help'] = $help[ $field['key'] ];
+			}
+		}
+
+		foreach ( $out as $i => $field ) { // wee-patch-1452
+			if ( 'template' === $field['key'] ) {
+				$out[ $i ]['options']['0'] = __( 'Default', 'wee-builder-pro' );
+			}
+		}
+
+		if ( ! method_exists( self::class, 'panel_layout' ) ) {
+			return $out;
+		}
+
+		return self::panel_layout(
+			$out,
+			array(
+				__( 'Products', 'wee-builder-pro' ) => array(
+					'source' => array( 1, '' ),
+					'template' => array( 1, __( 'Item template', 'wee-builder-pro' ) ),
+					'number' => array( 2, __( 'How many', 'wee-builder-pro' ) ),
+					'offset' => array( 2, __( 'Skip first', 'wee-builder-pro' ) ),
+					'category' => array( 1, '' ),
+					'orderby' => array( 1, '' ),
+					'onSale' => array( 1, __( 'On sale only', 'wee-builder-pro' ) ),
+					'featured' => array( 1, __( 'Featured only', 'wee-builder-pro' ) ),
+					'hideOutOfStock' => array( 1, __( 'Hide out of stock', 'wee-builder-pro' ) ),
+				),
+				__( 'Layout and paging', 'wee-builder-pro' ) => array(
+					'columns' => array( 1, '' ),
+					'paginate' => array( 1, __( 'Pagination', 'wee-builder-pro' ) ),
+					'empty' => array( 1, __( 'Empty text', 'wee-builder-pro' ) ),
+					'accentField' => array( 1, __( 'Accent field', 'wee-builder-pro' ) ),
+				),
+				__( 'Filter tabs', 'wee-builder-pro' ) => array(
+					'filterTaxonomy' => array( 1, __( 'Taxonomy', 'wee-builder-pro' ) ),
+					'stickyFilter' => array( 1, __( 'Stick while scrolling', 'wee-builder-pro' ) ),
+				),
+				__( 'Design', 'wee-builder-pro' ) => array(
+					'preset' => array( 1, '' ),
+					'gap' => array( 1, '' ),
+					'equalHeight' => array( 1, '' ),
+					'lines' => array( 1, __( 'Lines between items', 'wee-builder-pro' ) ),
+				),
+			)
+		);
 	}
 
 	/**
@@ -272,6 +326,6 @@ class ProductLoop extends LoopGrid {
 
 	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
 	public function look_fields(): array {
-		return array( 'gap' );
+		return array( 'gap', 'preset', 'equalHeight', 'lines' );
 	}
 }
