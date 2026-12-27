@@ -9,3 +9,11 @@
 .wee-switch__thumb{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s ease}
 .wee-switch[aria-checked="true"] .wee-switch__thumb{transform:translateX(18px)}
 .wee-switch:focus-visible{outline:2px solid #2271b1;outline-offset:2px}
+/* wee-patch-1417: condition rows with [-] [+]. */
+.wee-tb__rule{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wee-tb__rule > :not(select):not(input[type="hidden"]):not(.wee-tb__btns){flex:1 1 150px;min-width:0}
+.wee-tb__btns{order:9;display:inline-flex;gap:4px;margin-left:auto}
+.wee-tb__btns .button{min-width:32px;padding:0;font-size:16px;line-height:28px}
+/* wee-patch-1418: one line per condition; the two fields give up width first. */
+.wee-tb__rule select[name$="[type]"]{flex:1 1 150px;width:auto;min-width:0;max-width:236px}
+.wee-tb__rule > :not(select):not(input[type="hidden"]):not(.wee-tb__btns){flex:1 1 90px}

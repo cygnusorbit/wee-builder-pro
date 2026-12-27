@@ -78,3 +78,16 @@
 .wee-ly .wee-ly-table thead tr>*{border-top:0!important;border-bottom:1px solid #dfdfdf!important}
 .wee-ly .wee-ly-table tbody tr>*{border-top:0!important;border-bottom:0!important}
 .wee-ly .wee-ly-table tfoot tr>*{border-top:1px solid #dfdfdf!important;border-bottom:0!important}
+
+/* wee-patch-1413: type tabs and pagination. */
+.wee-ly .wee-ly-filters{float:none;display:flex;flex-wrap:wrap;gap:4px;margin:40px 0 4px}
+.wee-ly .wee-ly-filters .current{font-weight:600;color:#000}
+.wee-ly .tablenav{height:auto;margin:6px 0}
+.wee-ly .tablenav .wee-ly-bulk{float:left;margin:0}
+.wee-ly .wee-ly-table{margin-top:0}
+
+/* wee-patch-1414: section settings popup. */
+.wee-ly-settings .wee-ly-modal__box{width:min(760px,92vw)}
+.wee-ly-settings__body{overflow:auto;padding:4px 20px 16px}
+.wee-ly-settings .wee-tb__card{border:0;background:transparent;margin:0;padding:8px 0;max-width:none}
+.wee-ly-settings .wee-tb__rule{display:flex;flex-wrap:wrap;gap:8px;align-items:center}

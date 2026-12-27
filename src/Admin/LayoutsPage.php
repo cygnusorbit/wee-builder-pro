@@ -493,11 +493,28 @@ final class LayoutsPage {
 
 		self::intro( __( 'Layout Section Builder', 'wee-builder-pro' ), __( 'Create layout sections to customize the different sections of your site.', 'wee-builder-pro' ), $form );
 
+		// wee-patch-1414: the settings open in a popup over the list.
 		if ( $edit && PostType::NAME === get_post_type( $edit ) && 'trash' !== get_post_status( $edit ) ) {
+			echo '<div class="wee-ly-modal wee-ly-settings"><div class="wee-ly-modal__box" role="dialog" aria-modal="true" aria-label="' . esc_attr__( 'Settings', 'wee-builder-pro' ) . '"><div class="wee-ly-head"><span class="wee-ly-title">' . esc_html__( 'Settings', 'wee-builder-pro' ) . '</span><a class="wee-ly-ic wee-ly-settings-close" href="' . esc_url( self::sections_url() ) . '" aria-label="' . esc_attr__( 'Close Modal', 'wee-builder-pro' ) . '"><span class="dashicons dashicons-no-alt" aria-hidden="true"></span></a></div><div class="wee-ly-settings__body">';
 			ThemeBuilderPage::render_card( get_post( $edit ), admin_url( 'admin-post.php' ) );
+			echo '</div></div></div>';
 		}
 
-		$posts = ThemeBuilderPage::templates();
+		// wee-patch-1413: every section, filtered by type and split into pages.
+		$posts  = get_posts( array( 'post_type' => PostType::NAME, 'post_status' => array( 'publish', 'draft' ), 'numberposts' => -1, 'orderby' => 'ID', 'order' => 'DESC' ) );
+		$counts = array();
+		foreach ( $posts as $post ) {
+			$label                            = self::type_label( PostType::type_of( (int) $post->ID ) );
+			$counts[ sanitize_title( $label ) ] = array( $label, ( $counts[ sanitize_title( $label ) ][1] ?? 0 ) + 1 );
+		}
+		$rank = array_flip( array_map( 'sanitize_title', array_values( $choices ) ) );
+		uksort( $counts, static fn( $a, $b ): int => ( $rank[ $a ] ?? 99 ) <=> ( $rank[ $b ] ?? 99 ) );
+		$total_all = count( $posts );
+		$current   = sanitize_title( wp_unslash( (string) ( $_GET['section_type'] ?? '' ) ) ); // phpcs:ignore WordPress.Security.NonceVerification
+		$current   = isset( $counts[ $current ] ) ? $current : '';
+		if ( '' !== $current ) {
+			$posts = array_values( array_filter( $posts, static fn( $p ): bool => sanitize_title( self::type_label( PostType::type_of( (int) $p->ID ) ) ) === $current ) );
+		}
 		usort(
 			$posts,
 			static function ( $a, $b ) use ( $orderby, $order ): int {
@@ -506,17 +523,53 @@ final class LayoutsPage {
 			}
 		);
 
-		$head = static function ( string $key, string $label ) use ( $orderby, $order ): string {
+		$total = count( $posts );
+		$per   = 20;
+		$pages = max( 1, (int) ceil( $total / $per ) );
+		$paged = max( 1, min( $pages, absint( $_GET['paged'] ?? 1 ) ) ); // phpcs:ignore WordPress.Security.NonceVerification
+		$posts = array_slice( $posts, ( $paged - 1 ) * $per, $per );
+
+		$head = static function ( string $key, string $label ) use ( $orderby, $order, $current ): string {
 			$next = $orderby === $key && 'asc' === $order ? 'desc' : 'asc';
-			return '<a href="' . esc_url( add_query_arg( array( 'orderby' => $key, 'order' => $next ), self::sections_url() ) ) . '">' . esc_html( $label ) . ' <span class="dashicons dashicons-sort" aria-hidden="true"></span></a>';
+			$args = array_filter( array( 'section_type' => $current, 'orderby' => $key, 'order' => $next ) );
+			return '<a href="' . esc_url( add_query_arg( $args, self::sections_url() ) ) . '">' . esc_html( $label ) . ' <span class="dashicons dashicons-sort" aria-hidden="true"></span></a>';
 		};
 		$row  = '<tr><th class="wee-ly-sel">' . self::selector( 'all', __( 'Select All', 'wee-builder-pro' ) ) . '</th><th>' . $head( 'title', __( 'Title', 'wee-builder-pro' ) ) . '</th><th>' . esc_html__( 'Type', 'wee-builder-pro' ) . '</th><th>' . $head( 'date', __( 'Date', 'wee-builder-pro' ) ) . '</th></tr>';
 
-		if ( array() !== $posts ) {
-			echo '<form class="wee-ly-bulk" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="wee_section_bulk">';
-			wp_nonce_field( 'wee_section_bulk' );
-			echo '<select name="bulk" aria-label="' . esc_attr__( 'Bulk actions', 'wee-builder-pro' ) . '"><option value="">' . esc_html__( 'Bulk actions', 'wee-builder-pro' ) . '</option><option value="trash">' . esc_html__( 'Move to Trash', 'wee-builder-pro' ) . '</option></select><button type="submit" class="button">' . esc_html__( 'Apply', 'wee-builder-pro' ) . '</button></form>';
+		if ( $total_all ) {
+			$tab  = static function ( string $slug, string $label, int $n ) use ( $current ): string {
+				$url = '' === $slug ? self::sections_url() : add_query_arg( 'section_type', $slug, self::sections_url() );
+				return '<li><a href="' . esc_url( $url ) . '"' . ( $slug === $current ? ' class="current" aria-current="page"' : '' ) . '>' . esc_html( $label ) . ' <span class="count">(' . (int) $n . ')</span></a>';
+			};
+			$tabs = array( $tab( '', __( 'All', 'wee-builder-pro' ), $total_all ) );
+			foreach ( $counts as $slug => $data ) {
+				$tabs[] = $tab( (string) $slug, $data[0], $data[1] );
+			}
+			echo '<ul class="subsubsub wee-ly-filters">' . implode( ' |</li>', $tabs ) . '</li></ul>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
+
+		$nav = static function ( string $where ) use ( $total, $pages, $paged, $current, $orderby, $order ): void {
+			echo '<div class="tablenav ' . esc_attr( $where ) . '">';
+			if ( $total ) {
+				echo '<form class="wee-ly-bulk" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="wee_section_bulk">';
+				wp_nonce_field( 'wee_section_bulk' );
+				echo '<select name="bulk" aria-label="' . esc_attr__( 'Bulk actions', 'wee-builder-pro' ) . '"><option value="">' . esc_html__( 'Bulk actions', 'wee-builder-pro' ) . '</option><option value="trash">' . esc_html__( 'Move to Trash', 'wee-builder-pro' ) . '</option></select><button type="submit" class="button">' . esc_html__( 'Apply', 'wee-builder-pro' ) . '</button></form>';
+			}
+			$args = array_filter( array( 'section_type' => $current, 'orderby' => $orderby, 'order' => $order ) );
+			$link = static function ( int $to, string $sign, string $label, bool $off ) use ( $args ): string {
+				return $off
+					? '<span class="tablenav-pages-navspan button disabled" aria-hidden="true">' . $sign . '</span>'
+					: '<a class="button" href="' . esc_url( add_query_arg( $args + array( 'paged' => $to ), self::sections_url() ) ) . '"><span class="screen-reader-text">' . esc_html( $label ) . '</span><span aria-hidden="true">' . $sign . '</span></a>';
+			};
+			/* translators: %s: number of items. */
+			echo '<div class="tablenav-pages' . ( $pages < 2 ? ' one-page' : '' ) . '"><span class="displaying-num">' . esc_html( sprintf( _n( '%s item', '%s items', $total, 'wee-builder-pro' ), number_format_i18n( $total ) ) ) . '</span><span class="pagination-links">';
+			echo $link( 1, '&laquo;', __( 'First page', 'wee-builder-pro' ), $paged < 2 ) . ' ' . $link( $paged - 1, '&lsaquo;', __( 'Previous page', 'wee-builder-pro' ), $paged < 2 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			/* translators: 1: current page, 2: page count. */
+			echo ' <span class="paging-input">' . esc_html( sprintf( __( '%1$d of %2$d', 'wee-builder-pro' ), $paged, $pages ) ) . '</span> ';
+			echo $link( $paged + 1, '&rsaquo;', __( 'Next page', 'wee-builder-pro' ), $paged >= $pages ) . ' ' . $link( $pages, '&raquo;', __( 'Last page', 'wee-builder-pro' ), $paged >= $pages ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo '</span></div><br class="clear"></div>';
+		};
+		$nav( 'top' );
 
 		echo '<table class="widefat striped wee-ly-table"><thead>' . $row . '</thead><tbody>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		if ( array() === $posts ) {
@@ -531,11 +584,13 @@ final class LayoutsPage {
 				/* translators: %s: where the section shows. */
 				echo '<div class="wee-ly-own">' . esc_html( sprintf( __( 'Own conditions: %s', 'wee-builder-pro' ), ThemeBuilderPage::summary( $rules ) ) ) . '</div>';
 			}
-			echo '<div class="row-actions"><a href="' . esc_url( EditorPage::url( $id ) ) . '">' . esc_html__( 'Edit', 'wee-builder-pro' ) . '</a> | <a href="' . esc_url( add_query_arg( 'edit', $id, self::sections_url() ) ) . '">' . esc_html__( 'Settings', 'wee-builder-pro' ) . '</a> | ';
+			echo '<div class="row-actions"><a href="' . esc_url( EditorPage::url( $id ) ) . '">' . esc_html__( 'Edit', 'wee-builder-pro' ) . '</a> | <a class="wee-ly-settings-link" href="' . esc_url( add_query_arg( 'edit', $id, self::sections_url() ) ) . '">' . esc_html__( 'Settings', 'wee-builder-pro' ) . '</a> | ';
 			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="wee_tb_trash"><input type="hidden" name="id" value="' . (int) $id . '">';
 			wp_nonce_field( 'wee_tb_trash' );
 			echo '<button type="submit" class="button-link button-link-delete">' . esc_html__( 'Trash', 'wee-builder-pro' ) . '</button></form></div></td><td>' . esc_html( self::type_label( PostType::type_of( $id ) ) ) . '</td><td>' . esc_html( get_the_date( '', $post ) ) . '</td></tr>';
 		}
-		echo '</tbody><tfoot>' . $row . '</tfoot></table></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '</tbody><tfoot>' . $row . '</tfoot></table>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		$nav( 'bottom' );
+		echo '</div>';
 	}
 }

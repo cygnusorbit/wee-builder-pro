@@ -1,0 +1,37 @@
+/* Off Canvas on the site. Custom properties come from each item's settings. */
+.wee-oc{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;display:flex;justify-content:var(--wee-oc-x,center);align-items:var(--wee-oc-y,center);background-color:var(--wee-oc-overlay,rgba(0,0,0,.8));background-image:var(--wee-oc-ov-image,none);background-position:var(--wee-oc-ov-pos,left top);background-repeat:var(--wee-oc-ov-repeat,repeat);background-size:var(--wee-oc-ov-size,auto);background-blend-mode:var(--wee-oc-ov-blend,normal);-webkit-backdrop-filter:blur(var(--wee-oc-blur,0px));backdrop-filter:blur(var(--wee-oc-blur,0px));z-index:var(--wee-oc-z,99990);opacity:0;transition:opacity .25s}
+.wee-oc[hidden]{display:none}
+.wee-oc.is-open{opacity:1}
+.wee-oc.is-closing{opacity:0;transition-duration:var(--wee-oc-out,.25s)}
+.wee-oc--no-overlay{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none}
+.wee-oc__panel{position:relative;box-sizing:border-box;width:var(--wee-oc-w,800px);height:var(--wee-oc-h,auto);max-width:100vw;max-height:100vh;max-height:100dvh;margin:var(--wee-oc-mt,0) var(--wee-oc-mr,0) var(--wee-oc-mb,0) var(--wee-oc-ml,0);display:flex;flex-direction:column;pointer-events:auto;outline:0}
+.wee-oc__inner{box-sizing:border-box;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;background-color:var(--wee-oc-bg,#fff);background-image:var(--wee-oc-bg-image,none);background-position:var(--wee-oc-bg-pos,left top);background-repeat:var(--wee-oc-bg-repeat,repeat);background-size:var(--wee-oc-bg-size,auto);background-blend-mode:var(--wee-oc-bg-blend,normal);border-style:solid;border-width:var(--wee-oc-bt,0) var(--wee-oc-br,0) var(--wee-oc-bb,0) var(--wee-oc-bl,0);border-color:var(--wee-oc-border,currentColor);border-radius:var(--wee-oc-rtl,0) var(--wee-oc-rtr,0) var(--wee-oc-rbr,0) var(--wee-oc-rbl,0);box-shadow:var(--wee-oc-shadow,none)}
+.wee-oc__content{box-sizing:border-box;flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;display:flex;flex-direction:column;justify-content:var(--wee-oc-justify,flex-start);padding:var(--wee-oc-pt,0) var(--wee-oc-pr,0) var(--wee-oc-pb,0) var(--wee-oc-pl,0)}
+.wee-oc__content>*{flex-shrink:0}
+.wee-oc--layout-row .wee-oc__content{flex-direction:row;flex-wrap:var(--wee-oc-wrap,wrap);align-items:var(--wee-oc-valign,flex-start)}
+.wee-oc--layout-block .wee-oc__content{display:block}
+.wee-oc--height-full .wee-oc__panel{height:100vh;height:100dvh}
+
+.wee-oc--sliding-bar{justify-content:flex-start;align-items:stretch}
+.wee-oc--sliding-bar .wee-oc__panel{width:var(--wee-oc-w,400px);height:auto}
+.wee-oc--sliding-bar.wee-oc--right{justify-content:flex-end}
+.wee-oc--sliding-bar.wee-oc--top,.wee-oc--sliding-bar.wee-oc--bottom{flex-direction:column;justify-content:flex-start}
+.wee-oc--sliding-bar.wee-oc--bottom{justify-content:flex-end}
+.wee-oc--sliding-bar.wee-oc--top .wee-oc__panel,.wee-oc--sliding-bar.wee-oc--bottom .wee-oc__panel{width:100%;height:var(--wee-oc-h,auto)}
+.admin-bar .wee-oc{top:32px}
+@media (max-width:782px){.admin-bar .wee-oc{top:46px}}
+.admin-bar .wee-oc__panel{max-height:calc(100vh - 32px)}
+.admin-bar .wee-oc--height-full .wee-oc__panel{height:calc(100vh - 32px)}
+
+.wee-oc__close{position:absolute;top:0;z-index:2;display:inline-flex;padding:0;border:0;background:none;box-shadow:none;cursor:pointer;line-height:1;color:var(--wee-oc-close,#212934);font-size:var(--wee-oc-close-size,16px);margin:var(--wee-oc-cmt,20px) var(--wee-oc-cmr,20px) var(--wee-oc-cmb,0) var(--wee-oc-cml,0);right:0;transition:color .3s}
+.wee-oc__close svg{width:1em;height:1em}
+.wee-oc__close--left{right:auto;left:0;margin:var(--wee-oc-cmt,20px) var(--wee-oc-cmr,0) var(--wee-oc-cmb,0) var(--wee-oc-cml,20px)}
+.wee-oc__close:hover,.wee-oc__close:focus{color:var(--wee-oc-close-hover,#d30404);background:none}
+.wee-oc__close.is-waiting{visibility:hidden}
+
+.wee-oc--scroll-custom .wee-oc__content{scrollbar-width:thin;scrollbar-color:var(--wee-oc-scroll-thumb,#65bc7b) var(--wee-oc-scroll-bg,#f2f3f5)}
+.wee-oc--scroll-custom .wee-oc__content::-webkit-scrollbar{width:10px}
+.wee-oc--scroll-custom .wee-oc__content::-webkit-scrollbar-track{background:var(--wee-oc-scroll-bg,#f2f3f5)}
+.wee-oc--scroll-custom .wee-oc__content::-webkit-scrollbar-thumb{background:var(--wee-oc-scroll-thumb,#65bc7b)}
+.wee-oc--scroll-hidden .wee-oc__content{scrollbar-width:none}
+.wee-oc--scroll-hidden .wee-oc__content::-webkit-scrollbar{display:none}

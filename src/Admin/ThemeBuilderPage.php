@@ -127,7 +127,7 @@ final class ThemeBuilderPage {
 		}
 
 		$from = (string) wp_get_referer(); // wee-patch-1209: go back to the list the change was made in.
-		wp_safe_redirect( add_query_arg( $args, str_contains( $from, LayoutsPage::SECTIONS ) ? remove_query_arg( 'wee_notice', $from ) : self::url() ) );
+		wp_safe_redirect( add_query_arg( $args, str_contains( $from, LayoutsPage::SECTIONS ) ? remove_query_arg( array( 'wee_notice', 'edit' ), $from ) : self::url() ) ); // wee-patch-1414: saving closes the popup.
 
 		if ( ! defined( 'WEE_BUILDER_PRO_TESTING' ) ) {
 			exit;
@@ -309,6 +309,22 @@ final class ThemeBuilderPage {
 	}
 
 	/**
+	 * One condition row.
+	 *
+	 * @param array<string,string> $rule Rule.
+	 */
+	public static function rule_row( string $i, array $rule ): void {
+		echo '<p class="wee-tb__rule"><select name="rules[' . esc_attr( (string) $i ) . '][mode]" aria-label="' . esc_attr__( 'Include or exclude', 'wee-builder-pro' ) . '"><option value="include"' . selected( $rule['mode'], 'include', false ) . '>' . esc_html__( 'Include', 'wee-builder-pro' ) . '</option><option value="exclude"' . selected( $rule['mode'], 'exclude', false ) . '>' . esc_html__( 'Exclude', 'wee-builder-pro' ) . '</option></select> ';
+		echo '<select name="rules[' . esc_attr( (string) $i ) . '][type]" aria-label="' . esc_attr__( 'Condition', 'wee-builder-pro' ) . '"><option value="">' . esc_html__( '(none)', 'wee-builder-pro' ) . '</option>';
+		foreach ( Rules::types() as $slug => $def ) {
+			echo '<option value="' . esc_attr( $slug ) . '"' . selected( $rule['type'], $slug, false ) . '>' . esc_html( $def['label'] ) . '</option>';
+		}
+		echo '</select> <input type="text" name="rules[' . esc_attr( (string) $i ) . '][value]" value="' . esc_attr( $rule['value'] ) . '" aria-label="' . esc_attr__( 'Value', 'wee-builder-pro' ) . '" placeholder="' . esc_attr__( 'Value (post type, ID, taxonomy:id, role)', 'wee-builder-pro' ) . '">';
+		// wee-patch-1417: remove this row, or add one under it.
+		echo '<span class="wee-tb__btns"><button type="button" class="button wee-tb__del" aria-label="' . esc_attr__( 'Remove condition', 'wee-builder-pro' ) . '" title="' . esc_attr__( 'Remove condition', 'wee-builder-pro' ) . '">&minus;</button><button type="button" class="button wee-tb__add" data-max="' . (int) Rules::MAX_RULES . '" aria-label="' . esc_attr__( 'Add condition', 'wee-builder-pro' ) . '" title="' . esc_attr__( 'Add condition', 'wee-builder-pro' ) . '">+</button></span></p>';
+	}
+
+	/**
 	 * One template: settings form, edit and trash.
 	 *
 	 * @param WP_Post $post     Template.
@@ -340,19 +356,21 @@ final class ThemeBuilderPage {
 		echo '<div class="wee-switch-row"><button type="button" class="wee-switch" role="switch" aria-checked="' . ( $active ? 'true' : 'false' ) . '" data-target="wee-active-' . esc_attr( (string) $id ) . '"><span class="wee-switch__thumb"></span></button> <span>' . esc_html__( 'Active', 'wee-builder-pro' ) . '</span>';
 		echo '<input type="hidden" id="wee-active-' . esc_attr( (string) $id ) . '" name="active" value="' . ( $active ? '1' : '0' ) . '"></div>';
 
-		$rows = $conditions ? array_pad( $rules, self::ROWS, array( 'mode' => 'include', 'type' => '', 'value' => '' ) ) : array();
+		// wee-patch-1415: every saved condition and one empty row; a shorter list was cut off on Save.
+		$rows = $conditions ? array_pad( $rules, max( 1, count( $rules ) ), array( 'mode' => 'include', 'type' => '', 'value' => '' ) ) : array();
 		if ( $conditions ) {
 			echo '<p><strong>' . esc_html__( 'Show on', 'wee-builder-pro' ) . '</strong></p>';
 		} else {
 			echo '<p class="description">' . esc_html__( 'Pick this template in a Loop Grid element. It has no display conditions.', 'wee-builder-pro' ) . '</p>';
 		}
-		foreach ( array_slice( $rows, 0, self::ROWS ) as $i => $rule ) {
-			echo '<p class="wee-tb__rule"><select name="rules[' . esc_attr( (string) $i ) . '][mode]" aria-label="' . esc_attr__( 'Include or exclude', 'wee-builder-pro' ) . '"><option value="include"' . selected( $rule['mode'], 'include', false ) . '>' . esc_html__( 'Include', 'wee-builder-pro' ) . '</option><option value="exclude"' . selected( $rule['mode'], 'exclude', false ) . '>' . esc_html__( 'Exclude', 'wee-builder-pro' ) . '</option></select> ';
-			echo '<select name="rules[' . esc_attr( (string) $i ) . '][type]" aria-label="' . esc_attr__( 'Condition', 'wee-builder-pro' ) . '"><option value="">' . esc_html__( '(none)', 'wee-builder-pro' ) . '</option>';
-			foreach ( Rules::types() as $slug => $def ) {
-				echo '<option value="' . esc_attr( $slug ) . '"' . selected( $rule['type'], $slug, false ) . '>' . esc_html( $def['label'] ) . '</option>';
-			}
-			echo '</select> <input type="text" name="rules[' . esc_attr( (string) $i ) . '][value]" value="' . esc_attr( $rule['value'] ) . '" aria-label="' . esc_attr__( 'Value', 'wee-builder-pro' ) . '" placeholder="' . esc_attr__( 'Value (post type, ID, taxonomy:id, role)', 'wee-builder-pro' ) . '"></p>';
+		foreach ( $rows as $i => $rule ) {
+			self::rule_row( (string) $i, $rule );
+		}
+		// wee-patch-1416: the empty row that [+] copies.
+		if ( $conditions ) {
+			echo '<template class="wee-tb__tpl">';
+			self::rule_row( '__i__', array( 'mode' => 'include', 'type' => '', 'value' => '' ) );
+			echo '</template>';
 		}
 
 		echo '<p><button type="submit" class="button button-primary">' . esc_html__( 'Save', 'wee-builder-pro' ) . '</button> <a class="button" href="' . esc_url( EditorPage::url( $id ) ) . '">' . esc_html__( 'Edit with Wee-Builder', 'wee-builder-pro' ) . '</a></p></form>';

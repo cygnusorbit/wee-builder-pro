@@ -96,11 +96,17 @@ final class OffCanvasList {
 		foreach ( $items as $item ) {
 			$id    = (int) $item->ID;
 			$title = '' !== $item->post_title ? $item->post_title : __( '(no title)', 'wee-builder-pro' );
-			$edit  = class_exists( '\WeeBuilder\Admin\EditorPage' ) ? \WeeBuilder\Admin\EditorPage::url( $id ) : '';
+			$live  = class_exists( '\WeeBuilder\Admin\EditorPage' ) ? \WeeBuilder\Admin\EditorPage::url( $id ) : '';
+			$edit  = admin_url( 'post.php?post=' . $id . '&action=edit' ); // wee-patch-1422: settings screen.
+			$set   = \WeeBuilderPro\OffCanvas\Settings::values( $id );
+			$cond  = 'yes' === $set['conditions_enabled'] ? ThemeBuilderPage::summary( $set['conditions'] ) : __( 'Conditions Disabled', 'wee-builder-pro' );
 			$acts  = array();
 
 			if ( '' !== $edit ) {
 				$acts[] = '<a href="' . esc_url( $edit ) . '">' . esc_html__( 'Edit', 'wee-builder-pro' ) . '</a>';
+			}
+			if ( '' !== $live ) {
+				$acts[] = '<a href="' . esc_url( $live ) . '">' . esc_html__( 'Live Builder', 'wee-builder-pro' ) . '</a>';
 			}
 			$acts[] = '<a href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=wee_col_clone&id=' . $id ), 'wee_col_clone_' . $id ) ) . '">' . esc_html__( 'Clone', 'wee-builder-pro' ) . '</a>';
 			$acts[] = '<a class="submitdelete" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=wee_col_trash&id=' . $id ), 'wee_col_trash_' . $id ) ) . '">' . esc_html__( 'Trash', 'wee-builder-pro' ) . '</a>';
@@ -108,9 +114,9 @@ final class OffCanvasList {
 			echo '<tr><td class="wee-oc__cb">' . self::toggle( (string) $id, $title ) . '</td><td class="wee-oc__title"><strong>'; // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts.
 			echo '' !== $edit ? '<a class="row-title" href="' . esc_url( $edit ) . '">' . esc_html( $title ) . '</a>' : esc_html( $title );
 			echo '</strong><div class="row-actions">' . implode( ' | ', $acts ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
-			echo '<div class="wee-oc__more"><b>' . esc_html__( 'Conditions', 'wee-builder-pro' ) . '</b><span class="wee-oc__cond">' . esc_html__( 'Conditions Disabled', 'wee-builder-pro' ) . '</span></div>';
+			echo '<div class="wee-oc__more"><b>' . esc_html__( 'Conditions', 'wee-builder-pro' ) . '</b><span class="wee-oc__cond">' . esc_html( $cond ) . '</span></div>';
 			echo '<button type="button" class="wee-oc__expand" aria-expanded="false" aria-label="' . esc_attr__( 'Show more details', 'wee-builder-pro' ) . '"></button></td>';
-			echo '<td><span class="wee-oc__cond">' . esc_html__( 'Conditions Disabled', 'wee-builder-pro' ) . '</span></td></tr>';
+			echo '<td><span class="wee-oc__cond">' . esc_html( $cond ) . '</span></td></tr>';
 		}
 
 		echo '</tbody><tfoot>' . $head . '</tfoot></table>'; // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts.

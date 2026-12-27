@@ -429,7 +429,16 @@ class LoopGrid extends ThemeElement {
 
 		if ( $spots ) {
 			$tile = $spots[ count( $spots ) - 1 ];
-			$css .= '.wee-loop-item--logo ' . $pick( $tile['container'] ) . '{background:var(--wee-loop-logo) center/contain no-repeat!important}';
+			// wee-patch-1409: the logo goes over the tile; a column colour inside the container hid a container background.
+			$box  = '.wee-loop-item--logo ' . $pick( $tile['container'] );
+			$css .= $box . '{position:relative!important}';
+			$css .= $box . '::after{content:"";position:absolute;inset:0;background:var(--wee-loop-logo) center/contain no-repeat;border-radius:inherit;pointer-events:none}';
+
+			// A card with one tile only: its Background Image shows when it has no logo.
+			if ( 1 === count( $spots ) ) {
+				$css .= '.wee-loop-item--bg:not(.wee-loop-item--logo) ' . $pick( $area ) . ' > .wee-column{background-image:var(--wee-loop-bg)!important;background-size:cover!important;background-position:center!important}';
+				$css .= '.wee-loop-item--bg ' . $pick( $spots[0]['node'] ) . '{visibility:hidden}';
+			}
 			$css .= '.wee-loop-item--logo ' . $pick( $tile['node'] ) . '{visibility:hidden}';
 
 			if ( count( $spots ) > 1 ) {

@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.13
+Stable tag: 1.0.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,17 @@ Wee-Builder Pro is part of the WeellooW family: WeellooW (theme), Wee-Builder (b
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.14 =
+* Off Canvas: page output is held back only when an Off Canvas item is published.
+* Fixed: the Off Canvas close icon was invisible on a light panel when the site text colour is light.
+* Off Canvas now works on the site: popups and sliding bars with their settings (general, design, overlay, close, animation, conditions, triggers, rules), Off Canvas links and a menu item.
+* Theme template settings: each display condition has [-] and [+] buttons.
+* Theme template settings: all display conditions are listed, so saving keeps them.
+* Layout Sections: "Settings" opens in a popup.
+* Layout Sections: type tabs and pagination, 20 per page.
+* Lattice kit: the header bar no longer gets a gap above and below its buttons.
+* Loop Grid: the Logo Image set in Page Options now shows on cards whose tile has its own colour.
 
 = 1.0.13 =
 * Editor: "Add to cart" in shop layouts and cards is styled as a button, as on the shop page.

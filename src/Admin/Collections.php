@@ -119,6 +119,9 @@ final class Collections {
 		add_action( 'admin_post_wee_col_icons', array( self::class, 'handle_icons' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
 		OffCanvasList::hooks(); // wee-patch-1218
+		\WeeBuilderPro\OffCanvas\Box::hooks(); // wee-patch-1422
+		\WeeBuilderPro\OffCanvas\Menu::hooks();
+		\WeeBuilderPro\OffCanvas\Front::hooks();
 		LibraryList::hooks(); // wee-patch-1241
 		IconSets::hooks(); // wee-patch-1230
 		\WeeBuilderPro\Sliders\Sliders::hooks(); // wee-patch-1235
@@ -138,7 +141,8 @@ final class Collections {
 						'singular_name' => $s['title'],
 					),
 					'public'          => false,
-					'show_ui'         => false,
+					'show_ui'         => OffCanvasList::CPT === $s['cpt'], // wee-patch-1422: its settings live on the edit screen.
+					'show_in_menu'    => false,
 					'show_in_rest'    => false,
 					'rewrite'         => false,
 					'query_var'       => false,

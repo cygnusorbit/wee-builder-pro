@@ -50033,6 +50033,7 @@
           "justifyContent": "flex-start",
           "gap": "0",
           "padding": "0",
+          "margin": "0",
           "minHeight": "48px"
          }
         },

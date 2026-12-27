@@ -19,8 +19,7 @@
 		}
 		all.forEach( function ( x ) { x.checked = rows.every( on ); } );
 	} );
-	const bulk = root.querySelector( '.wee-ly-bulk' );
-	if ( bulk ) {
+	root.querySelectorAll( '.wee-ly-bulk' ).forEach( function ( bulk ) { // wee-patch-1413: top and bottom.
 		bulk.addEventListener( 'submit', function () {
 			bulk.querySelectorAll( 'input[name="ids[]"]' ).forEach( function ( i ) { i.remove(); } );
 			root.querySelectorAll( '[data-select]' ).forEach( function ( b ) {
@@ -32,7 +31,42 @@
 				bulk.appendChild( i );
 			} );
 		} );
+	} );
+
+	// wee-patch-1414: section settings in a popup.
+	let opener = null;
+	function closeSettings() {
+		const open = root.querySelector( '.wee-ly-settings' );
+		if ( ! open ) { return; }
+		open.remove();
+		if ( opener ) { opener.focus(); }
 	}
+	root.addEventListener( 'click', function ( e ) {
+		const link = e.target.closest( '.wee-ly-settings-link' );
+		if ( link && ! e.metaKey && ! e.ctrlKey && ! e.shiftKey ) {
+			e.preventDefault();
+			opener = link;
+			fetch( link.href, { credentials: 'same-origin' } )
+				.then( function ( r ) { return r.text(); } )
+				.then( function ( html ) {
+					const pop = new DOMParser().parseFromString( html, 'text/html' ).querySelector( '.wee-ly-settings' );
+					if ( ! pop ) { throw new Error( 'settings' ); }
+					closeSettings();
+					root.appendChild( pop );
+					pop.dispatchEvent( new CustomEvent( 'wee:tb-added', { bubbles: true } ) );
+					pop.querySelector( '.wee-ly-settings-close' ).focus();
+				} )
+				.catch( function () { window.location.href = link.href; } );
+			return;
+		}
+		if ( e.target.closest( '.wee-ly-settings-close' ) || e.target.classList.contains( 'wee-ly-settings' ) ) {
+			e.preventDefault();
+			closeSettings();
+		}
+	} );
+	document.addEventListener( 'keydown', function ( e ) {
+		if ( e.key === 'Escape' ) { closeSettings(); }
+	} );
 
 	const grid = root.querySelector( '.wee-ly-grid' );
 	if ( ! grid ) { return; }
