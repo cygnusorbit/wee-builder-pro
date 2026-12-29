@@ -1,9 +1,9 @@
 === Wee-Builder Pro ===
-Contributors: cygnusorbit
+Contributors: 1hotdesigns
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.15
+Stable tag: 1.0.16
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,12 @@ Wee-Builder Pro is part of the WeellooW family: WeellooW (theme), Wee-Builder (b
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.16 =
+* Add to Cart: for products with options, the quantity box and the button sit on one row.
+* Author is now 1HotDesigns (1hotdesigns.com) in the plugin header and the readme.
+* Checkout: the card payment box follows the site colours, so its labels can be read on dark sites.
+* Loop Grid: new Columns on tablet and Columns on mobile settings in Layout and paging; empty keeps the current layout.
 
 = 1.0.15 =
 * Loop Grid: the title follows the item's Highlighted Words and Highlight Color.

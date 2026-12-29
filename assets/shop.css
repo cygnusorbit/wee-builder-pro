@@ -102,6 +102,13 @@ body .wee-add-to-cart .quantity{display:flex;align-items:stretch}
 body .wee-add-to-cart .quantity input.qty{box-sizing:border-box;height:auto;min-height:45px;width:5em;padding:0 10px;text-align:center;font:inherit;background:transparent;color:var(--wee-color-text,inherit);border:1px solid color-mix(in srgb,var(--wee-color-text,#888) 38%,transparent);border-radius:0}
 body .wee-add-to-cart .quantity input.qty:focus-visible{outline:2px solid var(--wee-color-primary,#2d81ff);outline-offset:1px}
 body .wee-add-to-cart form.cart .single_add_to_cart_button{min-height:45px}
+/* wee-patch-1477: products with options - quantity and button on one row */
+body .wee-add-to-cart .woocommerce-variation-add-to-cart{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;width:100%}
+body .wee-add-to-cart--full .woocommerce-variation-add-to-cart .button{flex:1;width:auto}
+/* wee-patch-1478: checkout payment box follows the site colours */
+body .wee-shop-checkout #payment div.payment_box{background:color-mix(in srgb,var(--wee-color-text,#888) 7%,transparent);color:var(--wee-color-text,inherit)}
+body .wee-shop-checkout #payment div.payment_box::before{border-bottom-color:color-mix(in srgb,var(--wee-color-text,#888) 7%,transparent)}
+body .wee-shop-checkout #payment div.payment_box fieldset{border:0;padding:0;background:transparent}
 /* wee-notice-dark: WooCommerce notices follow the site colours instead of the pale default */
 body .wc-block-components-notice-banner.wc-block-components-notice-banner{background:color-mix(in srgb,var(--wee-color-text,#888) 7%,transparent);color:var(--wee-color-text,inherit);border:1px solid color-mix(in srgb,var(--wee-color-text,#888) 28%,transparent);border-radius:0}
 body .wc-block-components-notice-banner.wc-block-components-notice-banner.is-error{border-color:#e5484d}

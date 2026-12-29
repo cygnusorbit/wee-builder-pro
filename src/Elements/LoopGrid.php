@@ -166,6 +166,24 @@ class LoopGrid extends ThemeElement {
 				'default' => 3,
 			),
 			array(
+				'key'     => 'columnsTablet',
+				'label'   => __( 'Columns on tablet', 'wee-builder-pro' ),
+				'type'    => 'number',
+				'min'     => 1,
+				'max'     => 12,
+				'step'    => 1,
+				'default' => '',
+			),
+			array(
+				'key'     => 'columnsMobile',
+				'label'   => __( 'Columns on mobile', 'wee-builder-pro' ),
+				'type'    => 'number',
+				'min'     => 1,
+				'max'     => 12,
+				'step'    => 1,
+				'default' => '',
+			),
+			array(
 				'key'     => 'gap',
 				'label'   => __( 'Gap', 'wee-builder-pro' ),
 				'type'    => 'number',
@@ -256,7 +274,9 @@ class LoopGrid extends ThemeElement {
 					'order' => array( 1, '' ),
 				),
 				__( 'Layout and paging', 'wee-builder-pro' ) => array(
-					'columns' => array( 1, '' ),
+					'columns' => array( 3, '' ),
+					'columnsTablet' => array( 3, __( 'Tablet', 'wee-builder-pro' ) ),
+					'columnsMobile' => array( 3, __( 'Mobile', 'wee-builder-pro' ) ),
 					'paginate' => array( 1, __( 'Pagination', 'wee-builder-pro' ) ),
 					'empty' => array( 1, __( 'Empty text', 'wee-builder-pro' ) ),
 					'accentField' => array( 1, __( 'Accent field', 'wee-builder-pro' ) ),
@@ -353,6 +373,10 @@ class LoopGrid extends ThemeElement {
 		$template = $edited || ( $template > 0 && PostType::NAME === get_post_type( $template ) && 'publish' === get_post_status( $template ) && Document::is_enabled( $template ) ) ? $template : 0;
 		$columns  = $this->content( $node, 'columns' );
 		$columns  = is_numeric( $columns ) ? max( 1, min( 12, (int) $columns ) ) : 3;
+		$cols_t   = $this->content( $node, 'columnsTablet' );
+		$cols_t   = is_numeric( $cols_t ) ? max( 1, min( 12, (int) $cols_t ) ) : 0;
+		$cols_m   = $this->content( $node, 'columnsMobile' );
+		$cols_m   = is_numeric( $cols_m ) ? max( 1, min( 12, (int) $cols_m ) ) : 0;
 		$gap      = $this->content( $node, 'gap' );
 		$gap      = is_numeric( $gap ) ? max( 0, min( 80, (int) $gap ) ) : 24;
 
@@ -409,7 +433,7 @@ class LoopGrid extends ThemeElement {
 		}
 
 		$lines = true === $this->content( $node, 'lines' );
-		$html  = ( $skinned ? self::skin_css( $template ) : '' ) . self::filter_bar( $fterms, true === $this->content( $node, 'stickyFilter' ) ) . self::grid_css() . '<div class="wee-loop-grid' . ( $lines ? ' wee-loop-grid--lines' : '' ) . ( true === $this->content( $node, 'equalHeight' ) ? ' wee-loop-grid--equal' : '' ) . ( $columns >= 6 ? ' wee-loop-grid--dense' : '' ) . '" style="--wee-cols:' . $columns . ';gap:' . $gap . 'px">' . $cards . '</div>';
+		$html  = ( $skinned ? self::skin_css( $template ) : '' ) . self::filter_bar( $fterms, true === $this->content( $node, 'stickyFilter' ) ) . self::grid_css() . '<div class="wee-loop-grid' . ( $lines ? ' wee-loop-grid--lines' : '' ) . ( true === $this->content( $node, 'equalHeight' ) ? ' wee-loop-grid--equal' : '' ) . ( $columns >= 6 ? ' wee-loop-grid--dense' : '' ) . '" style="--wee-cols:' . $columns . ( $cols_t ? ';--wee-cols-t:' . $cols_t : '' ) . ( $cols_m ? ';--wee-cols-m:' . $cols_m : '' ) . ';gap:' . $gap . 'px">' . $cards . '</div>';
 
 		if ( true === $this->content( $node, 'paginate' ) && 'current' === $this->string( $node, 'source' ) && $found['pages'] > 1 && ! Scope::is_preview() ) {
 			$links = paginate_links(
@@ -587,8 +611,8 @@ class LoopGrid extends ThemeElement {
 			. '.wee-loop-grid--lines>.wee-loop-item{border-right:1px solid var(--wee-color-line,#2a2b30);border-bottom:1px solid var(--wee-color-line,#2a2b30);min-width:0}'
 			. '.wee-loop-grid--lines a.wee-column:hover{transform:none}'
 			. '[data-wee-filter][data-sticky]{position:sticky;top:var(--wee-sticky-top,49px);z-index:5;margin:0;padding:8px 12px;border:1px solid var(--wee-color-line,#2a2b30);border-bottom:0;background:color-mix(in srgb,var(--wee-color-bg,#121316) 70%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}'
-			. '@media(max-width:1024px){.wee-loop-grid{grid-template-columns:repeat(min(var(--wee-cols,3),2),minmax(0,1fr))}.wee-loop-grid--dense{grid-template-columns:repeat(6,80px);justify-content:start}}'
-			. '@media(max-width:640px){.wee-loop-grid{grid-template-columns:minmax(0,1fr)}.wee-loop-grid--dense{grid-template-columns:repeat(4,72px);justify-content:start;gap:12px!important}}</style>';
+			. '@media(max-width:1024px){.wee-loop-grid{grid-template-columns:repeat(var(--wee-cols-t,min(var(--wee-cols,3),2)),minmax(0,1fr))}.wee-loop-grid--dense{grid-template-columns:repeat(6,80px);justify-content:start}}'
+			. '@media(max-width:640px){.wee-loop-grid{grid-template-columns:repeat(var(--wee-cols-m,1),minmax(0,1fr))}.wee-loop-grid--dense{grid-template-columns:repeat(4,72px);justify-content:start;gap:12px!important}}</style>';
 	}
 
 	private static function filter_bar( array $terms, bool $sticky = false ): string {
